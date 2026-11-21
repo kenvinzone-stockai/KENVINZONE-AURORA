@@ -13,6 +13,7 @@
 <meta content="Setup 1st/2nd Break, SUNNY, kế hoạch Entry – F-SL – TP định sẵn, bảng LIVE trên điện thoại và thống kê tự kiểm chứng ngay trên chart của bạn." property="og:description"/>
 <meta content="https://kenvinzone.com/assets/aurora-live-og.jpg" property="og:image"/>
 <meta content="https://aurora.kenvinzone.com/" property="og:url"/>
+<link href="https://aurora.kenvinzone.com/" rel="canonical"/>
 <meta content="summary_large_image" name="twitter:card"/>
 <link href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 28 28'%3E%3Crect width='28' height='28' rx='7' fill='%23080E1B'/%3E%3Cpath d='M4 21L10 15L15 19L24 7' stroke='%2338D5E7' stroke-width='3' fill='none' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E" rel="icon"/>
 <!-- Google Fonts -->
@@ -398,17 +399,22 @@ html[data-theme="light"] .sc-sat-badge {
   font-weight: 800;
 }
 
-/* Scroll-Reveal Choreography */
+/* Scroll-Reveal Choreography — Graceful Fallback (Never Blank) */
 .sc-reveal {
+  opacity: 1;
+  transform: none;
+  transition: opacity 0.65s cubic-bezier(0.22, 1, 0.36, 1), transform 0.65s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.sc-motion .sc-reveal:not(.sc-visible):not(.is-visible) {
   opacity: 0;
   transform: translateY(24px);
-  transition: opacity 0.65s cubic-bezier(0.22, 1, 0.36, 1), transform 0.65s cubic-bezier(0.22, 1, 0.36, 1);
 }
 
 .sc-reveal.sc-visible,
 .sc-reveal.is-visible {
   opacity: 1 !important;
-  transform: translateY(0) !important;
+  transform: none !important;
 }
 
 .sc-delay-1 { transition-delay: 0.08s; }
@@ -432,6 +438,7 @@ html[data-theme="light"] .sc-sat-badge {
   border-radius: 22px;
   padding: 28px;
   box-shadow: 0 24px 60px -15px rgba(0, 0, 0, 0.45);
+  width: 100%;
 }
 
 .sc-sim-grid {
@@ -439,15 +446,26 @@ html[data-theme="light"] .sc-sat-badge {
   grid-template-columns: 1fr;
   gap: 28px;
   align-items: start;
+  width: 100%;
+}
+
+.sc-sim-grid > * {
+  min-width: 0;
+  width: 100%;
 }
 
 @media (min-width: 1024px) {
   .sc-sim-box { padding: 36px; }
   .sc-sim-grid {
-    grid-template-columns: 5fr 7fr;
+    grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
     gap: 36px;
-    align-items: center;
+    align-items: start;
   }
+}
+
+.sc-sim-full {
+  grid-column: 1 / -1;
+  width: 100%;
 }
 
 .sc-sim-metrics {
@@ -1690,7 +1708,7 @@ html[data-theme="light"] .sc-replay-shell {
 </div>
 </div>
 <div class="bg-space-950 rounded-2xl p-4 border border-aurora-cyan/30">
-<svg class="w-full h-auto block" role="img" viewbox="0 0 560 220">
+<svg class="w-full h-auto block" role="img" viewBox="0 0 560 220">
 <rect fill="#060C18" height="220" rx="12" width="560"></rect>
 <line stroke="rgba(56,213,231,0.08)" x1="0" x2="560" y1="55" y2="55"></line>
 <line stroke="rgba(56,213,231,0.08)" x1="0" x2="560" y1="110" y2="110"></line>
@@ -1719,7 +1737,7 @@ html[data-theme="light"] .sc-replay-shell {
 </div>
 </div>
 <div class="bg-space-950 rounded-2xl p-4 border border-aurora-gold/35">
-<svg class="w-full h-auto block" role="img" viewbox="0 0 560 220">
+<svg class="w-full h-auto block" role="img" viewBox="0 0 560 220">
 <rect fill="#060C18" height="220" rx="12" width="560"></rect>
 <rect fill="rgba(243,190,98,0.12)" height="220" width="22" x="215" y="0"></rect>
 <rect fill="rgba(16,185,129,0.12)" height="220" width="22" x="405" y="0"></rect>
@@ -1750,7 +1768,7 @@ html[data-theme="light"] .sc-replay-shell {
 </div>
 </div>
 <div class="bg-space-950 rounded-2xl p-4 border border-emerald-500/35">
-<svg class="w-full h-auto block" role="img" viewbox="0 0 560 220">
+<svg class="w-full h-auto block" role="img" viewBox="0 0 560 220">
 <rect fill="#060C18" height="220" rx="12" width="560"></rect>
 <g font-family="JetBrains Mono, monospace" font-size="11" font-weight="700">
 <text fill="#94A3B8" x="28" y="36">6-FAMILY SMART SCORE BREAKDOWN</text>
@@ -1789,7 +1807,7 @@ html[data-theme="light"] .sc-replay-shell {
 </div>
 </div>
 <div class="bg-space-950 rounded-2xl p-4 border border-purple-500/35">
-<svg class="w-full h-auto block" role="img" viewbox="0 0 560 220">
+<svg class="w-full h-auto block" role="img" viewBox="0 0 560 220">
 <rect fill="#060C18" height="220" rx="12" width="560"></rect>
 <rect fill="rgba(16,185,129,0.14)" height="90" rx="4" stroke="#10B981" width="320" x="190" y="28"></rect>
 <line stroke="#10B981" stroke-dasharray="5 4" x1="190" x2="510" y1="73" y2="73"></line>
@@ -1969,7 +1987,7 @@ html[data-theme="light"] .sc-replay-shell {
 </div>
 <!-- Live Dynamic SVG Chart Visualizer inside Simulator -->
 <div class="sc-sim-chart-box">
-<svg aria-label="Biểu đồ mô phỏng hộp lệnh R:R trực quan" class="w-full h-auto block" id="sim-live-svg" role="img" viewbox="0 0 520 145">
+<svg aria-label="Biểu đồ mô phỏng hộp lệnh R:R trực quan" class="w-full h-auto block" id="sim-live-svg" role="img" viewBox="0 0 520 145">
 <defs>
 <lineargradient id="simTpGrad" x1="0" x2="0" y1="0" y2="1">
 <stop offset="0%" stop-color="#10B981" stop-opacity="0.28"></stop>
@@ -2049,7 +2067,7 @@ html[data-theme="light"] .sc-replay-shell {
 </div>
 </div>
 </div>
-<div class="flex flex-col sm:flex-row items-center justify-between gap-3 px-2 text-xs text-slate-muted">
+<div class="sc-sim-full flex flex-col sm:flex-row items-center justify-between gap-3 px-2 pt-2 text-xs text-slate-muted">
 <span data-i18n="sc_19">💡 Hộp kế hoạch này tự động vẽ ngay trên chart TradingView của bạn khi nến tín hiệu đóng cửa.</span>
 <button class="text-aurora-cyan hover:text-white font-bold whitespace-nowrap" data-i18n="sc_20" onclick="openRegisterModal('trial')" type="button">Dùng thử 3 ngày trên chart của bạn →</button>
 </div>
@@ -3330,8 +3348,19 @@ html[data-theme="light"] .sc-replay-shell {
   window.addEventListener('scroll',onScroll,{passive:true});
   onScroll();
 
-  /* 2. Staggered Scroll-Reveal Choreography */
+  /* 2. Staggered Scroll-Reveal Choreography — Fail-Safe Visibility */
   var revEls=document.querySelectorAll('.sc-reveal');
+  function revealInView(){
+    var vh = window.innerHeight || 800;
+    revEls.forEach(function(el){
+      var r = el.getBoundingClientRect();
+      if(r.top < vh + 160 && r.bottom > -160){
+        el.classList.add('sc-visible','is-visible');
+      }
+    });
+  }
+  revealInView();
+  document.documentElement.classList.add('sc-motion');
   if('IntersectionObserver' in window){
     var io=new IntersectionObserver(function(entries){
       entries.forEach(function(entry){
@@ -3340,18 +3369,15 @@ html[data-theme="light"] .sc-replay-shell {
           io.unobserve(entry.target);
         }
       });
-    },{threshold:0.05,rootMargin:'0px 0px -10px 0px'});
+    },{threshold:0.02,rootMargin:'120px 0px 120px 0px'});
     revEls.forEach(function(el){
-      var rect=el.getBoundingClientRect();
-      if(rect.top < window.innerHeight && rect.bottom > 0){
-        el.classList.add('sc-visible','is-visible');
-      } else {
+      if(!el.classList.contains('sc-visible')){
         io.observe(el);
       }
     });
-  } else {
-    revEls.forEach(function(el){el.classList.add('sc-visible','is-visible');});
   }
+  window.addEventListener('hashchange', function(){ setTimeout(revealInView, 60); });
+  window.addEventListener('load', function(){ setTimeout(revealInView, 120); });
 
   /* 3. Subtle 3D Mouse Tilt on Hero Chart Terminal */
   var stage=document.querySelector('.sc-hero-stage');
