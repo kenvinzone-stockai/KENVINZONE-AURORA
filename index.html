@@ -635,9 +635,96 @@ html[data-theme="light"] .sc-sim-preset-btn.active {
   height: 100%;
   pointer-events: none;
   z-index: 0;
-  opacity: 0.72;
+  opacity: 0.96;
 }
-html[data-theme="light"] #sc-particle-canvas { opacity: 0.35; }
+html[data-theme="light"] #sc-particle-canvas { opacity: 0.85; }
+
+/* Pipcy-inspired Hero Atmospheric Vignette, Header Sweep, Cursor Orb & Footer Micro-Grid */
+section.kz-has-aurora::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  z-index: 0;
+  background:
+    radial-gradient(ellipse 88% 44% at 50% 0%, rgba(56, 213, 231, 0.08) 0%, transparent 72%),
+    linear-gradient(to bottom, rgba(7, 15, 29, 0.08) 0%, rgba(7, 15, 29, 0.04) 24%, rgba(7, 15, 29, 0.25) 66%, var(--kz-ink, #070F1D) 100%);
+}
+html[data-theme="light"] section.kz-has-aurora::after {
+  background:
+    radial-gradient(ellipse 88% 44% at 50% 0%, rgba(14, 143, 168, 0.08) 0%, transparent 72%),
+    linear-gradient(to bottom, rgba(245, 248, 252, 0.06) 0%, rgba(245, 248, 252, 0.04) 24%, rgba(245, 248, 252, 0.24) 66%, var(--kz-ink, #F5F8FC) 100%);
+}
+section.kz-has-aurora > *:not(#sc-particle-canvas):not(.kz-aurora) {
+  position: relative;
+  z-index: 2;
+}
+header.kz-hd { overflow-x: clip; }
+header.kz-hd::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: -1px;
+  height: 1px;
+  pointer-events: none;
+  background: linear-gradient(90deg, transparent 0%, rgba(56, 213, 231, 0.45) 50%, transparent 100%);
+  transform: translateX(-100%);
+  animation: kzHdSweep 5.5s ease-in-out infinite;
+}
+@keyframes kzHdSweep {
+  0% { transform: translateX(-100%); }
+  65%, 100% { transform: translateX(100%); }
+}
+.kz-orb-host {
+  position: relative;
+  overflow: hidden;
+  isolation: isolate;
+}
+.kz-orb-host > *:not(.kz-cursor-orb) {
+  position: relative;
+  z-index: 2;
+}
+.kz-cursor-orb {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 440px;
+  height: 440px;
+  border-radius: 50%;
+  pointer-events: none;
+  z-index: 1;
+  opacity: 0;
+  filter: blur(66px);
+  background: radial-gradient(circle, rgba(52, 211, 153, 0.24) 0%, rgba(56, 213, 231, 0.10) 52%, transparent 74%);
+  transition: opacity 0.35s ease;
+  will-change: transform, opacity;
+}
+.kz-cursor-orb.is-active { opacity: 1; }
+html[data-theme="light"] .kz-cursor-orb {
+  background: radial-gradient(circle, rgba(14, 143, 168, 0.14) 0%, rgba(5, 135, 95, 0.06) 54%, transparent 74%);
+}
+footer {
+  position: relative;
+  overflow: hidden;
+  background-image:
+    linear-gradient(rgba(56, 213, 231, 0.032) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(56, 213, 231, 0.032) 1px, transparent 1px);
+  background-size: 48px 48px;
+}
+footer::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 2px;
+  pointer-events: none;
+  background: linear-gradient(90deg, transparent 0%, rgba(56, 213, 231, 0.2) 18%, rgba(52, 211, 153, 0.55) 50%, rgba(243, 190, 98, 0.22) 82%, transparent 100%);
+}
+@media (prefers-reduced-motion: reduce) {
+  header.kz-hd::after, .kz-cursor-orb { display: none !important; }
+}
 
 /* Animated Conic Laser Border for Featured Cards & Simulator */
 @property --sc-angle {
@@ -3615,75 +3702,177 @@ function startPipeTimer() {
     cntEls.forEach(function(c) { cio.observe(c); });
   }
 
-  /* 7. Interactive Hero Quantum Particle Constellation Canvas */
+  /* 7. Pipcy-Inspired 3D Perspective Trading Chart Hero Background (12 Clean-Wick Candlestick Archetypes) + Cursor Orbs */
   var cvs = document.getElementById('sc-particle-canvas');
-  if (cvs && !window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+  var prefersRed = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  if (cvs) {
     var ctx = cvs.getContext('2d');
-    var w = 0, h = 0, nodes = [], mouse = { x: -9999, y: -9999 };
-    function resize() {
-      var rect = cvs.parentElement.getBoundingClientRect();
-      w = cvs.width = rect.width;
-      h = cvs.height = rect.height;
-    }
-    resize();
-    window.addEventListener('resize', resize, { passive: true });
-    cvs.parentElement.addEventListener('pointermove', function(e) {
-      var r = cvs.getBoundingClientRect();
-      mouse.x = e.clientX - r.left;
-      mouse.y = e.clientY - r.top;
-    }, { passive: true });
-    cvs.parentElement.addEventListener('pointerleave', function() {
-      mouse.x = -9999; mouse.y = -9999;
-    });
-    var count = window.innerWidth < 768 ? 22 : 42;
-    for (var i = 0; i < count; i++) {
-      nodes.push({
-        x: Math.random() * (w || 1200),
-        y: Math.random() * (h || 700),
-        vx: (Math.random() - 0.5) * 0.45,
-        vy: (Math.random() - 0.5) * 0.45,
-        r: Math.random() * 1.8 + 1,
-        gold: i % 5 === 0
-      });
-    }
-    function drawParticles() {
-      ctx.clearRect(0, 0, w, h);
-      for (var i = 0; i < nodes.length; i++) {
-        var n = nodes[i];
-        n.x += n.vx; n.y += n.vy;
-        if (n.x < 0 || n.x > w) n.vx *= -1;
-        if (n.y < 0 || n.y > h) n.vy *= -1;
-        ctx.beginPath();
-        ctx.arc(n.x, n.y, n.r, 0, Math.PI * 2);
-        ctx.fillStyle = n.gold ? 'rgba(243,190,98,0.75)' : 'rgba(56,213,231,0.65)';
-        ctx.fill();
-        for (var j = i + 1; j < nodes.length; j++) {
-          var m = nodes[j];
-          var dx = n.x - m.x, dy = n.y - m.y;
-          var dist = Math.sqrt(dx * dx + dy * dy);
-          if (dist < 135) {
-            ctx.beginPath();
-            ctx.moveTo(n.x, n.y);
-            ctx.lineTo(m.x, m.y);
-            ctx.strokeStyle = 'rgba(56,213,231,' + ((1 - dist / 135) * 0.18).toFixed(3) + ')';
-            ctx.lineWidth = 1;
-            ctx.stroke();
+    if (ctx) {
+      var vis = true, rafId = null, tm = 0;
+      var cCount = 48, cList = [];
+      var arch = [
+        { d: 0.085, up: 0.015, dn: 0.020 },
+        { d: 0.042, up: 0.055, dn: 0.025 },
+        { d: -0.018, up: 0.068, dn: 0.014 },
+        { d: -0.065, up: 0.022, dn: 0.018 },
+        { d: 0.008, up: 0.052, dn: 0.056 },
+        { d: 0.022, up: 0.012, dn: 0.095 },
+        { d: 0.098, up: 0.012, dn: 0.010 },
+        { d: 0.028, up: 0.042, dn: 0.036 },
+        { d: -0.044, up: 0.030, dn: 0.022 },
+        { d: -0.024, up: 0.018, dn: 0.078 },
+        { d: 0.072, up: 0.020, dn: 0.016 },
+        { d: 0.012, up: 0.034, dn: 0.030 }
+      ];
+      var pr = 0.26;
+      for (var ci = 0; ci < cCount; ci++) {
+        var a = arch[ci % arch.length];
+        var op = pr, cl = op + a.d + Math.sin(ci * 1.37) * 0.012;
+        if (cl > 0.84) { pr = 0.34 + ((ci * 7) % 10) * 0.014; cl = pr + a.d * 0.8; }
+        else if (cl < 0.16) { pr = 0.24; cl = pr + Math.abs(a.d); }
+        var tb = Math.max(op, cl), bb = Math.min(op, cl);
+        cList.push({ open: op, close: cl, high: Math.min(0.95, tb + a.up), low: Math.max(0.05, bb - a.dn), bull: cl >= op });
+        pr = cl;
+      }
+      var tPts = [
+        { x: 0.05, y: 0.80 }, { x: 0.20, y: 0.64 }, { x: 0.30, y: 0.70 },
+        { x: 0.47, y: 0.49 }, { x: 0.58, y: 0.56 }, { x: 0.76, y: 0.30 }, { x: 0.90, y: 0.19 }
+      ];
+      function drawCleanCandle(x, bw, yh, yl, bt, bh, fc, wc, sw, ob) {
+        var bb = bt + bh;
+        if (yh < bt - 0.5) { ctx.beginPath(); ctx.moveTo(x, yh); ctx.lineTo(x, bt); ctx.strokeStyle = wc; ctx.lineWidth = sw; ctx.stroke(); }
+        if (yl > bb + 0.5) { ctx.beginPath(); ctx.moveTo(x, bb); ctx.lineTo(x, yl); ctx.strokeStyle = wc; ctx.lineWidth = sw; ctx.stroke(); }
+        ctx.fillStyle = fc; ctx.fillRect(x - bw / 2, bt, bw, bh);
+        if (ob) { ctx.strokeStyle = wc; ctx.lineWidth = 0.9; ctx.strokeRect(x - bw / 2, bt, bw, bh); }
+      }
+      function resize() {
+        var dpr = Math.min(window.devicePixelRatio || 1, 1.75);
+        var rect = cvs.parentElement.getBoundingClientRect();
+        if (rect.width <= 0 || rect.height <= 0) return;
+        cvs.width = Math.round(rect.width * dpr);
+        cvs.height = Math.round(rect.height * dpr);
+        ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+      }
+      function drawScene() {
+        var w = cvs.clientWidth, h = cvs.clientHeight;
+        if (w <= 0 || h <= 0) return;
+        var isLight = document.documentElement.getAttribute('data-theme') === 'light';
+        ctx.clearRect(0, 0, w, h);
+        var zoom = 1.02 + Math.sin(tm * 0.22) * 0.016;
+        ctx.save();
+        ctx.translate(w * 0.5 + Math.sin(tm * 0.18) * 16, h * 0.5 + Math.cos(tm * 0.14) * 7);
+        ctx.scale(zoom, zoom); ctx.rotate(-0.02); ctx.translate(-w * 0.5, -h * 0.5);
+
+        // Perspective 48px grid
+        var gs = 48, sx = (tm * 10) % gs;
+        ctx.strokeStyle = isLight ? 'rgba(14,143,168,0.065)' : 'rgba(56,213,231,0.055)';
+        ctx.lineWidth = 1;
+        for (var gx = -gs; gx < w + gs * 2; gx += gs) { ctx.beginPath(); ctx.moveTo(gx - sx, -40); ctx.lineTo(gx - sx - 24, h + 40); ctx.stroke(); }
+        for (var gy = 0; gy < h + gs; gy += gs) { ctx.beginPath(); ctx.moveTo(-40, gy); ctx.lineTo(w + 40, gy); ctx.stroke(); }
+
+        // Watermark
+        ctx.save();
+        ctx.font = "800 " + Math.max(24, Math.min(46, Math.round(w * 0.032))) + "px 'JetBrains Mono', monospace";
+        ctx.fillStyle = isLight ? 'rgba(14,143,168,0.055)' : 'rgba(56,213,231,0.055)';
+        ctx.fillText('AURORA STANDARD', w * 0.48 - ((tm * 5) % 90), 82);
+        ctx.restore();
+
+        // Top panoramic candlestick horizon
+        var sp = Math.max(22, w / 42), lw = cCount * sp, sh = (tm * 20) % lw;
+        var tY = 14, tH = Math.min(165, h * 0.28);
+        for (var ps = 0; ps < 2; ps++) {
+          for (var i = 0; i < cCount; i++) {
+            var c = cList[i], x = i * sp - sh + ps * lw;
+            if (x < -sp || x > w + sp) continue;
+            var yh = tY + (1 - c.high) * tH, yl = tY + (1 - c.low) * tH;
+            var yo = tY + (1 - c.open) * tH, yc = tY + (1 - c.close) * tH;
+            var bt = Math.min(yo, yc), bh = Math.max(2.5, Math.abs(yc - yo)), bw = Math.max(7, sp * 0.48);
+            var isC = i % 3 === 0;
+            var bf = isLight ? (isC ? 'rgba(14,143,168,0.24)' : 'rgba(5,135,95,0.24)') : (isC ? 'rgba(56,213,231,0.32)' : 'rgba(52,211,153,0.38)');
+            var brf = isLight ? 'rgba(225,29,72,0.15)' : 'rgba(251,113,133,0.22)';
+            var wc = c.bull ? (isLight ? 'rgba(5,135,95,0.34)' : 'rgba(52,211,153,0.58)') : (isLight ? 'rgba(225,29,72,0.20)' : 'rgba(251,113,133,0.36)');
+            drawCleanCandle(x, bw, yh, yl, bt, bh, c.bull ? bf : brf, wc, 1.45, true);
           }
         }
-        var mdx = n.x - mouse.x, mdy = n.y - mouse.y;
-        var mdist = Math.sqrt(mdx * mdx + mdy * mdy);
-        if (mdist < 170) {
-          ctx.beginPath();
-          ctx.moveTo(n.x, n.y);
-          ctx.lineTo(mouse.x, mouse.y);
-          ctx.strokeStyle = 'rgba(243,190,98,' + ((1 - mdist / 170) * 0.35).toFixed(3) + ')';
-          ctx.lineWidth = 1.2;
-          ctx.stroke();
+
+        // Secondary lower margin candlesticks
+        var sp2 = Math.max(30, w / 26), lw2 = cCount * sp2, sh2 = (tm * 12) % lw2;
+        var cT = Math.min(195, h * 0.28), cH = h * 0.64;
+        for (var ps2 = 0; ps2 < 2; ps2++) {
+          for (var j = 0; j < cCount; j++) {
+            var c2 = cList[j], x2 = j * sp2 - sh2 + ps2 * lw2;
+            if (x2 < -sp2 || x2 > w + sp2) continue;
+            var yh2 = cT + (1 - c2.high) * cH, yl2 = cT + (1 - c2.low) * cH;
+            var yo2 = cT + (1 - c2.open) * cH, yc2 = cT + (1 - c2.close) * cH;
+            var bt2 = Math.min(yo2, yc2), bh2 = Math.max(2.5, Math.abs(yc2 - yo2)), bw2 = Math.max(8, sp2 * 0.42);
+            var bf2 = isLight ? 'rgba(14,143,168,0.10)' : 'rgba(56,213,231,0.13)';
+            var brf2 = isLight ? 'rgba(225,29,72,0.06)' : 'rgba(251,113,133,0.08)';
+            var wc2 = c2.bull ? (isLight ? 'rgba(14,143,168,0.14)' : 'rgba(56,213,231,0.22)') : (isLight ? 'rgba(225,29,72,0.08)' : 'rgba(251,113,133,0.12)');
+            drawCleanCandle(x2, bw2, yh2, yl2, bt2, bh2, c2.bull ? bf2 : brf2, wc2, 1.2, false);
+          }
         }
+
+        // Glowing upward zig-zag trendline + arrowhead in top band
+        var pulse = 0.72 + Math.sin(tm * 1.4) * 0.28;
+        var pts = tPts.map(function(p, idx) { return { x: p.x * w, y: tY + p.y * tH * 0.92 + Math.sin(tm * 0.85 + idx * 0.8) * 3.5 }; });
+        var ag = ctx.createLinearGradient(0, tY, 0, tY + tH + 20);
+        ag.addColorStop(0, isLight ? 'rgba(14,143,168,0.14)' : 'rgba(56,213,231,0.20)');
+        ag.addColorStop(1, 'rgba(56,213,231,0)');
+        ctx.beginPath(); ctx.moveTo(pts[0].x, tY + tH + 20);
+        pts.forEach(function(p) { ctx.lineTo(p.x, p.y); });
+        ctx.lineTo(pts[pts.length - 1].x, tY + tH + 20); ctx.closePath(); ctx.fillStyle = ag; ctx.fill();
+
+        var lg = ctx.createLinearGradient(pts[0].x, pts[0].y, pts[pts.length - 1].x, pts[pts.length - 1].y);
+        lg.addColorStop(0, isLight ? 'rgba(14,143,168,0.34)' : 'rgba(56,213,231,0.50)');
+        lg.addColorStop(0.55, isLight ? 'rgba(5,135,95,0.56)' : 'rgba(52,211,153,0.85)');
+        lg.addColorStop(1, isLight ? 'rgba(180,83,9,0.62)' : 'rgba(243,190,98,0.95)');
+        ctx.save();
+        ctx.shadowColor = isLight ? 'rgba(14,143,168,0.25)' : 'rgba(56,213,231,0.65)';
+        ctx.shadowBlur = isLight ? 8 : 16;
+        ctx.beginPath();
+        pts.forEach(function(p, idx) { if (idx === 0) ctx.moveTo(p.x, p.y); else ctx.lineTo(p.x, p.y); });
+        ctx.strokeStyle = lg; ctx.lineWidth = 2.5; ctx.lineJoin = 'round'; ctx.lineCap = 'round'; ctx.stroke();
+
+        var tip = pts[pts.length - 1], prev = pts[pts.length - 2], ang = Math.atan2(tip.y - prev.y, tip.x - prev.x), hl = 12;
+        ctx.beginPath();
+        ctx.moveTo(tip.x, tip.y); ctx.lineTo(tip.x - hl * Math.cos(ang - 0.45), tip.y - hl * Math.sin(ang - 0.45));
+        ctx.moveTo(tip.x, tip.y); ctx.lineTo(tip.x - hl * Math.cos(ang + 0.45), tip.y - hl * Math.sin(ang + 0.45));
+        ctx.strokeStyle = isLight ? 'rgba(180,83,9,0.70)' : 'rgba(243,190,98,' + (0.78 * pulse + 0.22).toFixed(2) + ')';
+        ctx.lineWidth = 2.5; ctx.stroke();
+        ctx.beginPath(); ctx.arc(tip.x, tip.y, 6 + pulse * 5, 0, Math.PI * 2);
+        ctx.fillStyle = isLight ? 'rgba(180,83,9,0.16)' : 'rgba(243,190,98,' + (0.28 * pulse).toFixed(2) + ')';
+        ctx.fill();
+        ctx.restore(); ctx.restore();
       }
-      requestAnimationFrame(drawParticles);
+      function tick() {
+        if (!vis) { rafId = null; return; }
+        if (!prefersRed) tm += 0.016;
+        drawScene();
+        if (!prefersRed) rafId = requestAnimationFrame(tick);
+      }
+      resize();
+      window.addEventListener('resize', resize, { passive: true });
+      var tBtn = document.getElementById('kzTheme');
+      if (tBtn) tBtn.addEventListener('click', function() { requestAnimationFrame(drawScene); });
+      if ('IntersectionObserver' in window) {
+        new IntersectionObserver(function(es) { vis = es[0].isIntersecting; if (vis && !rafId) tick(); }, { threshold: 0.02 }).observe(cvs);
+      }
+      tick();
     }
-    requestAnimationFrame(drawParticles);
+  }
+  if (!prefersRed && window.innerWidth >= 900) {
+    document.querySelectorAll('#tinh-nang, #sc-simulator, #bang-gia, #so-sanh').forEach(function(sec) {
+      sec.classList.add('kz-orb-host');
+      var orb = document.createElement('div'); orb.className = 'kz-cursor-orb'; orb.setAttribute('aria-hidden', 'true');
+      sec.insertBefore(orb, sec.firstChild);
+      var rAF = null, gx = 0, gy = 0;
+      sec.addEventListener('pointermove', function(e) {
+        var r = sec.getBoundingClientRect(); gx = e.clientX - r.left; gy = e.clientY - r.top;
+        orb.classList.add('is-active');
+        if (!rAF) rAF = requestAnimationFrame(function() { orb.style.transform = 'translate3d(' + (gx - 220).toFixed(1) + 'px,' + (gy - 220).toFixed(1) + 'px,0)'; rAF = null; });
+      }, { passive: true });
+      sec.addEventListener('pointerleave', function() { orb.classList.remove('is-active'); }, { passive: true });
+    });
   }
 })();
 
