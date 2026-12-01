@@ -1,0 +1,79 @@
+/* =====================================================================
+   KENVINZONE AURORA — hình minh họa tín hiệu (dùng chung Standard + PRO)
+   Màu theo theme mặc định của chỉ báo · tự đổi Dark / Light
+   ===================================================================== */
+:root {
+  --g-panel: #0B1222;
+  --g-up: #26A69A;            /* nến tăng */
+  --g-dn: #EF5350;            /* nến giảm */
+  --g-tup: #34B8D4;           /* Custom Up color */
+  --g-tdn: #C2185B;           /* Custom Down color */
+  --g-entry: #FFEB3B;         /* Color the entry candle */
+  --g-strip-up: #00E5FF;      /* BUY strip */
+  --g-strip-dn: #FF1744;      /* SELL strip */
+  --g-cloud-up: #36B4FD;      /* mây Kenvin xu hướng tăng */
+  --g-cloud-dn: #D300FD;      /* mây Kenvin xu hướng giảm */
+  --g-win: #00E676;
+  --g-loss: #FF1744;
+  --g-ifvg: #B388FF;
+  --g-mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+}
+[data-theme="light"] {
+  --g-panel: #F7F9FC;
+  --g-entry: #E0A800;
+  --g-win: #05875F;
+  --g-loss: #D81B44;
+}
+
+.gfig { margin: 18px 0 6px; }
+.gfig-svg { border-radius: 14px; overflow: hidden; border: 1px solid var(--kz-line); background: var(--g-panel); }
+.gfig svg { display: block; width: 100%; height: auto; }
+.gfig figcaption { font-size: 13px; line-height: 1.55; color: var(--kz-muted); margin-top: 8px; }
+.gfig figcaption b { color: var(--kz-strong); }
+.gfig:not([data-done]) { aspect-ratio: 720 / 330; border-radius: 14px; border: 1px dashed var(--kz-line2); background: var(--g-panel); }
+.gfig-pair { display: grid; grid-template-columns: 1fr; gap: 6px; }
+
+.g-bg { fill: var(--g-panel); }
+.g-grid { stroke: var(--kz-line); stroke-width: 1; opacity: 0.5; }
+.g-trail { fill: none; stroke-width: 2.4; stroke-linejoin: round; }
+.g-glow { fill: none; stroke-width: 7; opacity: 0.16; stroke-linejoin: round; }
+.g-strip-up { fill: var(--g-strip-up); opacity: 0.13; }
+.g-strip-dn { fill: var(--g-strip-dn); opacity: 0.13; }
+.g-risk { fill: var(--g-loss); opacity: 0.12; }
+.g-reward { fill: var(--g-win); opacity: 0.09; }
+.g-small { font: 600 10.5px/1 var(--g-mono); }
+.g-halo { paint-order: stroke; stroke: var(--g-panel); stroke-width: 3px; stroke-linejoin: round; }
+.g-tag-t { font: 700 10px/1 var(--g-mono); fill: #FFFFFF; }
+
+/* nhãn kết quả & huy hiệu */
+.g-badge { stroke-width: 1; }
+.g-badge-t { font: 700 10.5px/1 var(--g-mono); }
+.g-win { fill: var(--g-win); fill-opacity: 0.85; stroke: var(--g-win); }
+.g-bt-win { fill: #0B0E14; }
+.g-loss { fill: var(--g-loss); fill-opacity: 0.85; stroke: var(--g-loss); }
+.g-bt-loss { fill: #FFFFFF; }
+.g-gray { fill: #787B86; fill-opacity: 0.55; stroke: #9AA0AE; }
+.g-bt-gray { fill: #FFFFFF; }
+
+/* nhãn tín hiệu: nền trong suốt để vẫn thấy nến phía sau, viền theo màu theme */
+.g-lbl { --lc: var(--g-tup); fill: var(--lc); fill-opacity: 0.12; stroke: var(--lc); stroke-width: 1.3; stroke-opacity: 0.9; }
+.g-lbl.g-strong { fill-opacity: 0.3; }
+.g-lbl.g-arrow { fill-opacity: 0.6; stroke: none; }
+.g-lbl.g-sell { --lc: var(--g-tdn); }
+.g-lbl.g-add { stroke-dasharray: 3 2; }
+.g-lbl.g-gray { --lc: #9AA0AE; }
+.g-lbl-t { font: 800 10.5px/1 var(--g-mono); fill: var(--kz-strong); paint-order: stroke; stroke: var(--g-panel); stroke-width: 3px; stroke-linejoin: round; }
+.g-note { fill: var(--kz-gold); }
+.g-note-t { font: 800 10.5px/1 var(--g-mono); fill: #0B0E14; }
+
+/* chú giải số */
+.glegend { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 8px 16px; margin: 10px 0 4px; padding: 0; list-style: none; }
+.glegend li { display: flex; gap: 10px; align-items: flex-start; font-size: 14px; line-height: 1.5; color: var(--kz-text2); margin: 0; }
+.glegend li > i { flex: 0 0 22px; height: 22px; border-radius: 50%; background: var(--kz-gold); color: #0B0E14; font: 800 11.5px/22px var(--g-mono); text-align: center; font-style: normal; }
+
+/* điện thoại: giữ cỡ hình đọc được, vuốt ngang để xem */
+@media (max-width: 640px) {
+  .gfig-svg { overflow-x: auto; -webkit-overflow-scrolling: touch; }
+  .gfig svg { min-width: 620px; }
+  .gfig figcaption::before { content: '↔ '; color: var(--kz-gold); }
+}

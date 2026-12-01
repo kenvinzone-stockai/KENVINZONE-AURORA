@@ -368,6 +368,7 @@ pre{position:relative}
 .sc-q-fb.show{display:block}
 @media (prefers-reduced-motion:reduce){.sc-reveal{opacity:1!important;transform:none!important;transition:none!important}}
 </style>
+<link href="assets/aurora-guide.css?v=1" rel="stylesheet"/>
 </head>
 <body>
 <div aria-hidden="true" id="sc-scroll-progress"></div>
@@ -579,6 +580,13 @@ pre{position:relative}
 <p data-i18n="k60">Vùng mây giữa đường baseline và đường Trailing cho biết trạng thái cloud. Màu nền xanh nhạt hoặc hồng nhạt phản ánh xu hướng hiện tại.</p>
 <h3 data-i18n="k61">Nến vàng và dải nền dọc</h3>
 <p data-i18n="k62">Khi có điểm vào lệnh chất lượng cao, cây nến tín hiệu được tô <span class="gold">vàng</span> và một dải nền dọc toàn màn hình xuất hiện, giúp bạn xác định chính xác thời điểm vào lệnh mà không bị rối mắt. Mặc định áp dụng cho tín hiệu hạng A và 1st Break; bạn đổi được trong nhóm Entry Highlight.</p>
+<figure class="gfig" data-fig="anatomy" data-caption="&lt;b&gt;Đọc nhanh biểu đồ AURORA.&lt;/b&gt; Số trên hình tương ứng với chú giải bên dưới." data-caption-en="&lt;b&gt;Reading an AURORA chart.&lt;/b&gt; The numbers match the legend below."></figure>
+<ul class="glegend">
+<li><i>1</i><span data-i18n="g_leg1">Đường Kenvin Super Trailing (T-SL): xanh khi tăng, hồng khi giảm. Hình thoi là mỗi lần đường được kéo, chấm tròn là điểm đảo chiều.</span></li>
+<li><i>2</i><span data-i18n="g_leg2">Mây Kenvin giữa đường Baseline và đường Trailing: xanh khi thuận tăng, tím khi thuận giảm.</span></li>
+<li><i>3</i><span data-i18n="g_leg3">Nến tín hiệu tô vàng và dải nền dọc (1st Break hoặc hạng A). Nhãn ghi setup, chiều lệnh, hạng và điểm.</span></li>
+<li><i>4</i><span data-i18n="g_leg4">Khung kế hoạch: vùng đỏ là rủi ro (Entry → F-SL), vùng xanh là mục tiêu tới TP2. Giá các mức hiện ở cột bên phải.</span></li>
+</ul>
 </section>
 <!-- 5 -->
 <section id="tin-hieu">
@@ -608,10 +616,15 @@ pre{position:relative}
 <h3 data-i18n="k69">Setup 1st và 2nd Break</h3>
 <p data-i18n="k70">Mỗi khi hệ thống xác nhận một chu kỳ xu hướng mới, bộ đếm được đặt lại. Mỗi lần giá phá vỡ theo hướng xu hướng chính được tính là một cú Break. Cú thứ nhất và thứ hai được lên kế hoạch lệnh.</p>
 <p data-i18n="k71">Vì sao có 2nd Break: ở thị trường nhiễu, cú 1st Break đôi khi bị quét thanh khoản rồi mới chạy. Cú 2nd Break sau đó thường mượt hơn. Nếu cùng một nến vừa là Break vừa là SUNNY, nến đó được tính là Break.</p>
+<figure class="gfig" data-fig="break1" data-caption="&lt;b&gt;⚡ 1st BREAK BUY.&lt;/b&gt; Trong chu kỳ tăng, đường Trailing đảo lên và giá đóng cửa phía trên: nhãn ⚡ 1st BREAK, nến tô vàng kèm dải nền dọc, khung kế hoạch vẽ ngay khi nến đóng. Giá chạm TP1 rồi TP2: kết quả ✓ +1.5R." data-caption-en="&lt;b&gt;⚡ 1st BREAK BUY.&lt;/b&gt; In an up cycle the Trailing line flips up and price closes above it: a ⚡ 1st BREAK label, a highlighted candle with a vertical strip, and the plan box drawn as the candle closes. Price reaches TP1 then TP2: result ✓ +1.5R."></figure>
+<figure class="gfig" data-fig="break2" data-caption="&lt;b&gt;⚡ 2nd BREAK.&lt;/b&gt; Cú 1st Break bị rũ bỏ: đường Trailing đảo xuống và lệnh đóng (EXIT). Khi giá phá lại đường Trailing theo hướng chu kỳ, Aurora gọi 2nd BREAK; cú này thường chạy mượt hơn vì thanh khoản đã bị quét." data-caption-en="&lt;b&gt;⚡ 2nd BREAK.&lt;/b&gt; The 1st Break gets shaken out: the Trailing line flips down and the trade closes (EXIT). When price breaks the Trailing line again in the cycle direction, Aurora calls the 2nd BREAK, which often runs more smoothly because liquidity has been swept."></figure>
+<figure class="gfig" data-fig="sell" data-caption="&lt;b&gt;⚡ 1st BREAK SELL.&lt;/b&gt; Ngược với BUY: nhãn nằm trên nến, F-SL ở trên Entry, TP1 và TP2 ở dưới. Ở STOCK MODE chỉ có chiều BUY." data-caption-en="&lt;b&gt;⚡ 1st BREAK SELL.&lt;/b&gt; The mirror of BUY: the label sits above the candle, F-SL above Entry, TP1 and TP2 below. STOCK MODE is BUY only."></figure>
 <h3>Setup SUNNY</h3>
 <p data-i18n="k72">SUNNY là <strong>tín hiệu mua (hoặc bán) tiếp diễn</strong>: sau một nhịp điều chỉnh, khi thị trường quay lại đúng hướng xu hướng chính, hệ thống phát tín hiệu vào lệnh kèm kế hoạch Entry, Stoploss, chốt lời. SUNNY dùng chung quy tắc SL, TP và thoát lệnh với Break, nhưng được thống kê riêng.</p>
+<figure class="gfig" data-fig="sunny" data-caption="&lt;b&gt;☀ SUNNY.&lt;/b&gt; Xu hướng vẫn tăng và đường Trailing không đảo chiều. Sau một nhịp điều chỉnh, khi thị trường quay lại đúng hướng, Aurora phát ☀ SUNNY với kế hoạch lệnh như Break. Nến chỉ tô vàng khi tín hiệu đạt hạng A." data-caption-en="&lt;b&gt;☀ SUNNY.&lt;/b&gt; The trend is still up and the Trailing line does not flip. After a pullback, when the market turns back in the trend direction, Aurora fires ☀ SUNNY with the same kind of plan as a Break. The candle is highlighted only for Grade A signals."></figure>
 <h3 data-i18n="k73">Tín hiệu Smart (tùy chọn)</h3>
 <p data-i18n="k74">Tín hiệu do Smart Score tạo ra từ các sự kiện xu hướng, chia hạng A và B. Từ V12.2 mặc định <strong>bật</strong> (Trading mode <kbd>Smart + Setups</kbd>). Chọn <kbd>Setups only (Break + SUNNY)</kbd> để chỉ giao dịch hai setup gốc.</p>
+<figure class="gfig" data-fig="smart" data-caption="&lt;b&gt;Tín hiệu Smart.&lt;/b&gt; Phát từ Smart Score (hạng A từ 80, hạng B từ 70), nhãn dạng BUY A kèm điểm. Khi lệnh còn chạy mà có tín hiệu cùng chiều, nhãn +ADD là gợi ý nhồi lệnh, dùng chung SL và TP với lệnh gốc." data-caption-en="&lt;b&gt;Smart signal.&lt;/b&gt; Fired by the Smart Score (Grade A from 80, Grade B from 70), labelled BUY A plus the score. If a same-side signal appears while the trade is open, the +ADD label suggests adding to it, sharing the original SL and TP."></figure>
 <h3>PRO MODE</h3>
 <p data-i18n="k75">Bật PRO MODE để hiện lại toàn bộ tín hiệu gốc của hệ thống KENVIN CLOUD: BREAK, BR123, SUNNY, MAX-1 đến MAX-4, TPb/TPs và nhãn 1st/2nd. Dành cho trader đã quen hệ thống. Nhãn PRO MODE xuất hiện trên nến đang chạy có thể thay đổi cho đến khi nến đóng cửa.</p>
 </section>
@@ -642,6 +655,7 @@ pre{position:relative}
 </tbody>
 </table></div>
 <p data-i18n="k94">Ô <kbd>Opposite Break setup closes the open plan</kbd> (mặc định bật) đảm bảo khi xu hướng đảo và xuất hiện Break ngược chiều, lệnh cũ được đóng để setup mới được vào lệnh.</p>
+<figure class="gfig" data-fig="exit" data-caption="&lt;b&gt;Thoát sớm (EXIT).&lt;/b&gt; Chưa chạm TP1 thì đường Trailing đảo chiều. Với Exit policy Adaptive (mặc định), lệnh đóng ngay tại nến đó thay vì chờ chạm F-SL; nhãn kết quả ghi R thực tế và lý do EXIT." data-caption-en="&lt;b&gt;Early exit (EXIT).&lt;/b&gt; The Trailing line flips before TP1 is reached. With the default Adaptive exit policy the trade closes on that candle instead of waiting for F-SL; the result tag shows the actual R and the EXIT reason."></figure>
 </section>
 <!-- 7 -->
 <!-- Pullback + detail card -->
@@ -661,6 +675,7 @@ pre{position:relative}
 </table></div>
 <p data-i18n="k109">Trong lúc chờ, biểu đồ hiện đường nét đứt màu vàng tại giá chờ kèm nhãn đếm ngược, ví dụ <kbd>⏳ LIMIT SELL 4440 · còn 4 nến</kbd>. Alert gửi loại tín hiệu <kbd>BUY_LIMIT</kbd> hoặc <kbd>SELL_LIMIT</kbd> để bot đặt lệnh chờ.</p>
 <div class="note"><p data-i18n="k110">Dòng <strong>⏳ Pullback</strong> trên Dashboard so sánh R thực tế của Pullback với R nếu vào ngay khi nến Break đóng (lệnh đối chứng chạy ngầm). Xanh nghĩa là Pullback đang tốt hơn trên chart đó. Các ô cài đặt nằm trong nhóm <kbd>PULLBACK ENTRY CHO NẾN BREAK DÀI</kbd>: ngưỡng ATR, mức hồi (38.2%, 50%, 61.8%), số nến chờ và kiểu Stoploss.</p></div>
+<figure class="gfig" data-fig="pullback" data-caption="&lt;b&gt;⏳ Pullback Entry.&lt;/b&gt; Nến Break dài từ 1.8 ATR: nhãn có thêm dòng ⏳ LIMIT 50%, đường vàng nét đứt là giá chờ. Giá hồi về thì khớp lệnh (Entry PB). F-SL vẫn theo đường Trailing tại nến Break nên 1R nhỏ hơn và TP gần hơn." data-caption-en="&lt;b&gt;⏳ Pullback Entry.&lt;/b&gt; A Break candle of 1.8 ATR or more: the label gets an extra ⏳ LIMIT 50% line and the dashed gold line is the pending price. When price pulls back the order fills (Entry PB). F-SL stays on the Trailing line at the Break candle, so 1R is smaller and the targets are closer."></figure>
 <h3 data-i18n="k111">Thẻ chi tiết kế hoạch (Signal detail card)</h3>
 <p data-i18n="k112">Ngoài tooltip khi rê chuột vào nhãn tín hiệu, Aurora có thể hiển thị một thẻ chi tiết gồm thanh điểm, Volume, Phiên, Entry, F-SL, TP1, TP2 và phần trăm tương ứng. Từ V12.2 mặc định bật ở dạng <kbd>Panel · active plan</kbd>, góc phải dưới. Đổi trong nhóm Trade Plan, ô <kbd>Signal detail card</kbd>:</p>
 <ul>
@@ -825,6 +840,7 @@ pre{position:relative}
 <h3 data-i18n="k173">Lệnh ma: đo giá trị thật của bộ lọc</h3>
 <p data-i18n="k174">Mỗi setup bị chặn vẫn được theo dõi ngầm như thể đã vào lệnh, cùng Entry, SL, TP. Kết quả hiện ở dòng <strong>⛔ Filtered</strong>.</p>
 <div class="note"><p data-i18n="k175"><strong>Filtered âm</strong>: bộ lọc đang loại đúng lệnh xấu, nên giữ. <strong>Filtered dương</strong>: bộ lọc đang chặn nhầm lệnh tốt, nên tắt hoặc nới lỏng. Một vài ví dụ đẹp trên biểu đồ không đủ để kết luận; hãy nhìn con số trên nhiều mã.</p></div>
+<figure class="gfig" data-fig="filtered" data-caption="&lt;b&gt;⛔ Setup bị lọc.&lt;/b&gt; Cú 1st Break xuất hiện nhưng không qua bộ lọc (ví dụ điểm 46 dưới mức 50): nhãn xám ⛔ 1st, không có khung kế hoạch và không có alert. Rê chuột vào nhãn để xem lý do. Aurora vẫn theo dõi ngầm như một lệnh ma để thống kê ở dòng ⛔ Filtered." data-caption-en="&lt;b&gt;⛔ Filtered setup.&lt;/b&gt; A 1st Break appears but fails a filter (for example a score of 46, below 50): a grey ⛔ 1st label, no plan box and no alert. Hover over the label to see why. Aurora still tracks it in the background as a ghost trade for the ⛔ Filtered row."></figure>
 </section>
 <!-- 12 -->
 <section id="canh-bao">
@@ -1330,7 +1346,11 @@ pre{position:relative}
 "w_qt": "🎯 Try 3 real situations",
 "w_q1": "Case 1 · Long Break candle",
 "w_q2": "Case 2 · Label but no plan",
-"w_q3": "Case 3 · After TP1"
+"w_q3": "Case 3 · After TP1",
+"g_leg1": "Kenvin Super Trailing line (T-SL): blue when rising, pink when falling. Diamonds mark each time it is pulled up, dots mark a flip.",
+"g_leg2": "Kenvin Cloud between the Baseline and the Trailing line: blue in an uptrend, purple in a downtrend.",
+"g_leg3": "Highlighted signal candle with a vertical strip (1st Break or Grade A). The label shows the setup, side, grade and score.",
+"g_leg4": "Plan box: red is the risk (Entry → F-SL), green is the target up to TP2. The levels are tagged on the right-hand price column."
 };</script><script>
 /* ===== KENVINZONE LANGUAGE ENGINE (VI / EN) =====
    Tiếng Việt nằm sẵn trong HTML. Bản tiếng Anh ở KZ_I18N_EN (sửa câu chữ tại đây). */
@@ -1543,5 +1563,6 @@ window.KZW={"hotspots": [{"vi": "<strong>⚡ Nến tín hiệu tô vàng và d�
   renderAll();
 })();
 </script>
+<script defer src="assets/aurora-guide.js?v=1"></script>
 </body>
 </html>
