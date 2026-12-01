@@ -222,7 +222,8 @@ body{font-family:'Be Vietnam Pro',system-ui,-apple-system,'Segoe UI',Roboto,Aria
 .kz-cta.pro{background:#F3BE62;color:#2A1B00}
 .kz-cta:hover{box-shadow:0 8px 26px -8px rgba(56,213,231,calc(var(--kz-glow)*1.2))}
 .kz-cta.pro:hover{box-shadow:0 8px 26px -8px rgba(243,190,98,calc(var(--kz-glow)*1.3))}
-@media (max-width:1100px){
+@media (min-width:1241px) and (max-width:1380px){.kz-nav{gap:14px;font-size:13.5px}.kz-cta{padding:10px 13px}}
+@media (max-width:1240px){
   .kz-nav{display:none;position:absolute;left:0;right:0;top:100%;flex-direction:column;gap:0;margin:0;background:var(--kz-deep);border-bottom:1px solid var(--kz-line);padding:6px 22px 14px}
   .kz-nav.open{display:flex}
   .kz-nav a{padding:12px 0;border-bottom:1px solid var(--kz-line);font-size:16px;color:var(--kz-text)}
@@ -440,13 +441,13 @@ pre{position:relative}
 <div class="sc-doc-toolbar">
 <div class="sc-doc-search-wrap">
 <span class="sc-doc-search-ico">🔍</span>
-<input class="sc-doc-search" id="sc-doc-search" oninput="filterProDoc(this.value)" placeholder="Tìm kiếm nhanh kiến thức PRO (ví dụ: SMC, Tier 3, 4 ATR, Runner)..." type="search"/>
+<input aria-label="Tìm nhanh trong cẩm nang" data-i18n-aria="Search this guide" data-i18n-ph="Quick search: SMC, Tier 3, Runner, Webhook..." class="sc-doc-search" id="sc-doc-search" oninput="filterProDoc(this.value)" placeholder="Tìm nhanh: SMC, Tier 3, Runner, Webhook..." type="search"/>
 <kbd class="sc-doc-kbd">Ctrl+K</kbd>
 </div>
 <div class="sc-doc-badges">
-<span class="sc-doc-pill">⏱ <b>14 phút</b> đọc</span>
-<span class="sc-doc-pill">📖 Đã đọc: <b id="sc-read-pct">0%</b></span>
-<span class="sc-doc-pill" style="border-color:rgba(185,168,245,.45);color:#D8B4FE">💠 <b>V15.4 Architecture</b></span>
+<span class="sc-doc-pill">⏱ <span data-i18n="w_min"><b>14 phút</b> đọc</span></span>
+<span class="sc-doc-pill">📖 <b id="sc-read-pct">0%</b> <span data-i18n="w_read">đã đọc</span></span>
+<span class="sc-doc-pill" style="border-color:rgba(185,168,245,.45);color:#D8B4FE">💠 <b>V15.4</b></span>
 </div>
 </div>
 <figure aria-label="Minh họa một setup 1st Break trên biểu đồ" class="chart" data-i18n-aria="Illustration of a 1st Break setup on the chart">
@@ -492,15 +493,13 @@ pre{position:relative}
 </g>
 </svg>
 </figure>
-<div class="sc-hotspot-bar">
-<button class="sc-hs-btn active" onclick="showProChartHotspot(0, this)" type="button">⚡ 1. Nến Break Vàng &amp; Dải Dọc</button>
-<button class="sc-hs-btn" onclick="showProChartHotspot(1, this)" type="button">🛑 2. F-SL &amp; Cảnh Báo 4 ATR</button>
-<button class="sc-hs-btn" onclick="showProChartHotspot(2, this)" type="button">🎯 3. Hộp Mục Tiêu TP1 &amp; TP2</button>
-<button class="sc-hs-btn" onclick="showProChartHotspot(3, this)" type="button">🛡 4. T-SL Động &amp; Runner 25%</button>
+<div class="sc-hotspot-bar" role="group" aria-label="Khám phá các thành phần trên biểu đồ" data-i18n-aria="Explore the chart elements">
+<button class="sc-hs-btn active" onclick="kzHotspot(0, this)" type="button" data-i18n="w_hs1">⚡ 1. Nến tín hiệu tô vàng</button>
+<button class="sc-hs-btn" onclick="kzHotspot(1, this)" type="button" data-i18n="w_hs2">🛑 2. F-SL cố định</button>
+<button class="sc-hs-btn" onclick="kzHotspot(2, this)" type="button" data-i18n="w_hs3">🎯 3. TP1 (1R) và TP2 (2R)</button>
+<button class="sc-hs-btn" onclick="kzHotspot(3, this)" type="button" data-i18n="w_hs4">🛡 4. T-SL và Runner</button>
 </div>
-<div class="sc-hs-info" id="sc-hs-desc">
-⚡ <strong>Nến Break Vàng &amp; Dải Dọc:</strong> Tự động đổi màu nến sang Vàng kim và kéo dải màu dọc ngay khi nến tín hiệu đóng cửa hoàn tất (<code>barstate.isconfirmed</code>). Điểm số hiển thị gồm Tầng 1 Base (72), Hạng tín hiệu BUY B và chi tiết 6 họ động lượng.
-</div>
+<div class="sc-hs-info" id="sc-hs-desc"></div>
 </header>
 <section id="gioi-thieu">
 <h2 data-i18n="k5">AURORA PRO là gì</h2>
@@ -532,33 +531,33 @@ pre{position:relative}
 <div class="sc-chk-head">
 <div class="sc-chk-title">
 <span>⚡</span>
-<span>Checklist 5 Bước Chuẩn Bị Vào Lệnh (PRO Cockpit)</span>
+<span data-i18n="w_ct">Checklist 5 bước trước khi vào lệnh</span>
 </div>
-<span class="sc-chk-status" id="sc-chk-status">0/5 HOÀN TẤT</span>
+<span class="sc-chk-status" id="sc-chk-status">0 / 5</span>
 </div>
 <div class="sc-chk-prog-wrap">
 <div class="sc-chk-prog-bar" id="sc-chk-bar"></div>
 </div>
-<div class="sc-chk-list">
-<div class="sc-chk-item" onclick="toggleChecklistItem(this)">
+<div class="sc-chk-list" id="sc-chk-list">
+<div class="sc-chk-item" onclick="kzChk(this)">
 <span class="sc-chk-box">✓</span>
-<div class="sc-chk-txt"><strong>1. Kiểm tra 9 Khung MTF &amp; Dải Mây:</strong> Xác nhận xu hướng chính trên nến đã đóng (Closed Bar) đồng thuận ≥ 65% để không đánh ngược bão lớn.</div>
+<div class="sc-chk-txt" data-i18n="w_c1"><strong>1. Đúng bộ cài đặt nhanh:</strong> Market Preset theo loại tài sản, Trading Style theo cách giữ lệnh, Entry Filter Profile theo mức chọn lọc (<em>Core parity</em>, <em>Balanced</em>, <em>Strict</em>).</div>
 </div>
-<div class="sc-chk-item" onclick="toggleChecklistItem(this)">
+<div class="sc-chk-item" onclick="kzChk(this)">
 <span class="sc-chk-box">✓</span>
-<div class="sc-chk-txt"><strong>2. Đồng Bộ Bộ 3 Lựa Chọn:</strong> Đã chọn đúng <em>Market Preset</em> (Forex/CFD/Crypto/Stock) × <em>Trading Style</em> (Scalp/Intraday/Swing/Prop) × <em>Entry Filter Profile</em> (Balanced/Strict).</div>
+<div class="sc-chk-txt" data-i18n="w_c2"><strong>2. Nến tín hiệu đã đóng và có khung kế hoạch:</strong> chỉ vào lệnh khi nhãn ⚡/💎 BREAK, ☀ SUNNY hoặc SMC đã đóng nến và có khung Entry – F-SL – TP1 – TP2. Nhãn <code>⛔</code> là setup đã bị lọc.</div>
 </div>
-<div class="sc-chk-item" onclick="toggleChecklistItem(this)">
+<div class="sc-chk-item" onclick="kzChk(this)">
 <span class="sc-chk-box">✓</span>
-<div class="sc-chk-txt"><strong>3. Kiểm Tra Điểm 3 Tầng:</strong> Base Score ≥ 70 (Grade A/B), Setup Quality (BreakQ, SunnyQ hoặc SMCQ) và dòng tiền Tier 3 (FVG còn tươi, Liquidity Sweep).</div>
+<div class="sc-chk-txt" data-i18n="w_c3"><strong>3. Đọc tooltip của nhãn:</strong> Base Score và hạng, MTF, Volume. BreakQ, SunnyQ, SMC Q và Tier 3 là điểm tham khảo (mặc định Stats only), không phải điều kiện vào lệnh.</div>
 </div>
-<div class="sc-chk-item" onclick="toggleChecklistItem(this)">
+<div class="sc-chk-item" onclick="kzChk(this)">
 <span class="sc-chk-box">✓</span>
-<div class="sc-chk-txt"><strong>4. Kiểm Soát Cảnh Báo Rủi Ro (⚠SL &gt; 4 ATR):</strong> Nếu Stoploss cấu trúc quá rộng vượt quá 4 ATR, bật Pullback 50% hoặc bỏ qua để bảo vệ hạn mức Drawdown quỹ.</div>
+<div class="sc-chk-txt" data-i18n="w_c4"><strong>4. Kiểm tra độ rộng SL:</strong> nến Break dài thì chờ lệnh <code>⏳ LIMIT</code> Pullback, không đuổi giá. Setup SMC có <code>⚠SL</code> (SL rộng hơn 4 ATR) thì khối lượng sẽ nhỏ; cân nhắc bỏ qua nếu tài khoản quỹ có giới hạn chặt.</div>
 </div>
-<div class="sc-chk-item" onclick="toggleChecklistItem(this)">
+<div class="sc-chk-item" onclick="kzChk(this)">
 <span class="sc-chk-box">✓</span>
-<div class="sc-chk-txt"><strong>5. Khóa Kế Hoạch 1R &amp; Quản Trị Runner:</strong> Tính Lot chính xác theo khoảng cách Entry → F-SL, chốt 50% tại TP1 (dời SL về Hòa vốn), 25% tại TP2 và giữ Runner 25% nếu xu hướng mạnh.</div>
+<div class="sc-chk-txt" data-i18n="w_c5"><strong>5. Khối lượng theo F-SL và kế hoạch thoát:</strong> rủi ro 0.5–1% mỗi lệnh; chốt theo TP1 và TP2 (thêm Runner nếu Trading Style của bạn bật).</div>
 </div>
 </div>
 </div>
@@ -602,7 +601,7 @@ pre{position:relative}
 <li data-i18n="k83"><strong>Scalping:</strong> lệnh ngắn hơn, dời SL về hòa vốn sớm vì khung nhỏ hay quét ngược.</li>
 <li data-i18n="k84"><strong>Intraday:</strong> cân bằng, phù hợp đa số trader làm việc trong ngày.</li>
 <li data-i18n="k85"><strong>Swing:</strong> lệnh giữ lâu hơn, SL cố định như setup gốc. Là phong cách duy nhất bật Runner, vì xu hướng khung lớn đủ dài để phần lệnh còn lại chạy theo.</li>
-<li data-i18n="k86"><strong>Prop Firm:</strong> ưu tiên <strong>giữ tài khoản</strong>: dời SL về hòa vốn sau TP1. Nên kết hợp Entry Filter Profile <kbd>Strict</kbd> và Session mode <kbd>Filter</kbd> (chặn giờ giao phiên).</li>
+<li data-i18n="k86"><strong>Prop Firm:</strong> ưu tiên <strong>giữ tài khoản</strong>: dời SL về hòa vốn sau TP1. Nên kết hợp Entry Filter Profile <kbd>Strict</kbd>. Muốn chặn giờ giao phiên, chọn Market Preset <kbd>Custom</kbd> rồi đặt Session mode <kbd>Filter</kbd> (ô Session mode chỉ có tác dụng khi Market Preset là Custom).</li>
 </ul>
 <h3 data-i18n="k87">⚙ Entry Filter Profile (mức chọn lọc)</h3>
 <div class="tbl"><table>
@@ -619,7 +618,7 @@ pre{position:relative}
 <thead><tr><th data-i18n="k98">Bạn là</th><th>Market Preset</th><th>Trading Style</th><th>Entry profile</th><th>Khung</th></tr></thead>
 <tbody>
 <tr><td data-i18n="k99">Nhà đầu tư cổ phiếu Việt Nam</td><td>STOCK</td><td>Swing</td><td>Core parity</td><td>D1 / H1</td></tr>
-<tr><td data-i18n="k100">Trader quỹ (FTMO, The5ers…) giao dịch vàng</td><td>CFD</td><td>Prop Firm</td><td>Strict + Session Filter</td><td>M15 / H1</td></tr>
+<tr><td data-i18n="k100">Trader quỹ (FTMO, The5ers…) giao dịch vàng</td><td>CFD</td><td>Prop Firm</td><td>Strict</td><td>M15 / H1</td></tr>
 <tr><td data-i18n="k101">Trader quỹ Futures (Topstep, Bulenox…) giao dịch NQ</td><td>Custom (chart NQ1!)</td><td>Prop Firm</td><td>Strict + Session Filter</td><td>M5 / M15</td></tr>
 <tr><td data-i18n="k102">Trader Crypto Futures trong ngày</td><td>CRYPTO</td><td>Intraday</td><td>Core parity</td><td>M15 / H1</td></tr>
 <tr><td data-i18n="k103">Scalper vàng</td><td>CFD</td><td>Scalping</td><td>Balanced</td><td>M5</td></tr>
@@ -730,86 +729,43 @@ pre{position:relative}
 <div class="note"><p data-i18n="k175"><strong>Ba chế độ</strong> cho Setup Quality và Tier 3: <kbd>Off</kbd> · <kbd>Stats only</kbd> (mặc định: chấm và thống kê, không đổi tín hiệu) · <kbd>Filter (experimental)</kbd> (chặn setup dưới ngưỡng). Một tầng điểm có giá trị khi R trung bình <strong>tăng dần</strong> từ nhóm điểm thấp lên nhóm điểm cao, và lặp lại trên nhiều mã. Từ V15.4, phân tích theo nhóm điểm làm trên file CSV của Strategy Validator (tên lệnh có sẵn điểm Q và T3). <kbd>SMC Quality mode</kbd> cũng có hai chế độ Stats only (mặc định) và Filter.</p></div>
 <h3 data-i18n="k306">Runner sau TP2</h3>
 <p data-i18n="k176">Ô <kbd>⑤ Runner sau TP2</kbd> (nhóm Tier 3): <strong>Off</strong> chốt 50% TP1 · 50% TP2. <strong>Always 25%</strong>: 50% TP1 · 25% TP2 · 25% chạy tiếp, SL của phần này khóa tại TP1 rồi kéo theo đường Trailing (chỉ kéo về phía có lợi). <strong>Adaptive</strong>: chỉ giữ Runner khi Runner suitability lúc vào lệnh đạt ngưỡng.</p>
+<!-- AURORA SCORE LAB (minh họa, song ngữ) -->
+<style>#kzl-adv strong{color:#F8FAFC}#kzl-adv kbd{color:#E6EEF8}</style>
 <div class="pr-lab-card">
-<div style="display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px;margin-bottom:12px;">
-<div>
-<div style="font:800 16px/1.2 'Be Vietnam Pro',sans-serif;color:var(--kz-strong);display:flex;align-items:center;gap:8px;">
-<span>🧪</span>
-<span>Phòng Thí Nghiệm Đánh Giá 3 Tầng PRO (V15.4 Scoring Simulator)</span>
+<div class="sc-chk-head" style="display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px;margin-bottom:10px">
+<h4 class="sc-chk-title" style="margin:0;font-weight:800;color:var(--kz-strong)" data-i18n="w_lt">🧪 Thử chấm điểm một cú 1st Break BUY</h4>
+<span class="sc-chk-status" id="kzl-pill" style="font:700 12px/1 'JetBrains Mono',monospace;padding:6px 11px;border-radius:999px;background:var(--kz-deep);border:1px solid var(--kz-line)">—</span>
 </div>
-<div style="font-size:12.5px;color:var(--kz-muted);margin-top:3px;">
-        Bật/tắt các điều kiện thực tế để kiểm tra cách Tầng 1 (Base), Tầng 2 (Setup Quality), Tầng 3 (Dòng tiền lớn) và Bộ chặn Rủi ro (⚠SL) quyết định đóng lệnh.
-      </div>
-</div>
-<span class="tag buyB" style="border-color:rgba(243,190,98,.5);color:#F3BE62">Interactive Live Simulator</span>
-</div>
+<p style="margin:0 0 10px;font-size:13.5px;color:var(--kz-muted)" data-i18n="w_li">Chọn Entry Filter Profile, bật hoặc tắt từng nhóm của Base Score (con số là trọng số mặc định) và xem cú 1st Break được vào lệnh, xếp hạng hay bị lọc.</p>
 <div class="pr-lab-grid">
-<div style="display:grid;gap:12px;">
-<div>
-<div style="font:700 11px/1 'JetBrains Mono',monospace;color:var(--kz-cyan);text-transform:uppercase;margin-bottom:6px;">TẦNG 1 · BASE SCORE (0–100 PTS)</div>
-<div class="pr-fam-list">
-<button class="pr-fam-btn active" data-pts="35" data-type="base" onclick="togglePrScore(this)" type="button">
-<span>▲ Xu hướng chính + Mây Kenvin</span>
-<span class="pr-fam-pts">+35</span>
-</button>
-<button class="pr-fam-btn active" data-pts="25" data-type="base" onclick="togglePrScore(this)" type="button">
-<span>▲ Đồng thuận 9 Khung MTF</span>
-<span class="pr-fam-pts">+25</span>
-</button>
-<button class="pr-fam-btn active" data-pts="20" data-type="base" onclick="togglePrScore(this)" type="button">
-<span>🔊 RVOL Time-Of-Day ≥ 1.5x</span>
-<span class="pr-fam-pts">+20</span>
-</button>
-<button class="pr-fam-btn active" data-pts="20" data-type="base" onclick="togglePrScore(this)" type="button">
-<span>🛡 Vị trí giá thuận Trailing</span>
-<span class="pr-fam-pts">+20</span>
-</button>
+<div style="display:grid;gap:10px;align-content:start">
+<div class="pr-fam-list" style="grid-template-columns:repeat(3,1fr)">
+<button class="pr-fam-btn kzl-prof active" data-min="50" onclick="kzLab(this)" type="button"><span data-i18n="w_p1">Core parity</span><span class="pr-fam-pts">≥50</span></button>
+<button class="pr-fam-btn kzl-prof" data-min="55" onclick="kzLab(this)" type="button"><span data-i18n="w_p2">Balanced</span><span class="pr-fam-pts">≥55</span></button>
+<button class="pr-fam-btn kzl-prof" data-min="60" onclick="kzLab(this)" type="button"><span data-i18n="w_p3">Strict</span><span class="pr-fam-pts">≥60</span></button>
 </div>
-</div>
-<div>
-<div style="font:700 11px/1 'JetBrains Mono',monospace;color:var(--kz-gold);text-transform:uppercase;margin-bottom:6px;">TẦNG 2 &amp; 3 · SETUP QUALITY &amp; DÒNG TIỀN TIER 3</div>
-<div class="pr-fam-list">
-<button class="pr-fam-btn active violet" data-pts="15" data-type="qual" onclick="togglePrScore(this)" type="button">
-<span>💎 FVG Tươi Chưa Bị Lấp (Fresh)</span>
-<span class="pr-fam-pts">+15</span>
-</button>
-<button class="pr-fam-btn active violet" data-pts="15" data-type="qual" onclick="togglePrScore(this)" type="button">
-<span>💧 Liquidity Sweep + MSS Đảo Chiều</span>
-<span class="pr-fam-pts">+15</span>
-</button>
-<button class="pr-fam-btn violet" data-pts="10" data-type="qual" onclick="togglePrScore(this)" type="button">
-<span>📊 CVD Tích Lũy Dương &amp; Hấp Thụ</span>
-<span class="pr-fam-pts">+10</span>
-</button>
-<button class="pr-fam-btn danger" data-type="block" onclick="togglePrScore(this)" type="button">
-<span>⚠ Cảnh Báo SL &gt; 4 ATR (Quá Rộng)</span>
-<span class="pr-fam-pts">CHẶN LỆNH</span>
-</button>
-</div>
-</div>
-</div>
-<div class="pr-lab-out">
-<div style="font:700 11px/1 'JetBrains Mono',monospace;color:var(--kz-muted);text-transform:uppercase;">KẾT QUẢ ĐỒNG THUẬN 3 TẦNG</div>
-<div class="pr-lab-dial">
-<svg style="width:72px;height:72px;" viewBox="0 0 76 76">
-<circle cx="38" cy="38" fill="none" r="30" stroke="rgba(255,255,255,.08)" stroke-width="7"></circle>
-<circle cx="38" cy="38" fill="none" id="pr-lab-circle" r="30" stroke="#F3BE62" stroke-dasharray="188" stroke-dashoffset="28" stroke-linecap="round" stroke-width="7" style="transition:stroke-dashoffset .3s ease, stroke .3s ease;" transform="rotate(-90 38 38)"></circle>
-<text fill="#FFFFFF" font-family="JetBrains Mono, monospace" font-size="19" font-weight="800" id="pr-lab-score" text-anchor="middle" x="38" y="44">85</text>
-</svg>
-<div style="text-align:left;">
-<div id="pr-lab-grade" style="font:800 14px/1 'JetBrains Mono',monospace;color:#34D399;">GRADE A · PASS</div>
-<div id="pr-lab-status" style="font-size:12px;color:var(--kz-muted);margin-top:4px;">Đủ chuẩn mở hộp kế hoạch 1:2 R:R khi đóng nến.</div>
-</div>
-</div>
-<div>
-<div style="font:600 11px/1 'JetBrains Mono',monospace;color:var(--kz-muted);margin-bottom:4px;">NHÃN HIỂN THỊ TRÊN BIỂU ĐỒ TRADINGVIEW:</div>
-<div class="pr-lab-preview-tag" id="pr-lab-tag" style="background:#0F1D35;border:1px solid #38D5E7;color:#38D5E7;">
-          ⚡ 1st BREAK BUY · GRADE A (85) · FVG+SWEEP ✓
-        </div>
-</div>
-</div>
-</div>
-</div>
+<div class="pr-fam-list" id="kzl-fams">
+<button class="pr-fam-btn kzl-fam active" data-w="15" onclick="kzLab(this)" type="button"><span data-i18n="w_f1">Xu hướng (Trend)</span><span class="pr-fam-pts">15</span></button>
+<button class="pr-fam-btn kzl-fam active" data-w="10" onclick="kzLab(this)" type="button"><span data-i18n="w_f2">Động lượng (Momentum)</span><span class="pr-fam-pts">10</span></button>
+<button class="pr-fam-btn kzl-fam active" data-w="25" onclick="kzLab(this)" type="button"><span data-i18n="w_f3">Cấu trúc, vị trí (Structure)</span><span class="pr-fam-pts">25</span></button>
+<button class="pr-fam-btn kzl-fam" data-w="15" onclick="kzLab(this)" type="button"><span data-i18n="w_f4">Biến động (Volatility)</span><span class="pr-fam-pts">15</span></button>
+<button class="pr-fam-btn kzl-fam active" data-w="25" onclick="kzLab(this)" type="button"><span data-i18n="w_f5">Dòng tiền, volume (Flow)</span><span class="pr-fam-pts">25</span></button>
+<button class="pr-fam-btn kzl-fam" data-w="10" onclick="kzLab(this)" type="button"><span data-i18n="w_f6">Rủi ro đuổi giá (Execution)</span><span class="pr-fam-pts">10</span></button>
+<button class="pr-fam-btn kzl-flag active" data-flag="ses" onclick="kzLab(this)" style="grid-column:1/-1" type="button"><span data-i18n="w_fs">🔀 Phiên London–NY (FOREX: Session = Score)</span><span class="pr-fam-pts">+10</span></button>
+<button class="pr-fam-btn kzl-flag violet" data-flag="sweep" onclick="kzLab(this)" style="grid-column:1/-1" type="button"><span data-i18n="w_fw">💧 Có quét thanh khoản ngay trước cú Break</span><span class="pr-fam-pts">💎</span></button>
+<button class="pr-fam-btn kzl-flag danger" data-flag="gate" onclick="kzLab(this)" style="grid-column:1/-1" type="button"><span data-i18n="w_fg">⛔ Một bộ lọc khác chặn (SL Break quá xa theo Profile, volume gate, phiên Filter)</span><span class="pr-fam-pts">BLOCK</span></button>
+</div></div>
+<div class="pr-lab-out" style="display:grid;gap:10px;align-content:start">
+<div style="display:flex;align-items:center;gap:12px">
+<svg height="76" viewBox="0 0 80 80" width="76" aria-hidden="true"><circle cx="40" cy="40" fill="none" r="32" stroke="rgba(148,163,184,.18)" stroke-width="7"></circle><circle cx="40" cy="40" fill="none" id="kzl-arc" r="32" stroke="#34D399" stroke-dasharray="201" stroke-dashoffset="30" stroke-linecap="round" stroke-width="7" transform="rotate(-90 40 40)" style="transition:stroke-dashoffset .3s ease,stroke .3s ease"></circle><text fill="#FFFFFF" font-family="JetBrains Mono, monospace" font-size="18" font-weight="800" id="kzl-num" text-anchor="middle" x="40" y="46">0</text></svg>
+<div style="text-align:left">
+<div style="font:700 11px 'JetBrains Mono',monospace;color:#94A3B8" data-i18n="w_lab_tagcap">NHÃN TRÊN BIỂU ĐỒ:</div>
+<div id="kzl-tag" style="display:inline-block;margin-top:5px;padding:6px 10px;border-radius:6px;font:800 12.5px/1.35 'JetBrains Mono',monospace;text-align:center">—</div>
+</div></div>
+<div id="kzl-adv" style="font-size:13px;line-height:1.5;color:#CBD5E1"></div>
+<div style="font-size:12px;line-height:1.5;color:#94A3B8" data-i18n="w_lx">Setup Quality (BreakQ) và Tier 3 là các tầng riêng, mặc định Stats only: hiện trong tooltip và thống kê, không thay đổi kết quả ở trên.</div>
+<div style="font-size:12px;line-height:1.5;color:#94A3B8;border-top:1px dashed rgba(148,163,184,.3);padding-top:8px" data-i18n="w_ln">Minh họa đơn giản: nhóm bật được tính trọn điểm. Trên biểu đồ, mỗi nhóm được chấm 0–100 rồi lấy trung bình theo trọng số; nhóm Flow tự bỏ qua khi không có dữ liệu volume.</div>
+</div></div></div>
 </section>
 <section id="dashboard">
 <h2 data-i18n="k13">Dashboard thống kê</h2>
@@ -854,7 +810,7 @@ pre{position:relative}
 </tbody>
 </table></div>
 <h3 data-i18n="k201">Thẻ chi tiết kế hoạch</h3>
-<p data-i18n="k202">Ô <kbd>Signal detail card</kbd> (nhóm Trade Plan) hiển thị thẻ kế hoạch với thanh điểm, Entry, F-SL, TP1, TP2. Chế độ <strong>Panel</strong> đặt thẻ trong bảng cố định (8 vị trí ở ô <kbd>Card panel position</kbd>), không che nhãn và nến. Nên đặt khác góc với Dashboard chính.</p>
+<p data-i18n="k202">Ô <kbd>Signal detail card</kbd> (nhóm Trade Plan, mặc định <kbd>Off</kbd>) hiển thị thẻ kế hoạch với thanh điểm, Entry, F-SL, TP1, TP2. Chế độ <strong>Panel</strong> đặt thẻ trong bảng cố định (8 vị trí ở ô <kbd>Card panel position</kbd>), không che nhãn và nến. Nên đặt khác góc với Dashboard chính.</p>
 </section>
 <section id="volume">
 <h2>Volume &amp; Volume Quality</h2>
@@ -873,7 +829,7 @@ pre{position:relative}
 </section>
 <section id="phien">
 <h2 data-i18n="k14">Phiên giao dịch</h2>
-<p data-i18n="k216">Áp dụng cho chart intraday. Giờ London và New York tự điều chỉnh theo giờ mùa hè/mùa đông. Ô <kbd>Session mode</kbd> mặc định <kbd>Auto (theo Market Preset)</kbd>: STOCK tắt, FOREX dùng Score, CFD / CRYPTO / Custom dùng Stats only. Chọn một chế độ cụ thể để ghi đè ở mọi Market Preset, ví dụ tài khoản quỹ chọn Filter.</p>
+<p data-i18n="k216">Áp dụng cho chart intraday. Giờ London và New York tự điều chỉnh theo giờ mùa hè/mùa đông. Chế độ phiên đi theo Market Preset: STOCK tắt, FOREX dùng Score, CFD và CRYPTO dùng Stats only. Ô <kbd>Session mode</kbd> chỉ áp dụng khi Market Preset là <kbd>Custom</kbd> (mặc định Stats only); muốn dùng Filter, ví dụ cho tài khoản quỹ, hãy chọn Market Preset Custom.</p>
 <ul>
 <li data-i18n="k217"><kbd>Stats only</kbd>: chỉ thống kê kết quả theo phiên (khuyến nghị lúc đầu).</li>
 <li data-i18n="k218"><kbd>Score</kbd>: cộng/trừ điểm theo phiên (mặc định London–NY +10, London/NY +5, giao phiên −10).</li>
@@ -883,7 +839,7 @@ pre{position:relative}
 <section id="canh-bao">
 <h2 data-i18n="k15">Cảnh báo (Alert)</h2>
 <h3 data-i18n="k220">Cho giao dịch thủ công</h3>
-<p data-i18n="k221">Tạo alert với các điều kiện có sẵn: <kbd>AURORA 1st BREAK BUY setup</kbd>, <kbd>AURORA SUNNY BUY setup</kbd>, <kbd>AURORA SMC BUY setup</kbd>, <kbd>AURORA PULLBACK LIMIT placed</kbd>… (và bản SELL tương ứng). Các alert này chỉ kêu khi lệnh thực sự được vào.</p>
+<p data-i18n="k221">Tạo alert với các điều kiện có sẵn (mỗi loại có bản BUY và SELL): <kbd>AURORA 1st BREAK … setup</kbd>, <kbd>AURORA 2nd BREAK … setup</kbd>, <kbd>AURORA SUNNY … setup</kbd>, <kbd>AURORA SMC … setup</kbd> và <kbd>AURORA PULLBACK LIMIT placed</kbd>. Các alert setup chỉ kêu khi lệnh thực sự được vào; khi nến Break dài chuyển sang lệnh chờ, alert kêu là PULLBACK LIMIT placed. Ngoài ra có <kbd>AURORA HIGHLIGHT BUY / SELL</kbd> (nến được tô vàng), và khi Trading mode có Smart: <kbd>AURORA BUY A / B</kbd>, <kbd>AURORA SELL A / B</kbd>, <kbd>AURORA EXIT</kbd>.</p>
 <h3>Cho bot / webhook</h3>
 <p data-i18n="k222">Tạo <strong>một</strong> alert với điều kiện <kbd>Any alert() function call</kbd>. Aurora gửi JSON có <kbd>version</kbd>, <kbd>event</kbd>, <kbd>signal_id</kbd> để bot chống trùng:</p>
 <div class="tbl"><table>
@@ -896,12 +852,12 @@ pre{position:relative}
 <tr><td>RUNNER_ACTIVATED · UPDATE_STOP · RUNNER_EXIT</td><td data-i18n="k227">Vòng đời phần Runner (dời SL kèm <kbd>parent_id</kbd>)</td></tr>
 </tbody>
 </table></div>
-<pre>{"system":"KENVIN_AURORA","version":"15.4","event":"ENTRY_MARKET",
+<pre>{"system":"KENVIN_AURORA","version":"15.3-rc5","event":"ENTRY_MARKET",
  "signal_id":"OANDA:XAUUSD|15|1790000000000|ENTRY_MARKET",
  "side":"LONG","signal":"BUY","setup":"SMC SWEEP","grade":"B","score":72,
  "setup_quality":61,"tier3_quality":70,"runner_planned":false,
  "tp1_pct":50,"tp2_pct":50,"price":4161.02,"sl":4151.36,"tp1":4170.68,"tp2":4180.34}</pre>
-<p data-i18n="k228">Alert JSON chỉ gửi <strong>khi nến đã đóng</strong>; nếu trên cùng một nến có nhiều sự kiện (ví dụ đóng lệnh cũ rồi mở lệnh đảo chiều) thì tất cả đều được gửi. Từ V15.4, các alert sự kiện thô (X Cross, SUNNY / Break chưa lọc) đã được bỏ; sau khi cập nhật, hãy xóa và tạo lại toàn bộ alert.</p>
+<p data-i18n="k228">Trường <kbd>version</kbd> là chuỗi phiên bản do chỉ báo gửi (bản hiện tại: <kbd>15.3-rc5</kbd>); bot nên ghi lại nhưng không lọc cứng theo một giá trị. Alert JSON chỉ gửi <strong>khi nến đã đóng</strong>; nếu trên cùng một nến có nhiều sự kiện (ví dụ đóng lệnh cũ rồi mở lệnh đảo chiều) thì tất cả đều được gửi. Từ V15.4, các alert sự kiện thô (X Cross, SUNNY / Break chưa lọc) đã được bỏ; sau khi cập nhật, hãy xóa và tạo lại toàn bộ alert.</p>
 <div class="warn"><p data-i18n="k229">Bot cần lưu <kbd>signal_id</kbd> / <kbd>order_id</kbd> đã xử lý để bỏ qua tin nhắn trùng. Trạng thái vị thế thật luôn lấy từ sàn. Hãy chạy thử trên tài khoản demo trước khi dùng tiền thật.</p></div>
 </section>
 <section id="validator">
@@ -990,7 +946,7 @@ pre{position:relative}
 <tr><td>External volume mapping</td><td data-i18n="k280">Auto theo mã chart · Manual</td></tr>
 <tr><td>RVOL method</td><td data-i18n="k281">Theo giờ trong ngày (khuyến nghị) · Rolling</td></tr>
 <tr><td>Break / SUNNY / SMC volume gate</td><td data-i18n="k282">Off · RVOL ≥ Strong · Volume Quality ≥ min (mỗi nhóm một ô)</td></tr>
-<tr><td>Session mode</td><td data-i18n="k283">Auto (theo Market Preset, mặc định) · Off · Stats only · Score · Filter</td></tr>
+<tr><td>Session mode</td><td data-i18n="k283">Off · Stats only (mặc định) · Score · Filter. Chỉ áp dụng khi Market Preset = Custom</td></tr>
 </tbody></table></div></div></details>
 </section>
 <section id="rui-ro">
@@ -1002,26 +958,19 @@ pre{position:relative}
 <li data-i18n="k287"><strong>Thống kê chưa tính phí</strong> và trượt giá. Dùng Validator để có con số sau chi phí.</li>
 </ul>
 <div class="pr-quiz-card">
-<div style="font:800 16px/1.2 'Be Vietnam Pro',sans-serif;color:var(--kz-strong);display:flex;align-items:center;gap:8px;">
-<span>🎯</span>
-<span>Trắc Nghiệm Kỷ Luật Quản Trị Rủi Ro PRO (3 Tình Huống Thực Chiến)</span>
+<div style="display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px">
+<div style="font:800 16px/1.2 'Be Vietnam Pro',sans-serif;color:var(--kz-strong)" data-i18n="w_qt">🎯 Thử xử lý 3 tình huống thực tế</div>
+<span id="kzq-score" style="font:700 12px/1 'JetBrains Mono',monospace;color:var(--kz-gold)"></span>
 </div>
-<p style="font-size:13px;color:var(--kz-muted);margin:4px 0 10px;">Thử sức xử lý 3 tình huống nhạy cảm nhất mà trader chuyên nghiệp thường đối mặt trên AURORA PRO:</p>
-<div class="pr-quiz-tabs">
-<button class="pr-q-tab active" onclick="loadProQuiz(0, this)" type="button">Tình huống 1: Nến Break Bung &gt; 2.5 ATR</button>
-<button class="pr-q-tab" onclick="loadProQuiz(1, this)" type="button">Tình huống 2: Cảnh Báo ⚠SL &gt; 4 ATR</button>
-<button class="pr-q-tab" onclick="loadProQuiz(2, this)" type="button">Tình huống 3: Quản Trị Runner 25% Sau TP2</button>
+<div class="pr-quiz-tabs" id="kzq-tabs" style="margin-top:10px">
+<button class="pr-q-tab active" onclick="kzQuiz(0)" type="button" data-i18n="w_q1">Tình huống 1 · Nến Break dài</button>
+<button class="pr-q-tab" onclick="kzQuiz(1)" type="button" data-i18n="w_q2">Tình huống 2 · SMC có ⚠SL</button>
+<button class="pr-q-tab" onclick="kzQuiz(2)" type="button" data-i18n="w_q3">Tình huống 3 · Runner sau TP2</button>
 </div>
 <div id="pr-quiz-body">
-<div id="pr-q-scenario" style="font-weight:700;font-size:14px;color:var(--kz-text);margin-bottom:8px;">
-      Nến 1st Break BUY đóng cửa với độ dài lên tới 2.8 ATR. Hệ thống hiển thị cảnh báo nến bung quá dài. Bạn xử lý thế nào?
-    </div>
-<div class="pr-q-opts" id="pr-q-options">
-<button class="pr-q-opt" onclick="answerProQuiz(0, false, this)">A. Vào lệnh BUY Market ngay tại giá đóng nến để không bị lỡ sóng tăng mạnh.</button>
-<button class="pr-q-opt" onclick="answerProQuiz(0, true, this)">B. Bật chế độ Pullback 50% Limit: Chờ giá hồi về nửa thân nến để F-SL gần hơn ~35% và TP khả thi hơn.</button>
-<button class="pr-q-opt" onclick="answerProQuiz(0, false, this)">C. Mở thêm lệnh BUY x2 volume vì nến to chứng tỏ phe mua cực mạnh.</button>
-</div>
-<div class="pr-q-fb" id="pr-q-feedback"></div>
+<div id="kzq-q" style="font-weight:700;font-size:14px;color:var(--kz-text);margin-bottom:8px"></div>
+<div class="pr-q-opts" id="kzq-opts"></div>
+<div class="pr-q-fb" id="kzq-fb"></div>
 </div>
 </div>
 <div class="warn"><p data-i18n="k288">KENVINZONE AURORA là công cụ hỗ trợ phân tích, không phải lời khuyên đầu tư và không cam kết lợi nhuận. Kết quả quá khứ không đảm bảo tương lai. Giao dịch có rủi ro mất vốn.</p></div>
@@ -1031,10 +980,10 @@ pre{position:relative}
 <details><summary data-i18n="k289">Tín hiệu có vẽ lại (repaint) không?</summary><div class="inner"><p data-i18n="k290">Ở chế độ mặc định (<kbd>Confirm signals on bar close</kbd> bật), tín hiệu chỉ xác nhận khi nến đóng cửa. Nếu tắt tùy chọn này, điều kiện có thể thay đổi trong lúc nến đang chạy. Dữ liệu khung lớn luôn lấy từ nến đã đóng; swing SMC xác nhận sau 3 nến.</p></div></details>
 <details><summary data-i18n="k291">Vì sao Dashboard không có lệnh SMC?</summary><div class="inner"><p data-i18n="k292">Kiểm tra: chu kỳ đã qua warm-up chưa (cần thấy điểm bắt đầu một chu kỳ xu hướng), Min score for SMC có quá cao không, Trading mode có đang ở "Smart only" không, và bộ lọc volume/phiên có đang chặn không.</p></div></details>
 <details><summary data-i18n="k293">Market Preset, Trading Style và Entry Filter Profile có xung đột không?</summary><div class="inner"><p data-i18n="k294">Không. Market Preset quyết định dữ liệu (chiều lệnh, nguồn volume, phiên mặc định); Trading Style quyết định cách giữ và thoát lệnh; Entry Filter Profile quyết định setup nào đủ chuẩn để vào lệnh.</p></div></details>
-<details><summary data-i18n="k295">Tôi chỉnh một ô nhưng không thấy thay đổi?</summary><div class="inner"><p data-i18n="k296">Ô đó có thể đang bị ghi đè: Market Preset (Direction, Volume Engine), Trading Style (giữ lệnh, hòa vốn, Pullback, Runner) hoặc Entry Filter Profile (Min score, Max SL distance). Chọn <kbd>Custom</kbd> ở ô tương ứng để dùng giá trị của bạn. Với Session mode, chọn một chế độ khác Auto.</p></div></details>
+<details><summary data-i18n="k295">Tôi chỉnh một ô nhưng không thấy thay đổi?</summary><div class="inner"><p data-i18n="k296">Ô đó có thể đang bị ghi đè: Market Preset (Direction, Volume Engine, Session mode), Trading Style (giữ lệnh, hòa vốn, Pullback, Runner) hoặc Entry Filter Profile (Min score, Max SL distance). Chọn <kbd>Custom</kbd> ở ô tương ứng để dùng giá trị của bạn.</p></div></details>
 <details><summary data-i18n="k297">Dùng trên điện thoại được không?</summary><div class="inner"><p data-i18n="k298">Được. Chọn Dashboard layout = Mini để có bảng LIVE gọn. Ô này không bị Trading Style ghi đè.</p></div></details>
 <details><summary data-i18n="k299">V15.4 khác V15.2 thế nào?</summary><div class="inner"><p data-i18n="k300">Trading Style chỉ còn quản lý lệnh; bộ lọc vào lệnh chuyển sang Entry Filter Profile, nên chọn Scalping hay Prop Firm không còn âm thầm làm mất setup. SUNNY và SMC có bộ lọc volume riêng, SMC cảnh báo khi Stoploss cấu trúc quá rộng, setup bị lọc ở cả ba nhóm đều hiện lý do, Score mặc định là Family và FOREX dùng Session Score giống AURORA STANDARD V12.2.</p></div></details>
-<details><summary data-i18n="k301">Đang dùng V15.2, cập nhật lên V15.4 thế nào?</summary><div class="inner"><p data-i18n="k302">Chỉ báo đã có trên biểu đồ vẫn giữ cài đặt cũ. Mở Settings, bấm <kbd>Defaults</kbd> rồi <kbd>Reset settings</kbd> (hoặc xóa và thêm lại chỉ báo), chọn lại Market Preset, Trading Style, Entry Filter Profile, sau đó xóa và tạo lại toàn bộ alert. Nếu trước đây bạn dùng Prop Firm, hãy chọn thêm Entry Filter Profile Strict và Session mode Filter để giữ mức thận trọng như cũ.</p></div></details>
+<details><summary data-i18n="k301">Đang dùng V15.2, cập nhật lên V15.4 thế nào?</summary><div class="inner"><p data-i18n="k302">Chỉ báo đã có trên biểu đồ vẫn giữ cài đặt cũ. Mở Settings, bấm <kbd>Defaults</kbd> rồi <kbd>Reset settings</kbd> (hoặc xóa và thêm lại chỉ báo), chọn lại Market Preset, Trading Style, Entry Filter Profile, sau đó xóa và tạo lại toàn bộ alert. Nếu trước đây bạn dùng Prop Firm, hãy chọn thêm Entry Filter Profile Strict; muốn chặn giờ giao phiên như cũ, chọn Market Preset Custom và Session mode Filter.</p></div></details>
 </section>
 <footer>
 <p data-i18n="k303">KENVINZONE AURORA PRO · phát triển bởi Trader KenvinHoang (Tele @KenvinHoang) · kenvinzone.com</p>
@@ -1172,7 +1121,7 @@ pre{position:relative}
 "k83": "<strong>Scalping:</strong> shorter trades, early move to breakeven because low timeframes often sweep back.",
 "k84": "<strong>Intraday:</strong> balanced, suits most intraday traders.",
 "k85": "<strong>Swing:</strong> longer trades with the fixed SL of the original setup. The only style that turns on the Runner, because higher-timeframe trends run long enough for the remaining position to follow.",
-"k86": "<strong>Prop Firm:</strong> <strong>account protection</strong> first: move SL to breakeven after TP1. Combine it with Entry Filter Profile <kbd>Strict</kbd> and Session mode <kbd>Filter</kbd> (blocks session transitions).",
+"k86": "<strong>Prop Firm:</strong> <strong>account protection</strong> first: move SL to breakeven after TP1. Combine it with Entry Filter Profile <kbd>Strict</kbd>. To block session transitions, choose Market Preset <kbd>Custom</kbd> and set Session mode to <kbd>Filter</kbd> (the Session mode box only applies when the Market Preset is Custom).",
 "k87": "⚙ Entry Filter Profile (selectivity)",
 "k88": "Minimum score BREAK / SUNNY / SMC",
 "k89": "Maximum Break SL",
@@ -1288,7 +1237,7 @@ pre{position:relative}
 "k199": "Score, Volume and Session on the current bar. Green background = if a setup triggered now, it would be entered.",
 "k200": "Current F-SL / T-SL and the latest signal.",
 "k201": "Trade detail card",
-"k202": "The <kbd>Signal detail card</kbd> box (Trade Plan group) shows a plan card with a score bar, Entry, F-SL, TP1, TP2. <strong>Panel</strong> mode places the card in a fixed table (8 positions in <kbd>Card panel position</kbd>), never covering labels or candles. Put it in a different corner from the main Dashboard.",
+"k202": "The <kbd>Signal detail card</kbd> box (Trade Plan group, <kbd>Off</kbd> by default) shows a plan card with a score bar, Entry, F-SL, TP1, TP2. <strong>Panel</strong> mode places the card in a fixed table (8 positions in <kbd>Card panel position</kbd>), never covering labels or candles. Put it in a different corner from the main Dashboard.",
 "k203": "The Volume Engine adds points to the Base Score from 5 factors you can switch on or off: ① RVOL · ② position versus VWAP · ③ Chaikin Money Flow · ④ lower-timeframe Delta · ⑤ open interest (crypto). Factors without data are skipped, not penalised.",
 "k204": "Volume filters for setups",
 "k205": "Since V15.4 each setup family has its own box: <kbd>Break setup volume gate</kbd>, <kbd>SUNNY volume gate</kbd> and <kbd>SMC volume gate</kbd> (all Off by default), so one family’s filter never silently blocks another. The options are the same:",
@@ -1302,19 +1251,19 @@ pre{position:relative}
 "k213": "Combined score: RVOL 35% · Delta 25% · Effort vs Result 20% · Expansion 20%",
 "k214": "Start with a threshold of <strong>45</strong>, Break volume window = 3, ④ Delta on",
 "k215": "<strong>Missing volume data = everything blocked.</strong> When the filter is on without data (forex, CFDs without futures data), every setup is blocked for safety. Always validate a filter with the ⛔ Filtered row: if it is positive, the filter is blocking good trades.",
-"k216": "Intraday charts only. London and New York hours adjust automatically for daylight saving. The <kbd>Session mode</kbd> box defaults to <kbd>Auto (theo Market Preset)</kbd>: STOCK off, FOREX Score, CFD / CRYPTO / Custom Stats only. Choose a specific mode to override it in any Market Preset, for example Filter for a funded account.",
+"k216": "Intraday charts only. London and New York hours adjust automatically for daylight saving. The session mode follows the Market Preset: STOCK off, FOREX Score, CFD and CRYPTO Stats only. The <kbd>Session mode</kbd> box only applies when the Market Preset is <kbd>Custom</kbd> (default Stats only); to use Filter, for example on a funded account, choose Market Preset Custom.",
 "k217": "<kbd>Stats only</kbd>: only records results by session (recommended at first).",
 "k218": "<kbd>Score</kbd>: adds or subtracts points by session (default London–NY +10, London/NY +5, transition −10).",
 "k219": "<kbd>Filter</kbd>: blocks signals in the chosen sessions (blocks session transitions by default).",
 "k220": "For manual trading",
-"k221": "Create alerts with the built-in conditions: <kbd>AURORA 1st BREAK BUY setup</kbd>, <kbd>AURORA SUNNY BUY setup</kbd>, <kbd>AURORA SMC BUY setup</kbd>, <kbd>AURORA PULLBACK LIMIT placed</kbd>… (and the matching SELL ones). These alerts fire only when a trade is actually entered.",
+"k221": "Create alerts with the built-in conditions (each has a BUY and a SELL version): <kbd>AURORA 1st BREAK … setup</kbd>, <kbd>AURORA 2nd BREAK … setup</kbd>, <kbd>AURORA SUNNY … setup</kbd>, <kbd>AURORA SMC … setup</kbd> and <kbd>AURORA PULLBACK LIMIT placed</kbd>. Setup alerts fire only when a trade is actually entered; when a long Break candle turns into a pending order, the alert that fires is PULLBACK LIMIT placed. There are also <kbd>AURORA HIGHLIGHT BUY / SELL</kbd> (highlighted candle) and, when the Trading mode includes Smart: <kbd>AURORA BUY A / B</kbd>, <kbd>AURORA SELL A / B</kbd>, <kbd>AURORA EXIT</kbd>.",
 "k222": "Create <strong>one</strong> alert with the <kbd>Any alert() function call</kbd> condition. Aurora sends JSON with <kbd>version</kbd>, <kbd>event</kbd> and <kbd>signal_id</kbd> so a bot can de-duplicate:",
 "k223": "New entry with SL, TP1, TP2, setup, score and % closed at each TP",
 "k224": "Place / cancel the Pullback limit order (same <kbd>order_id</kbd>)",
 "k225": "Same-direction add-on signal",
 "k226": "Closed by trade management: EXIT / TIME / REV / NEXT",
 "k227": "Runner lifecycle (stop updates with <kbd>parent_id</kbd>)",
-"k228": "JSON alerts are sent <strong>only when the candle has closed</strong>; if several events happen on the same candle (for example closing an old trade and opening a reversal), all of them are sent. Since V15.4, raw event alerts (X Cross, unfiltered SUNNY / Break) have been removed; after updating, delete and recreate all alerts.",
+"k228": "The <kbd>version</kbd> field is the version string the indicator sends (current build: <kbd>15.3-rc5</kbd>); a bot should log it but not filter on one exact value. JSON alerts are sent <strong>only when the candle has closed</strong>; if several events happen on the same candle (for example closing an old trade and opening a reversal), all of them are sent. Since V15.4, raw event alerts (X Cross, unfiltered SUNNY / Break) have been removed; after updating, delete and recreate all alerts.",
 "k229": "A bot should store processed <kbd>signal_id</kbd> / <kbd>order_id</kbd> values to ignore duplicates. Real position state always comes from the exchange. Test on a demo account before using real money.",
 "k230": "<strong>KENVINZONE AURORA PRO · STRATEGY VALIDATOR</strong> is the strategy version of the same system, running in TradingView’s Strategy Tester: orders fill on the next bar, size is based on % risk of equity, with commission and slippage. Use it to see real numbers after costs.",
 "k231": "Add the Validator to the same chart and set <strong>the same Market Preset, Trading Style and Entry Filter Profile</strong> as the indicator.",
@@ -1369,7 +1318,7 @@ pre{position:relative}
 "k280": "Auto from the chart symbol · Manual",
 "k281": "Time of day (recommended) · Rolling",
 "k282": "Off · RVOL ≥ Strong · Volume Quality ≥ min (one box per family)",
-"k283": "Auto (by Market Preset, default) · Off · Stats only · Score · Filter",
+"k283": "Off · Stats only (default) · Score · Filter. Applies only when Market Preset = Custom",
 "k284": "<strong>Size from the F-SL:</strong> choose a risk per trade (usually 0.5–1% of the account) and divide by the Entry → F-SL distance.",
 "k285": "<strong>Leverage does not change risk</strong> if size is calculated correctly, but the liquidation price must be beyond the F-SL.",
 "k286": "<strong>Losing streaks are a normal part</strong> of a trend-following system. Check losing streaks and Max Drawdown in the Validator to choose a suitable risk per trade.",
@@ -1382,17 +1331,50 @@ pre{position:relative}
 "k293": "Do Market Preset, Trading Style and Entry Filter Profile conflict?",
 "k294": "No. Market Preset decides the data (trade direction, volume source, default session); Trading Style decides how trades are held and exited; Entry Filter Profile decides which setups qualify for entry.",
 "k295": "I changed a box but nothing happens?",
-"k296": "That box may be overridden: by the Market Preset (Direction, Volume Engine), the Trading Style (holding time, breakeven, Pullback, Runner) or the Entry Filter Profile (Min score, Max SL distance). Choose <kbd>Custom</kbd> in the matching box to use your own values. For Session mode, choose any mode other than Auto.",
+"k296": "That box may be overridden: by the Market Preset (Direction, Volume Engine, Session mode), the Trading Style (holding time, breakeven, Pullback, Runner) or the Entry Filter Profile (Min score, Max SL distance). Choose <kbd>Custom</kbd> in the matching box to use your own values.",
 "k297": "Can I use it on my phone?",
 "k298": "Yes. Choose Dashboard layout = Mini for a compact LIVE panel. This box is never overridden by the Trading Style.",
 "k299": "How is V15.4 different from V15.2?",
 "k300": "The Trading Style only manages trades now; entry filters move to the Entry Filter Profile, so choosing Scalping or Prop Firm no longer silently removes setups. SUNNY and SMC have their own volume filters, SMC warns when its structural Stoploss is too wide, filtered setups in all three families show their reason, the default Score is Family, and FOREX uses Session Score like AURORA STANDARD V12.2.",
 "k301": "I use V15.2. How do I update to V15.4?",
-"k302": "An indicator already on your chart keeps its old settings. Open Settings, click <kbd>Defaults</kbd> then <kbd>Reset settings</kbd> (or remove and re-add the indicator), choose your Market Preset, Trading Style and Entry Filter Profile again, then delete and recreate all alerts. If you used Prop Firm before, also choose Entry Filter Profile Strict and Session mode Filter to keep the same level of caution.",
+"k302": "An indicator already on your chart keeps its old settings. Open Settings, click <kbd>Defaults</kbd> then <kbd>Reset settings</kbd> (or remove and re-add the indicator), choose your Market Preset, Trading Style and Entry Filter Profile again, then delete and recreate all alerts. If you used Prop Firm before, also choose Entry Filter Profile Strict; to keep blocking session transitions, choose Market Preset Custom and Session mode Filter.",
 "k303": "KENVINZONE AURORA PRO · developed by Trader KenvinHoang (Tele @KenvinHoang) · kenvinzone.com",
 "k304": "An analysis tool, not investment advice. Trading financial markets carries a risk of capital loss.",
 "k305": "🛡 T-SL ▲ (dynamic)",
-"k306": "Runner after TP2"
+"k306": "Runner after TP2",
+"w_min": "<b>14 min</b> read",
+"w_read": "read",
+"w_hs1": "⚡ 1. Highlighted signal candle",
+"w_hs2": "🛑 2. Fixed F-SL",
+"w_hs3": "🎯 3. TP1 (1R) and TP2 (2R)",
+"w_hs4": "🛡 4. T-SL and Runner",
+"w_ct": "5-step pre-trade checklist",
+"w_c1": "<strong>1. Quick settings match your trading:</strong> Market Preset for the asset, Trading Style for how you hold trades, Entry Filter Profile for how selective to be (<em>Core parity</em>, <em>Balanced</em>, <em>Strict</em>).",
+"w_c2": "<strong>2. The signal candle has closed and shows a plan:</strong> enter only when a ⚡/💎 BREAK, ☀ SUNNY or SMC label has closed and the Entry – F-SL – TP1 – TP2 box is drawn. A <code>⛔</code> label means the setup was filtered.",
+"w_c3": "<strong>3. Read the label tooltip:</strong> Base Score and grade, MTF, Volume. BreakQ, SunnyQ, SMC Q and Tier 3 are reference scores (Stats only by default), not entry conditions.",
+"w_c4": "<strong>4. Check how wide the SL is:</strong> for a long Break candle, wait for the <code>⏳ LIMIT</code> Pullback order instead of chasing. An SMC setup with <code>⚠SL</code> (SL wider than 4 ATR) means a small position; consider skipping it on a funded account with tight limits.",
+"w_c5": "<strong>5. Size from F-SL and know your exit:</strong> risk 0.5–1% per trade; take profit at TP1 and TP2 (plus the Runner if your Trading Style enables it).",
+"w_lt": "🧪 Try scoring a 1st Break BUY",
+"w_li": "Pick an Entry Filter Profile, switch each Base Score group on or off (the number is its default weight) and see whether the 1st Break is traded, graded or filtered.",
+"w_f1": "Trend",
+"w_f2": "Momentum",
+"w_f3": "Structure / location",
+"w_f4": "Volatility",
+"w_f5": "Volume / flow",
+"w_f6": "Chase risk (Execution)",
+"w_fs": "🔀 London–NY session (FOREX: Session = Score)",
+"w_fw": "💧 Liquidity was swept just before the Break",
+"w_fg": "⛔ Another filter blocks it (Break SL too far for the Profile, volume gate, session Filter)",
+"w_ln": "Simplified illustration: a group that is on counts in full. On the chart each group is scored 0–100 and averaged by these weights; the Flow group is skipped when there is no volume data.",
+"w_p1": "Core parity",
+"w_p2": "Balanced",
+"w_p3": "Strict",
+"w_lx": "Setup Quality (BreakQ) and Tier 3 are separate layers, Stats only by default: they appear in the tooltip and statistics and do not change the result above.",
+"w_lab_tagcap": "LABEL ON THE CHART:",
+"w_qt": "🎯 Try 3 real situations",
+"w_q1": "Case 1 · Long Break candle",
+"w_q2": "Case 2 · SMC with ⚠SL",
+"w_q3": "Case 3 · Runner after TP2"
 };</script><script>
 /* ===== KENVINZONE LANGUAGE ENGINE (VI / EN) =====
    Tiếng Việt nằm sẵn trong HTML. Bản tiếng Anh ở KZ_I18N_EN (sửa câu chữ tại đây). */
@@ -1508,13 +1490,13 @@ pre{position:relative}
     var btn = document.createElement('button');
     btn.type = 'button';
     btn.className = 'sc-copy-code';
-    btn.textContent = 'Sao Chép JSON';
+    btn.textContent = 'Copy JSON';
     btn.onclick = function(){
       var code = pre.querySelector('code') ? pre.querySelector('code').innerText : pre.innerText;
       if (navigator.clipboard && navigator.clipboard.writeText) {
         navigator.clipboard.writeText(code).then(function(){
-          btn.textContent = '✓ Đã Chép!';
-          setTimeout(function(){ btn.textContent = 'Sao Chép JSON'; }, 2000);
+          btn.textContent = '✓ Copied';
+          setTimeout(function(){ btn.textContent = 'Copy JSON'; }, 2000);
         });
       }
     };
@@ -1530,40 +1512,6 @@ pre{position:relative}
     }
   });
 })();
-
-/* Hotspot Explorer Handler */
-var proHotspots = [
-  '⚡ <strong>Nến Break Vàng & Dải Dọc:</strong> Tự động đổi màu nến sang Vàng kim và kéo dải màu dọc ngay khi nến tín hiệu đóng cửa hoàn tất (<code>barstate.isconfirmed</code>). Điểm số hiển thị gồm Tầng 1 Base (72), Hạng tín hiệu BUY B và chi tiết 6 họ động lượng.',
-  '🛑 <strong>F-SL & Cảnh Báo 4 ATR:</strong> Stoploss cố định được tính theo đường Trailing Stoploss tại thời điểm vào lệnh. Nếu khoảng cách F-SL vượt quá 4 ATR, hệ thống hiển thị nhãn cảnh báo <code>⚠SL</code> để bảo vệ drawdown tài khoản/quỹ Prop Firm.',
-  '🎯 <strong>Hộp Mục Tiêu TP1 & TP2:</strong> Hộp lệnh vẽ sẵn mức chốt 50% tại TP1 (+1.0R), đồng thời dời SL về Hòa vốn (Breakeven) để triệt tiêu hoàn toàn rủi ro cho phần vị thế còn lại hướng đến TP2 (+2.0R).',
-  '🛡 <strong>T-SL Động & Runner 25%:</strong> Đường bậc thang Kenvin Super Trailing Stop tự thích ứng tịnh tiến theo giá. Với tùy chọn Runner 25%, sau khi chốt TP2, 25% vị thế còn lại tiếp tục bám theo T-SL để gặt hái siêu sóng lớn.'
-];
-
-function showProChartHotspot(idx, btn) {
-  var btns = document.querySelectorAll('.sc-hotspot-bar .sc-hs-btn');
-  btns.forEach(function(b){ b.classList.remove('active'); });
-  if (btn) btn.classList.add('active');
-  var desc = document.getElementById('sc-hs-desc');
-  if (desc && proHotspots[idx]) {
-    desc.innerHTML = proHotspots[idx];
-  }
-}
-
-/* 5-Step Checklist Handler */
-function toggleChecklistItem(el) {
-  el.classList.toggle('done');
-  var items = document.querySelectorAll('.sc-chk-list .sc-chk-item');
-  var done = document.querySelectorAll('.sc-chk-list .sc-chk-item.done').length;
-  var total = items.length;
-  var bar = document.getElementById('sc-chk-bar');
-  var status = document.getElementById('sc-chk-status');
-  var pct = Math.round((done / total) * 100);
-  if (bar) bar.style.width = pct + '%';
-  if (status) {
-    status.textContent = done === total ? '✓ HOÀN TẤT 5/5 BƯỚC' : (done + '/' + total + ' HOÀN TẤT');
-    status.style.color = done === total ? '#34D399' : 'var(--kz-gold)';
-  }
-}
 
 /* Quick Search Filter */
 function filterProDoc(q) {
@@ -1583,183 +1531,87 @@ function filterProDoc(q) {
   });
 }
 
-/* 3-Tier Multi-Layer Scoring Simulator */
-function togglePrScore(btn) {
-  btn.classList.toggle('active');
-  updatePrLabOutput();
-}
+window.KZW={"hotspots": [{"vi": "<strong>⚡ Nến tín hiệu tô vàng và dải nền dọc:</strong> mặc định cho 1st Break và tín hiệu hạng A (nhóm Entry Highlight), khi nến đã đóng cửa. Nhãn ghi loại setup, chiều, hạng và Base Score, ví dụ <kbd>⚡ 1st BREAK · BUY B · 72</kbd>; ⚡ đổi thành 💎 khi có quét thanh khoản ngay trước cú Break.", "en": "<strong>⚡ Highlighted signal candle and vertical strip:</strong> by default for the 1st Break and Grade A signals (Entry Highlight group), once the candle has closed. The label shows the setup, side, grade and Base Score, e.g. <kbd>⚡ 1st BREAK · BUY B · 72</kbd>; ⚡ becomes 💎 when liquidity was swept just before the Break."}, {"vi": "<strong>🛑 F-SL cố định:</strong> với BREAK và SUNNY là giá trị đường Trailing lúc nến tín hiệu đóng cửa; với SMC là mức cấu trúc (tối thiểu 0.3 ATR). Khoảng cách Entry → F-SL là 1R để tính khối lượng. Riêng SMC gắn <kbd>⚠SL</kbd> khi SL rộng hơn 4 ATR; mặc định chỉ cảnh báo, không chặn.", "en": "<strong>🛑 Fixed F-SL:</strong> for BREAK and SUNNY it is the Trailing line value when the signal candle closes; for SMC it is a structural level (at least 0.3 ATR). The Entry → F-SL distance is 1R for position sizing. SMC setups get <kbd>⚠SL</kbd> when the SL is wider than 4 ATR; by default this only warns and does not block."}, {"vi": "<strong>🎯 TP1 (1R) và TP2 (2R):</strong> mặc định chốt 50% tại TP1 và 50% tại TP2, đủ cả hai là <kbd>+1.5R</kbd>. Dời SL về hòa vốn sau TP1 tùy Trading Style: Scalping và Prop Firm có, Intraday và Swing không (Custom: theo ô của bạn, mặc định không cho setup).", "en": "<strong>🎯 TP1 (1R) and TP2 (2R):</strong> by default 50% closes at TP1 and 50% at TP2; both hit is <kbd>+1.5R</kbd>. Moving SL to breakeven after TP1 depends on the Trading Style: yes for Scalping and Prop Firm, no for Intraday and Swing (Custom: your own box, off for setups by default)."}, {"vi": "<strong>🛡 T-SL và Runner:</strong> T-SL là giá trị hiện tại của đường Trailing, dùng để quản lý lệnh thủ công. Runner mặc định tắt, chỉ bật sẵn ở Trading Style Swing (Adaptive). Khi có Runner: 50% TP1 · 25% TP2 · 25% chạy tiếp, SL phần này khóa tại TP1 rồi kéo theo đường Trailing.", "en": "<strong>🛡 T-SL and Runner:</strong> T-SL is the current value of the Trailing line, used for manual trade management. The Runner is off by default and only pre-enabled by the Swing Trading Style (Adaptive). With a Runner: 50% TP1 · 25% TP2 · 25% keeps running, its SL locked at TP1 and then trailing the Trailing line."}], "chkDone": {"vi": "✓ 5 / 5 · sẵn sàng", "en": "✓ 5 / 5 · ready"}, "chkProg": {"vi": "hoàn tất", "en": "done"}, "labMin": 50, "lab": {"pillBlocked": {"vi": "BỊ LỌC", "en": "FILTERED"}, "whyGate": {"vi": "<strong>⛔ Setup bị lọc</strong> vì một bộ lọc khác (SL quá xa theo Profile, volume gate hoặc phiên bị chặn).", "en": "<strong>⛔ Setup filtered</strong> by another filter (SL too far for the Profile, volume gate or a blocked session)."}, "whyScore": {"vi": "<strong>⛔ Setup bị lọc</strong> vì Base Score dưới mức tối thiểu {min} của Entry Filter Profile.", "en": "<strong>⛔ Setup filtered</strong> because the Base Score is below the Entry Filter Profile minimum of {min}."}, "blocked": {"vi": "Không có khung kế hoạch và không có alert vào lệnh. Rê chuột vào nhãn ⛔ để xem lý do. Setup vẫn được theo dõi ngầm ở dòng <kbd>⛔ Filtered</kbd> để đo giá trị của bộ lọc.", "en": "No plan box and no entry alert. Hover over the ⛔ label to see why. The setup is still tracked in the background on the <kbd>⛔ Filtered</kbd> row to measure the filter's value."}, "gradeA": {"vi": "<strong>✓ Hạng A (từ 80 điểm):</strong> vào lệnh khi nến đóng cửa với khung Entry · F-SL · TP1 · TP2. Nhãn hạng A có nền đậm hơn.", "en": "<strong>✓ Grade A (80+):</strong> traded when the candle closes, with the Entry · F-SL · TP1 · TP2 box. Grade A labels have a stronger background."}, "gradeB": {"vi": "<strong>✓ Hạng B (70–79 điểm):</strong> vào lệnh với khung kế hoạch như hạng A.", "en": "<strong>✓ Grade B (70–79):</strong> traded with the same plan box as Grade A."}, "gradeNone": {"vi": "<strong>✓ Đủ mức tối thiểu ({min}) của Profile:</strong> vẫn vào lệnh, nhãn không ghi hạng.", "en": "<strong>✓ Meets the Profile minimum ({min}):</strong> still traded, with no grade on the label."}}, "quiz": [{"q": {"vi": "Nến 1st Break BUY đóng cửa dài 2.8 ATR, nhãn có thêm dòng ⏳ LIMIT 50%. Bạn xử lý thế nào?", "en": "A 1st Break BUY candle closes 2.8 ATR long and its label has an extra ⏳ LIMIT 50% line. What do you do?"}, "opts": [{"t": {"vi": "A. Mua ngay ở giá đóng nến để không lỡ sóng.", "en": "A. Buy at the close right away so you do not miss the move."}, "ok": false}, {"t": {"vi": "B. Đặt lệnh chờ tại mức ⏳ LIMIT (giữa nến Break). Lệnh tự hủy khi hết thời gian chờ, giá chạy thẳng quá 1R hoặc xu hướng đảo.", "en": "B. Place a limit order at the ⏳ LIMIT level (middle of the Break candle). It cancels itself when the wait time ends, price runs more than 1R, or the trend flips."}, "ok": true}, {"t": {"vi": "C. Mua gấp đôi khối lượng vì nến to là phe mua rất mạnh.", "en": "C. Buy double size because a big candle means very strong buyers."}, "ok": false}], "fb": {"vi": "✓ Đúng. Pullback Entry bật sẵn cho nến Break từ 1.8 ATR. F-SL vẫn là đường Trailing tại nến Break, nhưng Entry gần F-SL hơn nên 1R nhỏ hơn: cùng mức rủi ro, TP1 và TP2 gần hơn. Dòng ⏳ Pullback trên Dashboard so sánh cách này với vào ngay.", "en": "✓ Correct. Pullback Entry is on by default for Break candles of 1.8 ATR or more. F-SL stays on the Trailing line at the Break candle, but the entry is closer to it, so 1R is smaller: same risk, nearer TP1 and TP2. The ⏳ Pullback row on the Dashboard compares this with entering immediately."}}, {"q": {"vi": "Setup 💧 SMC SWEEP có SL cấu trúc rộng 4.8 ATR, nhãn gắn ⚠SL. Cách xử lý hợp lý là gì?", "en": "A 💧 SMC SWEEP setup has a 4.8 ATR structural SL and its label shows ⚠SL. What is a sensible response?"}, "opts": [{"t": {"vi": "A. Tăng rủi ro lên 3% tài khoản cho lệnh này.", "en": "A. Raise the risk on this trade to 3% of the account."}, "ok": false}, {"t": {"vi": "B. Giữ nguyên % rủi ro (khối lượng tự nhỏ lại theo F-SL rộng) hoặc bỏ qua. Muốn hệ thống tự chặn, đổi SMC structural SL policy sang Filter sau khi đã kiểm chứng.", "en": "B. Keep the same % risk (the position gets smaller with the wide F-SL) or skip it. To have the system block it, switch SMC structural SL policy to Filter after testing."}, "ok": true}, {"t": {"vi": "C. Tự kéo SL lại gần 1 ATR, bỏ qua mức cấu trúc.", "en": "C. Pull the SL in to 1 ATR and ignore the structural level."}, "ok": false}], "fb": {"vi": "✓ Đúng. Ở chế độ mặc định Warn only, setup vẫn vào lệnh và chỉ gắn ⚠SL; Entry Filter Profile không chặn SL của SMC. Trong Validator, tên lệnh có thêm chữ W để bạn so sánh riêng nhóm SL rộng.", "en": "✓ Correct. In the default Warn only mode the setup is still traded and just tagged ⚠SL; the Entry Filter Profile does not limit SMC stops. In the Validator the trade name gets a W so you can compare the wide-SL group separately."}}, {"q": {"vi": "Runner đang bật (Trading Style Swing hoặc ô Runner = Always 25%) và lệnh đã chạm TP1, TP2. Phần Runner 25% còn lại được quản lý thế nào?", "en": "The Runner is on (Swing Trading Style or Runner = Always 25%) and the trade has hit TP1 and TP2. How is the remaining 25% Runner managed?"}, "opts": [{"t": {"vi": "A. Không có SL, giữ đến khi bạn tự đóng.", "en": "A. No SL; it stays open until you close it."}, "ok": false}, {"t": {"vi": "B. SL của Runner khóa tại TP1 rồi kéo theo đường Trailing (chỉ theo hướng có lợi); đóng khi chạm SL đó hoặc khi Exit policy đóng lệnh.", "en": "B. The Runner's SL is locked at TP1 and then trails the Trailing line (only in the favourable direction); it closes when that SL is hit or when the Exit policy closes the trade."}, "ok": true}, {"t": {"vi": "C. Đóng ngay toàn bộ tại TP2.", "en": "C. Close everything at TP2."}, "ok": false}], "fb": {"vi": "✓ Đúng. Kết quả gồm 50% TP1 + 25% TP2 + 25% Runner; nhãn đóng lệnh là 🚀 RUN. Bot nhận các sự kiện RUNNER_ACTIVATED, UPDATE_STOP và RUNNER_EXIT.", "en": "✓ Correct. The result combines 50% TP1 + 25% TP2 + 25% Runner; the closing tag is 🚀 RUN. A bot receives RUNNER_ACTIVATED, UPDATE_STOP and RUNNER_EXIT events."}}], "quizStep": {"vi": "Tình huống", "en": "Case"}, "quizWrong": {"vi": "✗ Chưa đúng. Thử phương án khác.", "en": "✗ Not quite. Try another option."}, "optClass": "pr-q-opt"};
 
-function updatePrLabOutput() {
-  var btns = document.querySelectorAll('.pr-fam-list .pr-fam-btn.active');
-  var baseScore = 0;
-  var qualBonus = 0;
-  var isBlocked = false;
+/* ===== AURORA GUIDE WIDGETS (VI / EN) =====
+   Nội dung song ngữ nằm trong window.KZW. Tự vẽ lại khi đổi ngôn ngữ (sự kiện kz:lang). */
+(function(){
+  var W=window.KZW||{};
+  function en(){return document.documentElement.lang==='en';}
+  function T(o){return o==null?'':(typeof o==='string'?o:(en()?o.en:o.vi));}
+  function $(id){return document.getElementById(id);}
+  function all(sel){return [].slice.call(document.querySelectorAll(sel));}
 
-  btns.forEach(function(b){
-    var type = b.getAttribute('data-type');
-    var pts = parseInt(b.getAttribute('data-pts') || '0', 10);
-    if (type === 'base') baseScore += pts;
-    if (type === 'qual') qualBonus += pts;
-    if (type === 'block') isBlocked = true;
-  });
+  /* 1. Thanh thành phần biểu đồ */
+  var hs=0;
+  function renderHS(){var d=$('sc-hs-desc');if(d&&W.hotspots)d.innerHTML=T(W.hotspots[hs]);}
+  window.kzHotspot=function(i,btn){hs=i;all('.sc-hotspot-bar .sc-hs-btn').forEach(function(b){b.classList.toggle('active',b===btn);});renderHS();};
 
-  var total = Math.min(100, baseScore + qualBonus);
-  var circle = document.getElementById('pr-lab-circle');
-  var scoreTxt = document.getElementById('pr-lab-score');
-  var gradeTxt = document.getElementById('pr-lab-grade');
-  var statTxt = document.getElementById('pr-lab-status');
-  var tagEl = document.getElementById('pr-lab-tag');
-
-  if (isBlocked) {
-    if (circle) {
-      circle.setAttribute('stroke', '#F43F5E');
-      circle.setAttribute('stroke-dashoffset', '188');
-    }
-    if (scoreTxt) scoreTxt.textContent = '⛔';
-    if (gradeTxt) {
-      gradeTxt.textContent = 'BLOCKED · ⚠SL > 4 ATR';
-      gradeTxt.style.color = '#FB7185';
-    }
-    if (statTxt) statTxt.textContent = 'Stoploss cấu trúc quá rộng. Lệnh bị chặn để bảo vệ tài khoản quỹ khỏi sụt giảm vốn quá mức.';
-    if (tagEl) {
-      tagEl.textContent = '⛔ CHẶN LỆNH: ⚠SL > 4 ATR (QUÁ RỘNG) · CỨU -1.0R';
-      tagEl.style.background = 'rgba(244,63,94,.16)';
-      tagEl.style.borderColor = '#F43F5E';
-      tagEl.style.color = '#FB7185';
-    }
-    return;
+  /* 2. Checklist */
+  function renderChk(){
+    var items=all('#sc-chk-list .sc-chk-item'),done=all('#sc-chk-list .sc-chk-item.done').length,n=items.length;
+    var bar=$('sc-chk-bar'),st=$('sc-chk-status');
+    if(bar)bar.style.width=(n?Math.round(done/n*100):0)+'%';
+    if(st){st.textContent=done===n?T(W.chkDone):done+' / '+n+' '+T(W.chkProg);st.style.color=done===n?'#34D399':'';}
   }
+  window.kzChk=function(el){el.classList.toggle('done');renderChk();};
 
-  if (circle) {
-    var offset = Math.round(188 - (188 * total) / 100);
-    circle.setAttribute('stroke-dashoffset', String(offset));
-    circle.setAttribute('stroke', total >= 80 ? '#34D399' : (total >= 70 ? '#F3BE62' : '#94A3B8'));
-  }
-  if (scoreTxt) scoreTxt.textContent = String(total);
-  if (gradeTxt) {
-    if (total >= 85) {
-      gradeTxt.textContent = 'GRADE A+ · PASS ELITE';
-      gradeTxt.style.color = '#34D399';
-    } else if (total >= 75) {
-      gradeTxt.textContent = 'GRADE A · PASS';
-      gradeTxt.style.color = '#34D399';
-    } else if (total >= 60) {
-      gradeTxt.textContent = 'GRADE B · PASS BALANCED';
-      gradeTxt.style.color = '#F3BE62';
-    } else {
-      gradeTxt.textContent = 'UNDER THRESHOLD · NO ENTRY';
-      gradeTxt.style.color = '#94A3B8';
+  /* 3. Phòng thí nghiệm điểm */
+  function renderLab(){
+    if(!$('kzl-num'))return;
+    var score=0,minS=W.labMin||50,gate=false,sweep=false;
+    all('.kzl-fam.active').forEach(function(b){score+=+b.dataset.w;});
+    all('.kzl-prof.active').forEach(function(b){minS=+b.dataset.min;});
+    all('.kzl-flag.active').forEach(function(b){var f=b.dataset.flag;if(f==='ses')score+=10;if(f==='gate')gate=true;if(f==='sweep')sweep=true;});
+    score=Math.max(0,Math.min(100,score));
+    var pass=!gate&&score>=minS,g=score>=80?'A':score>=70?'B':'';
+    var arc=$('kzl-arc');$('kzl-num').textContent=score;
+    if(arc){arc.setAttribute('stroke-dashoffset',String(Math.round(201-201*score/100)));arc.setAttribute('stroke',!pass?'#FB7185':g==='A'?'#34D399':g==='B'?'#38D5E7':'#F3BE62');}
+    var tag=$('kzl-tag'),pill=$('kzl-pill'),adv=$('kzl-adv'),L=W.lab;
+    if(!pass){
+      tag.innerHTML='⛔ 1st';tag.style.background='rgba(120,123,134,.45)';tag.style.color='#FFFFFF';
+      pill.textContent=T(L.pillBlocked);pill.style.color='#FB7185';
+      adv.innerHTML=(gate?T(L.whyGate):T(L.whyScore).replace('{min}',minS))+' '+T(L.blocked);
+    }else{
+      var dn=W.labDir==='dn';
+      tag.innerHTML=(sweep?'💎 ':'⚡ ')+'1st BREAK<br>BUY'+(g?' '+g:'')+' · '+score;
+      tag.style.background=g==='A'?'rgba(52,184,212,.85)':'rgba(52,184,212,.45)';tag.style.color=g==='A'?'#0B0E14':'#FFFFFF';
+      pill.textContent=(en()?'SCORE ':'ĐIỂM ')+score+' / 100'+(g?' · '+(en()?'GRADE ':'HẠNG ')+g:'');pill.style.color=g==='A'?'#34D399':g==='B'?'#38D5E7':'#F3BE62';
+      adv.innerHTML=g==='A'?T(L.gradeA):g==='B'?T(L.gradeB):T(L.gradeNone).replace('{min}',minS);
     }
   }
-  if (statTxt) {
-    statTxt.textContent = total >= 60
-      ? 'Đủ điều kiện mở hộp kế hoạch 1:2 R:R khi nến đóng cửa (barstate.isconfirmed).'
-      : 'Điểm chưa đạt ngưỡng tối thiểu của Entry Filter Profile. Hệ thống tự động đứng ngoài.';
+  window.kzLab=function(btn){
+    if(btn.classList.contains('kzl-prof')){all('.kzl-prof').forEach(function(b){b.classList.toggle('active',b===btn);});}
+    else btn.classList.toggle('active');
+    renderLab();
+  };
+
+  /* 4. Tình huống thực chiến */
+  var qi=0;
+  function renderQuiz(){
+    var Q=W.quiz;if(!Q||!$('kzq-q'))return;var it=Q[qi];
+    all('#kzq-tabs button').forEach(function(t,i){t.classList.toggle('active',i===qi);});
+    var sc=$('kzq-score');if(sc)sc.textContent=T(W.quizStep)+' '+(qi+1)+' / '+Q.length;
+    $('kzq-q').textContent=T(it.q);
+    var box=$('kzq-opts');box.innerHTML='';
+    it.opts.forEach(function(o){
+      var b=document.createElement('button');b.type='button';b.className=W.optClass;b.textContent=T(o.t);
+      b.onclick=function(){
+        all('#kzq-opts button').forEach(function(x){x.classList.remove('correct','wrong');});
+        b.classList.add(o.ok?'correct':'wrong');
+        var fb=$('kzq-fb');fb.innerHTML=o.ok?T(it.fb):T(W.quizWrong);
+        fb.style.borderLeftColor=o.ok?'#10B981':'#F43F5E';fb.style.display='block';fb.classList.add('show');
+      };
+      box.appendChild(b);
+    });
+    var fb=$('kzq-fb');fb.innerHTML='';fb.classList.remove('show');fb.style.display='none';
   }
-  if (tagEl) {
-    if (total >= 75) {
-      tagEl.textContent = '⚡ 1st BREAK BUY · GRADE A (' + total + ') · FVG+SWEEP ✓';
-      tagEl.style.background = '#0F1D35';
-      tagEl.style.borderColor = '#38D5E7';
-      tagEl.style.color = '#38D5E7';
-    } else if (total >= 60) {
-      tagEl.textContent = '☀ SUNNY BUY · GRADE B (' + total + ') · BALANCED ✓';
-      tagEl.style.background = '#1A180E';
-      tagEl.style.borderColor = '#F3BE62';
-      tagEl.style.color = '#F3BE62';
-    } else {
-      tagEl.textContent = '⏳ WAITING SETUP · SCORE ' + total + ' < 60';
-      tagEl.style.background = '#111827';
-      tagEl.style.borderColor = '#475569';
-      tagEl.style.color = '#94A3B8';
-    }
-  }
-}
+  window.kzQuiz=function(i){qi=i;renderQuiz();};
 
-/* PRO Mastery Quiz Engine */
-var proQuizData = [
-  {
-    q: 'Nến 1st Break BUY đóng cửa với độ dài lên tới 2.8 ATR (> ngưỡng 1.8 ATR). Bạn nên xử lý thế nào?',
-    options: [
-      { t: 'A. Vào lệnh BUY Market ngay tại giá đóng nến để không bị lỡ sóng tăng mạnh.', ok: false },
-      { t: 'B. Bật chế độ Pullback 50% Limit: Chờ giá hồi về nửa thân nến để khoảng cách F-SL gần hơn ~35% và TP khả thi hơn.', ok: true },
-      { t: 'C. Mở thêm lệnh BUY x2 volume vì nến to chứng tỏ phe mua cực mạnh.', ok: false }
-    ],
-    feedback: '✓ CHÍNH XÁC! Khi nến Break bung dài > 1.8 ATR, đu đỉnh tại giá đóng cửa sẽ khiến Stoploss rất xa và TP2 khó đạt. Bật Pullback 50% giúp bạn có giá vốn tối ưu hoặc tự hủy an toàn nếu giá không hồi.'
-  },
-  {
-    q: 'Tín hiệu SMC SWEEP xuất hiện nhưng khoảng cách SL cấu trúc đo được tới 4.8 ATR (vượt ngưỡng 4 ATR và hiện cảnh báo ⚠SL). Hành động chuẩn là gì?',
-    options: [
-      { t: 'A. Chấp nhận vào lệnh và nới rộng rủi ro lên 3% tài khoản để gồng lỗ.', ok: false },
-      { t: 'B. Bỏ qua setup này (hoặc bật Strict Profile để chặn) vì khoảng cách quá xa sẽ vi phạm giới hạn Drawdown quỹ.', ok: true },
-      { t: 'C. Tự kéo F-SL lại thật gần 1 ATR bất chấp đáy cấu trúc để được vào lệnh.', ok: false }
-    ],
-    feedback: '✓ CHÍNH XÁC! Cảnh báo ⚠SL > 4 ATR được thiết kế để bảo vệ trader thi quỹ Prop Firm. Vào lệnh khi SL quá rộng sẽ khiến khối lượng bị thu nhỏ quá mức hoặc dễ dính chuỗi trượt giá nghiêm trọng.'
-  },
-  {
-    q: 'Lệnh đã chạm TP1 (+1R, dời SL về BE) và TP2 (+2.0R). Ở chế độ Always 25%, phần vị thế Runner còn lại được quản trị ra sao?',
-    options: [
-      { t: 'A. Thả trôi không cần SL và gồng qua đêm vô thời hạn.', ok: false },
-      { t: 'B. Khóa SL của Runner tại TP1, sau đó kéo tịnh tiến theo đường Trailing Stoploss để bảo vệ trọn vẹn lợi nhuận khi có bão.', ok: true },
-      { t: 'C. Đóng ngay lập tức toàn bộ vì thị trường chắc chắn sẽ quay đầu giảm.', ok: false }
-    ],
-    feedback: '✓ CHÍNH XÁC! Runner 25% là vũ khí gặt hái tỷ lệ R:R cao của PRO V15.4: Stoploss của Runner được khóa cứng tại TP1 (+1.0R) rồi trailing theo đường bậc thang Kenvin Super Trailing Stop.'
-  }
-];
-
-var curProQuiz = 0;
-function loadProQuiz(idx, btn) {
-  curProQuiz = idx;
-  var tabs = document.querySelectorAll('.pr-quiz-tabs .pr-q-tab');
-  tabs.forEach(function(t, i){ t.classList.toggle('active', i === idx); });
-
-  var d = proQuizData[idx];
-  document.getElementById('pr-q-scenario').textContent = d.q;
-  var optBox = document.getElementById('pr-q-options');
-  optBox.innerHTML = '';
-  d.options.forEach(function(opt, optIdx){
-    var b = document.createElement('button');
-    b.type = 'button';
-    b.className = 'pr-q-opt';
-    b.textContent = opt.t;
-    b.onclick = function(){ answerProQuiz(idx, opt.ok, b); };
-    optBox.appendChild(b);
-  });
-  var fb = document.getElementById('pr-q-feedback');
-  fb.className = 'pr-q-fb';
-  fb.style.display = 'none';
-}
-
-function answerProQuiz(qIdx, isOk, btn) {
-  var opts = document.querySelectorAll('#pr-q-options .pr-q-opt');
-  opts.forEach(function(o){ o.disabled = true; });
-  btn.classList.add(isOk ? 'correct' : 'wrong');
-  var fb = document.getElementById('pr-q-feedback');
-  fb.style.display = 'block';
-  if (isOk) {
-    fb.innerHTML = proQuizData[qIdx].feedback;
-    fb.style.borderLeftColor = '#1FCB8E';
-    fb.style.color = '#34D399';
-  } else {
-    fb.innerHTML = '✕ Chưa chính xác! Hãy đọc kỹ nguyên tắc quản lý rủi ro và bấm chọn lại phương án kỷ luật hơn.';
-    fb.style.borderLeftColor = '#F43F5E';
-    fb.style.color = '#FB7185';
-    setTimeout(function(){
-      opts.forEach(function(o){ o.disabled = false; });
-      btn.classList.remove('wrong');
-    }, 1800);
-  }
-}
-
-if (document.readyState === 'loading') {
-  window.addEventListener('DOMContentLoaded', function(){
-    updatePrLabOutput();
-    loadProQuiz(0);
-  });
-} else {
-  updatePrLabOutput();
-  loadProQuiz(0);
-}
+  function renderAll(){renderHS();renderChk();renderLab();renderQuiz();}
+  document.addEventListener('kz:lang',renderAll);
+  renderAll();
+})();
 </script>
 </body>
 </html>
