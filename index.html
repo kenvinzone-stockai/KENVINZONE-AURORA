@@ -1848,7 +1848,7 @@ html[data-theme="light"] .sc-replay-shell {
 <div class="space-y-3">
 <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-emerald-500/15 text-emerald-400 text-xs font-mono font-bold">03 · SMART SCORE (0–100) &amp; VOLUME ENGINE</div>
 <h3 class="text-xl sm:text-2xl font-extrabold text-white" data-i18n="sc_p3_h">Chấm Điểm 6 Họ Tín Hiệu &amp; RVOL Theo Khung Giờ Thực</h3>
-<p class="text-slate-muted text-sm leading-relaxed" data-i18n="sc_p3_d">Mỗi setup được chấm điểm định lượng từ <strong>0–100</strong> (Grade A ≥80, Grade B ≥70) kết hợp <strong>Volume Engine Time-Of-Day</strong> so sánh khối lượng cùng khung giờ 10 ngày trước và cho phép lấy volume chuẩn từ sàn Futures (như <code>COMEX:GC1!</code> cho Vàng CFD).</p>
+<p class="text-slate-muted text-sm leading-relaxed" data-i18n="sc_p3_d">Mỗi setup được chấm điểm định lượng từ <strong>0–100</strong> (Grade A / Grade B) kết hợp <strong>Volume Engine Time-Of-Day</strong> so sánh khối lượng với cùng khung giờ của các phiên trước và cho phép lấy volume chuẩn từ sàn Futures (như <code>COMEX:GC1!</code> cho Vàng CFD).</p>
 <div class="grid grid-cols-2 gap-2.5 pt-2 font-mono text-xs">
 <div class="p-3 rounded-xl bg-space-950 border border-space-800"><span class="text-slate-subtle block text-[10px]">SMART SCORE ENGINE</span><span class="text-aurora-cyan font-bold">GRADE A (86/100 PTS)</span></div>
 <div class="p-3 rounded-xl bg-space-950 border border-space-800"><span class="text-slate-subtle block text-[10px]">EXTERNAL FUTURES VOL</span><span class="text-aurora-gold font-bold">COMEX:GC1! · RVOL 1.84</span></div>
@@ -1887,7 +1887,7 @@ html[data-theme="light"] .sc-replay-shell {
 <div class="space-y-3">
 <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-purple-500/15 text-purple-300 text-xs font-mono font-bold">04 · PRESET R:R PLAN &amp; GHOST TRADE AUDIT</div>
 <h3 class="text-xl sm:text-2xl font-extrabold text-white" data-i18n="sc_p4_h">Tự Động Vẽ Hộp Entry · F-SL · TP1 · TP2 &amp; Theo Dõi "Lệnh Ma"</h3>
-<p class="text-slate-muted text-sm leading-relaxed" data-i18n="sc_p4_d">Ngay khi nến đóng cửa, hộp lệnh vẽ sẵn <strong>Entry, F-SL cố định, TP1 (1R), TP2 (2R)</strong> (hoặc đặt chờ hồi 50% nếu nến quá dài). Đặc biệt, các setup bị bộ lọc chặn vẫn được theo dõi ngầm thành <strong>⛔ Lệnh Ma</strong> để bạn kiểm chứng bộ lọc đã cứu mình khỏi bao nhiêu lệnh thua.</p>
+<p class="text-slate-muted text-sm leading-relaxed" data-i18n="sc_p4_d">Ngay khi nến đóng cửa, hộp lệnh vẽ sẵn <strong>Entry, F-SL cố định, TP1 (1R), TP2 (2R)</strong> (hoặc đặt chờ hồi nếu nến quá dài). Đặc biệt, các setup bị bộ lọc chặn vẫn được theo dõi ngầm thành <strong>⛔ Lệnh Ma</strong> để bạn kiểm chứng bộ lọc đã cứu mình khỏi bao nhiêu lệnh thua.</p>
 <div class="grid grid-cols-2 gap-2.5 pt-2 font-mono text-xs">
 <div class="p-3 rounded-xl bg-space-950 border border-space-800"><span class="text-slate-subtle block text-[10px]">AUTO R:R BOX</span><span class="text-emerald-400 font-bold">TP1 (50%) + TP2 (50%) = +1.5R</span></div>
 <div class="p-3 rounded-xl bg-space-950 border border-space-800"><span class="text-slate-subtle block text-[10px]">GHOST TRADE TRACKER</span><span class="text-aurora-cyan font-bold">⛔ 14 BLOCKED (-3.4R SAVED)</span></div>
@@ -1921,7 +1921,7 @@ html[data-theme="light"] .sc-replay-shell {
 <div class="text-xs font-mono font-bold text-aurora-cyan uppercase mb-1" data-i18n="k45">Xương sống vào lệnh</div>
 <h3 class="text-lg font-bold text-white mb-2.5">1st &amp; 2nd Break Setup</h3>
 <p class="text-slate-muted text-sm leading-relaxed" data-i18n="k46">
-          Nhận diện nhịp phá vỡ đầu tiên ngay khi hệ thống xác nhận một chu kỳ xu hướng mới. Cú 2nd Break hỗ trợ bắt nhịp khi thị trường vừa quét thanh khoản. Ngưỡng lọc mặc định từ 50 điểm.
+          Nhận diện nhịp phá vỡ đầu tiên ngay khi hệ thống xác nhận một chu kỳ xu hướng mới. Cú 2nd Break hỗ trợ bắt nhịp khi thị trường vừa quét thanh khoản. Có ngưỡng điểm lọc riêng.
         </p>
 </div>
 <!-- Component 2 -->
@@ -1945,7 +1945,7 @@ html[data-theme="light"] .sc-replay-shell {
 <div class="text-xs font-mono font-bold text-aurora-cyan uppercase mb-1" data-i18n="k51">Định lượng điều kiện</div>
 <h3 class="text-lg font-bold text-white mb-2.5">Smart Score &amp; MTF Vote</h3>
 <p class="text-slate-muted text-sm leading-relaxed" data-i18n="k52">
-          Chấm điểm từ 0–100 cho 2 chiều BUY/SELL. Phân hạng Grade A (≥80) và Grade B (≥70) cho các tín hiệu Smart. Đồng thuận đa khung chỉ lấy nến đã đóng từ khung lớn để đảm bảo ổn định.
+          Chấm điểm từ 0–100 cho 2 chiều BUY/SELL. Phân hạng Grade A và Grade B cho các tín hiệu Smart. Đồng thuận đa khung chỉ lấy nến đã đóng từ khung lớn để đảm bảo ổn định.
         </p>
 </div>
 <!-- Component 5 -->
@@ -1953,7 +1953,7 @@ html[data-theme="light"] .sc-replay-shell {
 <div class="text-xs font-mono font-bold text-aurora-gold uppercase mb-1" data-i18n="k53">Khối lượng thông minh</div>
 <h3 class="text-lg font-bold text-white mb-2.5">Volume Engine Time-Of-Day</h3>
 <p class="text-slate-muted text-sm leading-relaxed" data-i18n="k54">
-          So sánh RVOL theo cùng khung giờ của 10 ngày trước, giảm sai lệch do mở phiên. Hỗ trợ kéo volume chuẩn tương lai (như COMEX:GC1! cho vàng) và cảnh báo hấp thụ (Absorption).
+          So sánh RVOL theo cùng khung giờ của các phiên trước, giảm sai lệch do mở phiên. Hỗ trợ kéo volume chuẩn tương lai (như COMEX:GC1! cho vàng) và cảnh báo hấp thụ (Absorption).
         </p>
 </div>
 <!-- Component 6 -->
@@ -1968,7 +1968,7 @@ html[data-theme="light"] .sc-replay-shell {
 <div class="text-xs font-mono font-bold text-aurora-gold uppercase mb-1" data-i18n="k58">Vào lệnh thông minh</div>
 <h3 class="text-lg font-bold text-white mb-2.5" data-i18n="k59">Pullback Entry Cho Nến Break Dài</h3>
 <p class="text-slate-muted text-sm leading-relaxed" data-i18n="k60">
-          Khi nến Break quá dài, hệ thống không vào lệnh ở đáy hay đỉnh cây nến mà đặt lệnh chờ tại mức hồi 50%. Stoploss gần hơn, TP1 và TP2 dễ đạt hơn. Lệnh tự hủy nếu giá chạy thẳng hoặc hết thời gian chờ.
+          Khi nến Break quá dài, hệ thống không vào lệnh ở đáy hay đỉnh cây nến mà đặt lệnh chờ tại mức hồi. Stoploss gần hơn, TP1 và TP2 dễ đạt hơn. Lệnh tự hủy nếu giá chạy thẳng hoặc hết thời gian chờ.
         </p>
 </div>
 <div class="bg-space-850 neon-subtle-border rounded-2xl p-6 kz-spot sc-reveal sc-delay-1">
@@ -1981,7 +1981,7 @@ html[data-theme="light"] .sc-replay-shell {
 <div class="bg-space-850 neon-subtle-border rounded-2xl p-6 kz-spot sc-reveal sc-delay-2">
 <div class="text-xs font-mono font-bold text-aurora-gold uppercase mb-1" data-i18n="k64">Thiết lập 1 chạm</div>
 <h3 class="text-lg font-bold text-white mb-2.5" data-i18n="k65">Market Preset &amp; Phiên Giao Dịch</h3>
-<p class="text-slate-muted text-sm leading-relaxed" data-i18n="k66">Chọn STOCK, FOREX, CFD hoặc CRYPTO là chỉ báo tự cấu hình chiều lệnh và nguồn volume phù hợp. Với FOREX, điểm được cộng hoặc trừ theo phiên (London–NY cao nhất, giờ giao phiên bị trừ). Thống kê theo phiên Á, Âu, Mỹ với giờ tự điều chỉnh theo mùa hè, mùa đông.</p>
+<p class="text-slate-muted text-sm leading-relaxed" data-i18n="k66">Chọn STOCK, FOREX, CFD hoặc CRYPTO là chỉ báo tự cấu hình chiều lệnh và nguồn volume phù hợp. Với FOREX, điểm được cộng hoặc trừ theo phiên. Thống kê theo phiên Á, Âu, Mỹ với giờ tự điều chỉnh theo mùa hè, mùa đông.</p>
 </div>
 </div>
 </div>
@@ -1996,7 +1996,7 @@ html[data-theme="light"] .sc-replay-shell {
 </div>
 <h2 class="text-2xl sm:text-4xl font-extrabold text-white" data-i18n="sc_4">Mô Phỏng Kế Hoạch Lệnh &amp; Tính Khối Lượng Chuẩn R</h2>
 <p class="text-slate-muted mt-3 text-sm sm:text-base" data-i18n="sc_5">
-        Trải nghiệm cách Aurora STANDARD đóng khung rủi ro trước mỗi cú bấm lệnh. Chọn thị trường, điều chỉnh vốn &amp; % rủi ro, hoặc bật chế độ <strong>⏳ Pullback 50%</strong> khi gặp nến Break dài để thấy sự khác biệt về Stoploss và mục tiêu lợi nhuận.
+        Trải nghiệm cách Aurora STANDARD đóng khung rủi ro trước mỗi cú bấm lệnh. Chọn thị trường, điều chỉnh vốn &amp; % rủi ro, hoặc bật chế độ <strong>⏳ Pullback</strong> khi gặp nến Break dài để thấy sự khác biệt về Stoploss và mục tiêu lợi nhuận.
       </p>
 </div>
 <div class="sc-sim-box sc-reveal">
@@ -2047,7 +2047,7 @@ html[data-theme="light"] .sc-replay-shell {
 </div>
 </div>
 </div>
-<!-- Entry Mode Toggle: Standard vs Pullback 50% -->
+<!-- Entry Mode Toggle: Standard vs Pullback -->
 <div>
 <label class="block text-xs font-mono font-bold text-slate-muted uppercase tracking-wider mb-2" data-i18n="sc_9">2. Chế Độ Khớp Lệnh (Khi Nến Break Dài)</label>
 <div class="grid grid-cols-2 gap-2.5">
@@ -2056,7 +2056,7 @@ html[data-theme="light"] .sc-replay-shell {
 <div class="text-[10px] text-slate-muted" data-i18n="sc_11">Nến Break độ dài tiêu chuẩn</div>
 </button>
 <button class="sc-sim-preset-btn text-center py-2.5" id="sim-mode-pb" onclick="setSimEntryMode('pullback')" type="button">
-<div class="text-xs font-bold text-aurora-gold" data-i18n="sc_12">⏳ Chờ Hồi 50% (Pullback)</div>
+<div class="text-xs font-bold text-aurora-gold" data-i18n="sc_12">⏳ Chờ Hồi (Pullback)</div>
 <div class="text-[10px] text-slate-muted" data-i18n="sc_13">Giảm ~35% khoảng cách F-SL</div>
 </button>
 </div>
@@ -2447,8 +2447,8 @@ html[data-theme="light"] .sc-replay-shell {
 <tr><td data-i18n="k149">Market Preset (Stock / Forex / CFD / Crypto), Volume Engine, phiên giao dịch</td><td class="me y">✓</td><td class="y">✓</td><td class="y">✓</td></tr>
 <tr><td data-i18n="k150">Strategy Validator có phí và tách In-sample / Out-of-sample</td><td class="me y">✓</td><td class="y">✓</td><td class="y">✓</td></tr>
 <tr><td>Setup SMC: RETEST · SWEEP + MSS · IFVG</td><td class="me n">—</td><td class="y">✓</td><td class="y">✓</td></tr>
-<tr><td data-i18n="k151">Điểm chất lượng riêng từng setup, Tier 3 (FVG · Sweep · CVD)</td><td class="me n">—</td><td class="y">✓</td><td class="y">✓</td></tr>
-<tr><td>Trading Style preset (Scalping / Intraday / Swing / Prop Firm), Runner 25%</td><td class="me n">—</td><td class="y">✓</td><td class="y">✓</td></tr>
+<tr><td data-i18n="k151">Điểm chất lượng riêng từng setup, Tier 3</td><td class="me n">—</td><td class="y">✓</td><td class="y">✓</td></tr>
+<tr><td>Trading Style preset (Scalping / Intraday / Swing / Prop Firm), Runner</td><td class="me n">—</td><td class="y">✓</td><td class="y">✓</td></tr>
 <tr><td data-i18n="k152">Footprint / dữ liệu sàn Futures</td><td class="me n">—</td><td class="n">—</td><td class="y" data-i18n="k153">Đang phát triển</td></tr>
 <tr class="go"><td></td><td class="me"><a class="cur" data-i18n="k154" href="#bang-gia">Bạn đang xem</a></td><td><a class="up" href="pro/">Xem AURORA PRO</a></td><td><span class="dim" data-i18n="k155">Sắp ra mắt</span></td></tr>
 </tbody>
@@ -2490,8 +2490,8 @@ html[data-theme="light"] .sc-replay-shell {
 </summary>
 <p class="text-slate-muted text-xs sm:text-sm mt-3 leading-relaxed" data-i18n="k163">
           Hai loại tín hiệu có cơ chế lọc khác nhau:
-          <br/>• <strong>Tín hiệu Smart:</strong> Phân chia chặt chẽ thành Grade A (≥80 điểm) và Grade B (≥70 điểm).
-          <br/>• <strong>Setup 1st/2nd Break &amp; SUNNY:</strong> Là các tín hiệu vào lệnh theo cấu trúc xu hướng, có ngưỡng điểm riêng (mặc định từ 50 điểm). Vì vậy những setup đạt từ 50 điểm trở lên vẫn được hiển thị kế hoạch lệnh.
+          <br/>• <strong>Tín hiệu Smart:</strong> Phân chia chặt chẽ thành Grade A và Grade B theo điểm.
+          <br/>• <strong>Setup 1st/2nd Break &amp; SUNNY:</strong> Là các tín hiệu vào lệnh theo cấu trúc xu hướng, có ngưỡng điểm riêng, thấp hơn tín hiệu Smart. Vì vậy những setup chưa đạt hạng A / B vẫn có thể được hiển thị kế hoạch lệnh.
         </p>
 </details>
 <!-- FAQ 4 -->
@@ -2545,7 +2545,7 @@ html[data-theme="light"] .sc-replay-shell {
 <span class="text-aurora-cyan group-open:rotate-180 transition-transform">↓</span>
 </summary>
 <p class="text-slate-muted text-xs sm:text-sm mt-3 leading-relaxed" data-i18n="k175">
-          Khi nến 1st/2nd Break quá dài, thay vì vào lệnh ngay, chỉ báo đặt lệnh chờ tại mức hồi 50% của nến (có thể chỉnh 38.2% hoặc 61.8%), hiệu lực 6 nến. Dòng <strong>⏳ Pullback</strong> trên Dashboard so sánh kết quả chờ hồi với việc vào ngay, để bạn tự quyết định có dùng tính năng này hay không.
+          Khi nến 1st/2nd Break quá dài, thay vì vào lệnh ngay, chỉ báo đặt lệnh chờ tại mức hồi trong thân nến, có thời hạn chờ. Dòng <strong>⏳ Pullback</strong> trên Dashboard so sánh kết quả chờ hồi với việc vào ngay, để bạn tự quyết định có dùng tính năng này hay không.
         </p>
 </details>
 <details class="group bg-space-900 border border-space-800 rounded-xl p-5 [&amp;_summary::-webkit-details-marker]:none cursor-pointer transition open:border-aurora-cyan/40">
@@ -2575,7 +2575,7 @@ html[data-theme="light"] .sc-replay-shell {
 </summary>
 <div class="text-slate-muted text-xs sm:text-sm mt-3 leading-relaxed space-y-2">
 <p data-i18n="k183">Có, theo hai cách:</p>
-<p data-i18n="k184"><strong>Chart trực tiếp mã Futures</strong> (ví dụ <span class="font-mono text-aurora-cyan">CME_MINI:NQ1!</span>, <span class="font-mono text-aurora-cyan">COMEX:GC1!</span>, <span class="font-mono text-aurora-cyan">NYMEX:CL1!</span>, <span class="font-mono text-aurora-cyan">COMEX:SI1!</span>): volume trên chart đã là khối lượng khớp thật của sàn. Chọn preset <strong>Custom</strong>, bật RVOL, VWAP, CMF, Delta và để tắt nguồn volume ngoài.</p>
+<p data-i18n="k184"><strong>Chart trực tiếp mã Futures</strong> (ví dụ <span class="font-mono text-aurora-cyan">CME_MINI:NQ1!</span>, <span class="font-mono text-aurora-cyan">COMEX:GC1!</span>, <span class="font-mono text-aurora-cyan">NYMEX:CL1!</span>, <span class="font-mono text-aurora-cyan">COMEX:SI1!</span>): volume trên chart đã là khối lượng khớp thật của sàn. Chọn preset <strong>Custom</strong>, bật các yếu tố volume và để tắt nguồn volume ngoài.</p>
 <p data-i18n="k185"><strong>Chart CFD của broker</strong> (XAUUSD, NAS100, US30…): chọn <strong>CFD MODE</strong>, nhập mã hợp đồng tương ứng vào ô <em>External volume symbol</em> (vàng → <span class="font-mono text-aurora-cyan">COMEX:GC1!</span>, NAS100 → <span class="font-mono text-aurora-cyan">CME_MINI:NQ1!</span>, US30 → <span class="font-mono text-aurora-cyan">CBOT_MINI:YM1!</span>, SPX500 → <span class="font-mono text-aurora-cyan">CME_MINI:ES1!</span>) rồi tích ô <em>I confirm external volume symbol matches this chart market</em>. Chỉ báo vẫn vẽ trên giá CFD nhưng chấm điểm Volume, RVOL theo giờ trong ngày và Volume Quality bằng khối lượng thật của sàn Futures. Khi chưa tích xác nhận, Dashboard báo <span class="font-mono">EXT !CONFIRM</span> và các yếu tố volume tạm tắt, để không bao giờ dùng nhầm volume của thị trường khác; không có dữ liệu thì báo <span class="font-mono">EXT NO DATA</span>.</p>
 <p class="text-slate-subtle" data-i18n="k186">Lưu ý: Aurora chỉ đọc được dữ liệu có sẵn trên TradingView, không kết nối trực tiếp được với nguồn dữ liệu bên ngoài như Rithmic hay CQG. Dữ liệu realtime của CME, COMEX, NYMEX trên TradingView có thể cần đăng ký gói dữ liệu riêng; nếu không, dữ liệu bị trễ, ảnh hưởng tới tín hiệu realtime (dữ liệu lịch sử vẫn dùng bình thường).</p>
 </div>
@@ -3122,27 +3122,27 @@ html[data-theme="light"] .sc-replay-shell {
 "k43": "What’s Inside Aurora STANDARD",
 "k44": "Every logic component is packed into a single indicator to save chart resources.",
 "k45": "Entry backbone",
-"k46": "Detects the first breakout as soon as the system confirms a new trend cycle. The 2nd Break helps re-enter after a liquidity sweep. Default filter threshold from 50 points.",
+"k46": "Detects the first breakout as soon as the system confirms a new trend cycle. The 2nd Break helps re-enter after a liquidity sweep. With its own score filter.",
 "k47": "Trend continuation",
 "k48": "An entry signal after a pullback that only appears with the main trend and with price on the right side of the Trailing Stop. You no longer miss the move once the trend is underway.",
 "k49": "Position protection",
 "k50": "A stepped line that adapts to market volatility. It clearly separates the <strong>fixed F-SL</strong> used to define risk at entry from the <strong>dynamic T-SL</strong> that trails price to protect profits.",
 "k51": "Condition scoring",
-"k52": "Scores 0–100 for both BUY and SELL. Smart signals are graded A (≥80) and B (≥70). Multi-timeframe agreement only uses closed bars from higher timeframes for stability.",
+"k52": "Scores 0–100 for both BUY and SELL. Smart signals are graded A and B. Multi-timeframe agreement only uses closed bars from higher timeframes for stability.",
 "k53": "Smart volume",
-"k54": "Compares RVOL with the same time of day over the previous 10 days to remove session bias. Can pull exchange futures volume (such as COMEX:GC1! for gold) and flags absorption.",
+"k54": "Compares RVOL with the same time of day in previous sessions to remove session bias. Can pull exchange futures volume (such as COMEX:GC1! for gold) and flags absorption.",
 "k55": "Extended integration",
 "k56": "Standardised JSON Webhook Alerts",
 "k57": "Sends structured JSON alerts (entry, SL, TP1, TP2, score). Easy to route to your Telegram or Discord, or to connect to external webhook bridges.",
 "k58": "Smarter entries",
 "k59": "Pullback Entry for Long Breakout Candles",
-"k60": "When a breakout candle is too long, the system does not enter at its extreme but places a limit order at the 50% retracement. The stop is closer and TP1/TP2 are easier to reach. The order cancels itself if price runs away or time expires.",
+"k60": "When a breakout candle is too long, the system does not enter at its extreme but places a limit order at a retracement level. The stop is closer and TP1/TP2 are easier to reach. The order cancels itself if price runs away or time expires.",
 "k61": "Trade on your phone",
 "k62": "LIVE Panel for Mobile",
 "k63": "A compact panel showing the trend, the setup being waited for (1st Break / 2nd Break / SUNNY), distance to trigger 🔥, filter checks and any open trade with its current R.",
 "k64": "One-tap setup",
 "k65": "Market Presets &amp; Sessions",
-"k66": "Choose STOCK, FOREX, CFD or CRYPTO and the indicator configures trade direction and volume source for you. For FOREX, points are added or subtracted by session (London–NY highest, session transitions penalised). Results are broken down by Asian, European and US sessions, with automatic daylight-saving adjustment.",
+"k66": "Choose STOCK, FOREX, CFD or CRYPTO and the indicator configures trade direction and volume source for you. For FOREX, points are added or subtracted by session. Results are broken down by Asian, European and US sessions, with automatic daylight-saving adjustment.",
 "k67": "Transparency",
 "k68": "Don’t Trust Ads. Verify It Yourself.",
 "k69": "Aurora STANDARD comes with tools to measure the system on the exact symbols and timeframes you trade, instead of relying on numbers we give you.",
@@ -3227,7 +3227,7 @@ html[data-theme="light"] .sc-replay-shell {
 "k148": "Entry / SL / TP plan, Pullback Entry, LIVE dashboard on mobile",
 "k149": "Market Presets (Stock / Forex / CFD / Crypto), Volume Engine, sessions",
 "k150": "Strategy Validator with costs and in-sample / out-of-sample split",
-"k151": "Per-setup quality score, Tier 3 (FVG · Sweep · CVD)",
+"k151": "Per-setup quality score, Tier 3",
 "k152": "Footprint / exchange futures data",
 "k153": "In development",
 "k154": "You are here",
@@ -3239,7 +3239,7 @@ html[data-theme="light"] .sc-replay-shell {
 "k160": "2. Do signals repaint while the bar is still forming?",
 "k161": "With the default setting (<code>Confirm signals on bar close</code> enabled), all main setups (1st/2nd Break, SUNNY) are confirmed and their plans drawn only once the bar has <strong>fully closed</strong> (<code>barstate.isconfirmed</code>). Multi-timeframe data comes from closed bars of higher timeframes. If you enable PRO MODE, internal momentum labels on the live bar can change until the bar closes.",
 "k162": "3. What is the difference between Smart Signal and Break setup score thresholds?",
-"k163": "The two signal types are filtered differently:\n          <br/>• <strong>Smart signals:</strong> strictly graded A (≥80 points) and B (≥70 points).\n          <br/>• <strong>1st/2nd Break &amp; SUNNY setups:</strong> structure-based entry signals with their own threshold (50 points by default). Setups scoring 50 or more still get a trade plan.",
+"k163": "The two signal types are filtered differently:\n          <br/>• <strong>Smart signals:</strong> strictly graded A and B by score.\n          <br/>• <strong>1st/2nd Break &amp; SUNNY setups:</strong> structure-based entry signals with their own, lower threshold. Setups below grade A / B can still get a trade plan.",
 "k164": "4. How long after my request will I get access?",
 "k165": "Invite-Only access is granted by the administrator directly in TradingView for your account. After confirmation via Telegram/Zalo, access is usually activated within 15–30 minutes during working hours (08:00 – 22:00 daily, Vietnam time).",
 "k166": "5. Can I add the indicator with a free (Basic) TradingView account?",
@@ -3251,7 +3251,7 @@ html[data-theme="light"] .sc-replay-shell {
 "k172": "8. Does it work in the TradingView mobile app?",
 "k173": "Yes. Since V12.2 the Dashboard defaults to <strong>Mini</strong>: a compact LIVE panel for phone screens showing the trend, the setup being waited for and any open trade. The detail card of the open trade appears in the bottom-right corner.",
 "k174": "9. How does Pullback Entry work?",
-"k175": "When a 1st/2nd Break candle is too long, instead of entering immediately the indicator places a limit order at the 50% retracement of the candle (adjustable to 38.2% or 61.8%), valid for 6 bars. The <strong>⏳ Pullback</strong> row on the dashboard compares waiting for the pullback with entering immediately, so you can decide whether to use it.",
+"k175": "When a 1st/2nd Break candle is too long, instead of entering immediately the indicator places a time-limited limit order at a retracement level inside the candle. The <strong>⏳ Pullback</strong> row on the dashboard compares waiting for the pullback with entering immediately, so you can decide whether to use it.",
 "k176": "10. How should I set it up for Vietnamese stocks?",
 "k177": "Choose <strong>STOCK MODE</strong>: only BUY signals are shown (retail investors cannot short), real volume is used in full and session factors are off. D1 or H1 suits it best.",
 "k178": "11. I am taking or trading a prop-firm challenge (FTMO, The5ers, Topstep, Bulenox, Earn2Trade). Can I use Aurora?",
@@ -3260,7 +3260,7 @@ html[data-theme="light"] .sc-replay-shell {
 "k181": "Each firm has its own rules (news trading, holding overnight, banned strategies…). Read your firm’s rules carefully; Aurora does not guarantee passing a challenge.",
 "k182": "12. Can it use real CME / COMEX volume for NQ, GC and other commodity futures?",
 "k183": "Yes, in two ways:",
-"k184": "<strong>Open the futures chart directly</strong> (for example <span class=\"font-mono text-aurora-cyan\">CME_MINI:NQ1!</span>, <span class=\"font-mono text-aurora-cyan\">COMEX:GC1!</span>, <span class=\"font-mono text-aurora-cyan\">NYMEX:CL1!</span>, <span class=\"font-mono text-aurora-cyan\">COMEX:SI1!</span>): chart volume is already the exchange’s real traded volume. Choose the <strong>Custom</strong> preset, enable RVOL, VWAP, CMF and Delta, and leave external volume off.",
+"k184": "<strong>Open the futures chart directly</strong> (for example <span class=\"font-mono text-aurora-cyan\">CME_MINI:NQ1!</span>, <span class=\"font-mono text-aurora-cyan\">COMEX:GC1!</span>, <span class=\"font-mono text-aurora-cyan\">NYMEX:CL1!</span>, <span class=\"font-mono text-aurora-cyan\">COMEX:SI1!</span>): chart volume is already the exchange’s real traded volume. Choose the <strong>Custom</strong> preset, enable the volume factors and leave external volume off.",
 "k185": "<strong>A broker CFD chart</strong> (XAUUSD, NAS100, US30…): choose <strong>CFD MODE</strong>, enter the matching contract in <em>External volume symbol</em> (gold → <span class=\"font-mono text-aurora-cyan\">COMEX:GC1!</span>, NAS100 → <span class=\"font-mono text-aurora-cyan\">CME_MINI:NQ1!</span>, US30 → <span class=\"font-mono text-aurora-cyan\">CBOT_MINI:YM1!</span>, SPX500 → <span class=\"font-mono text-aurora-cyan\">CME_MINI:ES1!</span>), then tick <em>I confirm external volume symbol matches this chart market</em>. The indicator still draws on the CFD price but scores Volume, time-of-day RVOL and Volume Quality with the real futures exchange volume. Until confirmed, the Dashboard shows <span class=\"font-mono\">EXT !CONFIRM</span> and volume factors stay off, so the volume of a different market is never used by mistake; with no data it shows <span class=\"font-mono\">EXT NO DATA</span>.",
 "k186": "Note: Aurora can only read data available on TradingView and cannot connect directly to external feeds such as Rithmic or CQG. Real-time CME, COMEX and NYMEX data on TradingView may require a separate data subscription; without it data is delayed, which affects real-time signals (historical data still works normally).",
 "k187": "13. I trade crypto spot (no shorting). How should I set it up?",
@@ -3338,7 +3338,7 @@ html[data-theme="light"] .sc-replay-shell {
 "sc_p2_h": "Catch the First Breakout or Safe Pullback Continuation",
 "sc_p2_d": "<strong>⚡ 1st Break</strong> pinpoints the birth of a new trend cycle; <strong>⚡ 2nd Break</strong> captures re-entry after liquidity sweeps; and <strong>☀ SUNNY</strong> lets you join safely after a pullback bounce.",
 "sc_p3_h": "6-Family Smart Score &amp; Real Time-Of-Day RVOL",
-"sc_p3_d": "Every setup is scored from <strong>0–100</strong> (Grade A ≥80, Grade B ≥70) paired with the <strong>Time-Of-Day Volume Engine</strong> comparing volume against the exact same hour over the past 10 days (supports external Futures volume like <code>COMEX:GC1!</code>).",
+"sc_p3_d": "Every setup is scored from <strong>0–100</strong> (Grade A / Grade B) paired with the <strong>Time-Of-Day Volume Engine</strong> comparing volume against the same hour in previous sessions (supports external Futures volume like <code>COMEX:GC1!</code>).",
 "sc_p4_h": "Auto-Draw Entry · F-SL · TP1 · TP2 &amp; Track Ghost Trades",
 "sc_p4_d": "The moment the signal bar closes, the trade box locks in <strong>Entry, fixed F-SL, TP1 (1R), TP2 (2R)</strong> (or a 50% Pullback limit order on long bars). Blocked setups are tracked as <strong>⛔ Ghost Trades</strong> so you can verify how much drawdown the filters saved.",
 "sc_r_badge": "🎬 INTERACTIVE BAR-BY-BAR REPLAY ENGINE",
@@ -3592,7 +3592,7 @@ function updateSimCalculations() {
 
   var entryTag = document.getElementById('sim-entry-tag');
   if (entryTag) {
-    entryTag.textContent = isPb ? (isEn ? '⏳ 50% PULLBACK' : '⏳ HỒI 50% ENTRY') : '▶ ENTRY';
+    entryTag.textContent = isPb ? (isEn ? '⏳ PULLBACK' : '⏳ HỒI 50% ENTRY') : '▶ ENTRY';
   }
 
   document.getElementById('sim-price-entry').textContent = entry.toFixed(p.decimals);
@@ -4297,8 +4297,8 @@ function renderReplayFrame() {
   if (desc) {
     if (scReplay.scenario === 'ghost') {
       desc.textContent = isEn
-        ? 'RVOL 0.62x (Low Asian Vol) · Score 41 < 50 threshold → Blocked automatically!'
-        : 'RVOL 0.62x (Volume phiên Á yếu) · Điểm 41 < ngưỡng 50 → Chặn lệnh tự động!';
+        ? 'RVOL 0.62x (Low Asian Vol) · Score 41 below threshold → Blocked automatically!'
+        : 'RVOL 0.62x (Volume phiên Á yếu) · Điểm 41 dưới ngưỡng → Chặn lệnh tự động!';
     } else {
       desc.textContent = isEn
         ? 'RVOL 1.84x verified · High MTF consensus → 1:2 R:R box unlocked on bar close.'

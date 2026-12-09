@@ -1,22 +1,15 @@
-/* =====================================================================
-   KENVINZONE AURORA — HÌNH MINH HỌA TỪNG LOẠI TÍN HIỆU (Standard + PRO)
-   Vẽ bằng SVG, tự đổi màu Dark / Light và tự đổi ngôn ngữ VI / EN.
-   Mỗi <figure class="gfig" data-fig="..."> được vẽ từ một kịch bản bên dưới.
-   Màu theo theme mặc định của chỉ báo (Custom): Up #34B8D4 · Down #C2185B,
-   nến vào lệnh tô vàng #FFEB3B, mây Kenvin xanh / tím.
-   ===================================================================== */
+
 (function () {
   'use strict';
   const NS = 'http://www.w3.org/2000/svg';
   const W = 720, H = 330, PADL = 10, PADR = 100, PADT = 22, PADB = 22;
   const L = (vi, en) => (document.documentElement.lang === 'en' ? en : vi);
 
-  /* ---------- dữ liệu nến (cố định theo seed) ---------- */
+  
   function rng(seed) {
     let s = seed >>> 0 || 7;
     return () => { s ^= s << 13; s >>>= 0; s ^= s >> 17; s ^= s << 5; s >>>= 0; return (s % 100000) / 100000; };
   }
-  // segs: [[số nến, giá đích, độ nhiễu]]
   function build(start, segs, seed, mods) {
     const r = rng(seed); let p = start; const c = [];
     segs.forEach(([n, tgt, vol]) => {
@@ -35,8 +28,7 @@
     });
     return c;
   }
-  // đường Trailing bậc thang (đủ giống Kenvin Super Trailing để minh họa)
-  function trail(c, len, mult) {
+  function tl(c, len, mult) {
     const line = [], dir = []; let atr = 0, up = 0, dn = 0, d = 1;
     c.forEach((b, i) => {
       const tr = i ? Math.max(b.h - b.l, Math.abs(b.h - c[i - 1].c), Math.abs(b.l - c[i - 1].c)) : b.h - b.l;
@@ -54,13 +46,13 @@
     return c.map((b, i) => { const s = c.slice(Math.max(0, i - len + 1), i + 1); return (Math.max(...s.map((x) => x.h)) + Math.min(...s.map((x) => x.l))) / 2; });
   }
   function analyse(sc) {
-    const c = sc.candles, t = trail(c, sc.tr ? sc.tr[0] : 14, sc.tr ? sc.tr[1] : 4.6), base = baseline(c, 20);
+    const c = sc.candles, t = tl(c, sc.tr ? sc.tr[0] : 14, sc.tr ? sc.tr[1] : 4.6), base = baseline(c, 20);
     const flips = [];
     for (let i = 5; i < c.length; i++) if (t.dir[i] !== t.dir[i - 1]) flips.push(i);
     return { c, t, base, flips };
   }
 
-  /* ---------- SVG helpers ---------- */
+  
   function el(tag, attrs, parent) {
     const e = document.createElementNS(NS, tag);
     for (const k in attrs) if (attrs[k] !== undefined && attrs[k] !== null) e.setAttribute(k, attrs[k]);
@@ -91,10 +83,8 @@
     for (let g = 1; g < 6; g++) el('line', { x1: PADL, x2: W - PADR + 40, y1: PADT + g * (H - PADT - PADB) / 6, y2: PADT + g * (H - PADT - PADB) / 6, class: 'g-grid' }, svg);
     const lay = { bg: el('g', {}, svg), cloud: el('g', {}, svg), zone: el('g', {}, svg), plan: el('g', {}, svg), lines: el('g', {}, svg), candles: el('g', {}, svg), marks: el('g', {}, svg) };
 
-    // dải nền dọc của nến vào lệnh chất lượng cao
     marks.filter((m) => m.t === 'hi').forEach((m) => el('rect', { x: X(m.i) - cw * 0.7, y: PADT - 8, width: cw * 1.4, height: H - PADT - PADB + 16, class: m.dir > 0 ? 'g-strip-up' : 'g-strip-dn' }, lay.bg));
 
-    // mây Kenvin: giữa đường Baseline và đường Trailing
     if (sc.cloud !== false) {
       for (let i = W0 + 1; i < n; i++) {
         if (d.t.dir[i] !== d.t.dir[i - 1]) continue;
@@ -102,7 +92,6 @@
         el('polygon', { points: `${X(i - 1)},${Y(d.base[i - 1])} ${X(i)},${Y(d.base[i])} ${X(i)},${Y(d.t.line[i])} ${X(i - 1)},${Y(d.t.line[i - 1])}`, fill: col, opacity: 0.16 }, lay.cloud);
       }
     }
-    // đường Trailing (T-SL) + hình thoi khi đường được kéo + chấm tròn khi đảo chiều
     for (const s of [1, -1]) {
       let p = '';
       for (let i = W0; i < n; i++) {
@@ -123,13 +112,11 @@
       }
     }
     d.flips.forEach((i) => { if (i > W0) el('circle', { cx: X(i), cy: Y(d.t.line[i]), r: 4.2, fill: d.t.dir[i] > 0 ? C.tup : C.tdn, stroke: 'var(--g-panel)', 'stroke-width': 1.2 }, lay.lines); });
-    // đường SL kéo theo (Runner)
     marks.filter((m) => m.t === 'path').forEach((m) => {
       el('path', { d: m.pts.map(([i, v], k) => (k ? 'L' : 'M') + X(i).toFixed(1) + ',' + Y(v).toFixed(1)).join(''), fill: 'none', stroke: m.color || C.gold, 'stroke-width': 1.8, 'stroke-dasharray': '5 3' }, lay.plan);
       if (m.text) { const [i, v] = m.pts[m.pts.length - 1]; txt(lay.plan, X(i) + 5, Y(v) + 4, m.text, { class: 'g-small', fill: m.color || C.gold }); }
     });
 
-    // nến: nến có dải nền dọc được tô vàng
     const hiBars = new Set(marks.filter((m) => m.t === 'hi').map((m) => m.i));
     c.forEach((b, i) => {
       const up = b.c >= b.o, x = X(i), hi2 = hiBars.has(i);
@@ -140,7 +127,6 @@
       el('rect', { x: x - cw * 0.32, y: y1, width: cw * 0.64, height: Math.max(1.2, y2 - y1), fill: col, rx: 1 }, gg);
     });
 
-    // nhãn T-SL ở cột giá bên phải
     const tags = [];
     { const i = n - 1, up = d.t.dir[i] > 0; tags.push({ y: Y(d.t.line[i]), s: up ? '🛡 T-SL ▲' : '🛡 T-SL ▼', col: up ? C.tup : C.tdn }); }
 
@@ -175,7 +161,6 @@
     axisTags(lay.marks, tags);
     fig.innerHTML = '';
     const box = document.createElement('div'); box.className = 'gfig-svg'; box.appendChild(svg); fig.appendChild(box);
-    // điện thoại: hình rộng hơn màn hình → cuộn sẵn sang phải, nơi có tín hiệu
     requestAnimationFrame(() => { if (box.scrollWidth > box.clientWidth + 4) box.scrollLeft = box.scrollWidth; });
     const cap = L(fig.dataset.caption, fig.dataset.captionEn || fig.dataset.caption);
     if (cap) { const f = document.createElement('figcaption'); f.innerHTML = cap; fig.appendChild(f); }
@@ -208,7 +193,6 @@
     ln(m.tp1, C.win, '🎯 TP1', true);
     ln(m.tp2, C.win, '🎯 TP2');
   }
-  // nhãn ở cột giá bên phải: dàn đều để không chồng nhau
   function axisTags(g, tags) {
     tags.sort((a, b) => a.y - b.y);
     for (let k = 1; k < tags.length; k++) if (tags[k].y - tags[k - 1].y < 19) tags[k].y = tags[k - 1].y + 19;
@@ -225,7 +209,7 @@
     });
   }
 
-  /* ---------- trợ giúp kịch bản ---------- */
+  
   const firstFlip = (d, dir, from) => d.flips.find((i) => i >= (from || 0) && d.t.dir[i] === dir) ?? -1;
   const planAt = (d, e, len, dir, entry) => {
     const en = entry !== undefined ? entry : d.c[e].c, sl = d.t.line[e], r = (en - sl) * dir;
@@ -236,7 +220,6 @@
 
   const S = {};
 
-  // 1) Giải phẫu biểu đồ
   S.anatomy = {
     candles: build(100, [[16, 92, 1.2], [6, 93, 1.0], [24, 108, 1.1], [8, 105.5, 1.0], [12, 112, 1.0]], 11),
     marks: (d) => {
@@ -253,7 +236,6 @@
     },
   };
 
-  // 2) 1st BREAK BUY: vào lệnh, chạm TP1 rồi TP2
   S.break1 = {
     candles: build(120, [[22, 104, 1.1], [8, 101, 1.0], [6, 106, 0.9], [22, 128, 1.0]], 31),
     marks: (d) => {
@@ -270,7 +252,6 @@
     },
   };
 
-  // 3) 2nd BREAK sau một cú rũ bỏ
   S.break2 = {
     tr: [14, 3.2],
     candles: build(100, [[12, 96, 0.9], [10, 105, 1.0], [7, 100.2, 1.0], [2, 101.5, 0.8], [18, 114, 1.0]], 41),
@@ -284,7 +265,6 @@
     },
   };
 
-  // 4) 1st BREAK SELL
   S.sell = {
     candles: build(100, [[20, 112, 1.0], [6, 113, 0.9], [22, 96, 1.1], [8, 99, 1.0]], 53),
     marks: (d) => {
@@ -299,7 +279,6 @@
     },
   };
 
-  // 5) SUNNY: tiếp diễn sau nhịp điều chỉnh, đường Trailing không đảo
   S.sunny = {
     tr: [14, 5.5],
     candles: build(100, [[16, 110, 0.9], [8, 106.6, 0.8], [3, 107, 0.6], [16, 116, 0.9]], 61),
@@ -313,7 +292,6 @@
     },
   };
 
-  // 6) Tín hiệu Smart + nhồi lệnh (+ADD)
   S.smart = {
     candles: build(100, [[18, 94, 1.0], [12, 104, 1.0], [6, 102, 0.8], [16, 111, 0.9]], 71),
     marks: (d) => {
@@ -328,7 +306,6 @@
     },
   };
 
-  // 7) Setup bị lọc: nhãn ⛔ 1st, không có kế hoạch lệnh
   S.filtered = {
     tr: [14, 3],
     candles: build(100, [[18, 95, 1.0], [6, 96, 0.9], [10, 101, 1.0], [8, 97.4, 1.0], [12, 99, 1.0]], 81),
@@ -342,7 +319,6 @@
     },
   };
 
-  // 8) Pullback cho nến Break dài
   S.pullback = {
     candles: build(110, [[20, 100, 1.0], [6, 101, 0.8], [1, 108.5, 0.4], [5, 104.6, 0.9], [14, 113, 1.0]], 91, { 26: { o: 101, c: 108.6, h: 109, l: 100.8 } }),
     marks: (d) => {
@@ -359,7 +335,6 @@
     },
   };
 
-  // 9) Thoát lệnh sớm: đường Trailing đảo chiều (EXIT)
   S.exit = {
     tr: [14, 3.4],
     candles: build(100, [[16, 95, 0.9], [8, 101, 0.9], [4, 102.4, 0.8], [6, 99.5, 0.9], [10, 93, 0.9]], 101),
@@ -372,7 +347,6 @@
     },
   };
 
-  // 10) SMC RETEST (PRO)
   S.retest = {
     tr: [14, 6.5],
     candles: build(103, [[12, 97, 0.8], [3, 104.6, 0.3], [9, 108, 0.9], [7, 101.4, 0.7], [14, 112, 0.9]], 72,
@@ -389,7 +363,6 @@
     },
   };
 
-  // 11) SMC SWEEP + MSS (PRO)
   S.sweep = {
     tr: [14, 4.2],
     candles: build(100, [[16, 110, 1.0], [8, 105.2, 0.9], [4, 106.4, 0.8], [3, 104.8, 0.8], [6, 108.6, 0.6], [10, 114, 0.9]], 81, { 30: { l: 102.4 } }),
@@ -411,7 +384,6 @@
     },
   };
 
-  // 12) SMC IFVG (PRO)
   S.ifvg = {
     tr: [14, 3],
     candles: build(100, [[16, 111, 1.0], [1, 107.4, 0.2], [1, 103.6, 0.2], [5, 103.8, 0.7], [3, 111.4, 0.6], [4, 109.2, 0.6], [12, 116, 0.9]], 93),
@@ -430,7 +402,6 @@
     },
   };
 
-  // 13) SMC có SL cấu trúc quá rộng (⚠SL, mặc định chỉ cảnh báo) (PRO)
   S.smcwide = {
     candles: build(100, [[14, 108, 1.0], [1, 101.8, 0.4], [6, 103.4, 0.9], [2, 101.2, 0.8], [4, 105.6, 0.7], [14, 111, 0.9]], 113, { 14: { l: 99.2 } }),
     marks: (d) => {
@@ -445,7 +416,6 @@
     },
   };
 
-  // 14) Runner sau TP2 (PRO)
   S.runner = {
     tr: [14, 3],
     candles: build(104, [[12, 96, 0.8], [8, 101, 0.8], [7, 104.6, 0.7], [5, 104, 0.6], [10, 110.5, 0.8], [6, 113, 0.8], [6, 111.2, 0.9]], 117),
@@ -467,7 +437,7 @@
     },
   };
 
-  /* ---------- vẽ khi cuộn tới · vẽ lại khi đổi ngôn ngữ ---------- */
+  
   const figs = [...document.querySelectorAll('.gfig[data-fig]')];
   const draw = (f) => { const sc = S[f.dataset.fig]; if (!sc) return; try { render(f, sc); f.dataset.done = '1'; } catch (e) { console.error('aurora-guide:', f.dataset.fig, e.message); } };
   if ('IntersectionObserver' in window) {
