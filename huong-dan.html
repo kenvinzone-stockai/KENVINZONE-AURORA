@@ -437,7 +437,7 @@ pre{position:relative}
 <div class="sc-doc-toolbar">
 <div class="sc-doc-search-wrap">
 <span aria-hidden="true" class="sc-doc-search-ico">🔍</span>
-<input aria-label="Tìm nhanh trong cẩm nang" data-i18n-aria="Search this guide" data-i18n-ph="Quick search: Pullback, RVOL, F-SL, Webhook..." class="sc-doc-search" id="sc-doc-search" placeholder="Tìm nhanh: Pullback, RVOL, F-SL, Webhook..." type="search"/>
+<input aria-label="Tìm nhanh trong cẩm nang" class="sc-doc-search" data-i18n-aria="Search this guide" data-i18n-ph="Quick search: Pullback, RVOL, F-SL, Webhook..." id="sc-doc-search" placeholder="Tìm nhanh: Pullback, RVOL, F-SL, Webhook..." type="search"/>
 <span aria-hidden="true" class="sc-doc-kbd">Ctrl + K</span>
 </div>
 <div class="sc-doc-badges">
@@ -446,11 +446,11 @@ pre{position:relative}
 </div>
 </div>
 <!-- Interactive Chart Hotspot Explorer -->
-<div class="sc-hotspot-bar" role="group" aria-label="Khám phá các thành phần trên biểu đồ" data-i18n-aria="Explore the chart elements">
-<button class="sc-hs-btn active" onclick="kzHotspot(0, this)" type="button" data-i18n="w_hs1">⚡ 1. Nến tín hiệu tô vàng</button>
-<button class="sc-hs-btn" onclick="kzHotspot(1, this)" type="button" data-i18n="w_hs2">🛑 2. F-SL cố định</button>
-<button class="sc-hs-btn" onclick="kzHotspot(2, this)" type="button" data-i18n="w_hs3">🎯 3. TP1 (1R) và TP2 (2R)</button>
-<button class="sc-hs-btn" onclick="kzHotspot(3, this)" type="button" data-i18n="w_hs4">🛡 4. T-SL động</button>
+<div aria-label="Khám phá các thành phần trên biểu đồ" class="sc-hotspot-bar" data-i18n-aria="Explore the chart elements" role="group">
+<button class="sc-hs-btn active" data-i18n="w_hs1" onclick="kzHotspot(0, this)" type="button">⚡ 1. Nến tín hiệu tô vàng</button>
+<button class="sc-hs-btn" data-i18n="w_hs2" onclick="kzHotspot(1, this)" type="button">🛑 2. F-SL cố định</button>
+<button class="sc-hs-btn" data-i18n="w_hs3" onclick="kzHotspot(2, this)" type="button">🎯 3. TP1 (1R) và TP2 (2R)</button>
+<button class="sc-hs-btn" data-i18n="w_hs4" onclick="kzHotspot(3, this)" type="button">🛡 4. T-SL động</button>
 </div>
 <div class="sc-hs-info" id="sc-hs-desc"></div>
 <figure aria-label="Minh họa một setup 1st Break trên biểu đồ" class="chart" data-i18n-aria="Illustration of a 1st Break setup on the chart">
@@ -537,7 +537,7 @@ pre{position:relative}
 </div>
 <div class="sc-chk-item" onclick="kzChk(this)">
 <span class="sc-chk-box">✓</span>
-<span class="sc-chk-txt" data-i18n="w_c3"><strong>3. Nến Break dài thì không đuổi giá:</strong> nếu nhãn có thêm dòng <code>⏳ LIMIT 50%</code>, Aurora đang chờ giá hồi về giữa nến Break. Đặt lệnh chờ tại mức đó; lệnh bị hủy thì bỏ qua.</span>
+<span class="sc-chk-txt" data-i18n="w_c3"><strong>3. Nến Break dài thì không đuổi giá:</strong> nếu nhãn có thêm dòng <code>⏳ LIMIT</code>, Aurora đang chờ giá hồi về trong thân nến Break. Đặt lệnh chờ tại mức đó; lệnh bị hủy thì bỏ qua.</span>
 </div>
 <div class="sc-chk-item" onclick="kzChk(this)">
 <span class="sc-chk-box">✓</span>
@@ -557,7 +557,7 @@ pre{position:relative}
 <div class="tbl"><table>
 <thead><tr><th>Preset</th><th data-i18n="k35">Chiều lệnh</th><th>Volume</th><th data-i18n="k36">Phiên</th><th data-i18n="k37">Dùng cho</th></tr></thead>
 <tbody>
-<tr><td><strong>STOCK MODE</strong></td><td data-i18n="k38">Chỉ BUY</td><td data-i18n="k39">Volume thật: RVOL, VWAP, CMF, Delta</td><td data-i18n="k40">Tắt</td><td data-i18n="k41">Cổ phiếu HOSE, HNX, chứng khoán quốc tế</td></tr>
+<tr><td><strong>STOCK MODE</strong></td><td data-i18n="k38">Chỉ BUY</td><td data-i18n="k39">Volume thật đầy đủ các yếu tố</td><td data-i18n="k40">Tắt</td><td data-i18n="k41">Cổ phiếu HOSE, HNX, chứng khoán quốc tế</td></tr>
 <tr><td data-i18n="k42"><strong>FOREX MODE</strong> (mặc định)</td><td data-i18n="k43">BUY và SELL</td><td data-i18n="k44">Tick volume, chỉ dùng RVOL</td><td data-i18n="k45">Cộng, trừ điểm theo phiên</td><td data-i18n="k46">Cặp tiền tệ</td></tr>
 <tr><td><strong>CFD MODE</strong></td><td data-i18n="k43">BUY và SELL</td><td data-i18n="k47">Volume chuẩn lấy từ hợp đồng tương lai (CME, COMEX)</td><td data-i18n="k48">Thống kê</td><td data-i18n="k49">Vàng, NAS100, US30, SPX500 trên broker CFD</td></tr>
 <tr><td><strong>CRYPTO MODE</strong></td><td data-i18n="k43">BUY và SELL</td><td data-i18n="k50">Volume sàn đầy đủ, thêm Open Interest</td><td data-i18n="k48">Thống kê</td><td data-i18n="k51">Coin spot và hợp đồng perpetual</td></tr>
@@ -569,7 +569,7 @@ pre{position:relative}
 <section id="doc-chart">
 <h2 data-i18n="k7">Đọc biểu đồ</h2>
 <h3 data-i18n="k53">Đường Kenvin Super Trailing Stop</h3>
-<p data-i18n="k54">Đường bậc thang phát sáng là xương sống của hệ thống. Nó được tính từ trung tâm các đỉnh, đáy gần nhất cộng trừ một khoảng ATR, chỉ dịch chuyển theo hướng xu hướng và đảo chiều khi giá đóng cửa xuyên qua.</p>
+<p data-i18n="k54">Đường bậc thang phát sáng là xương sống của hệ thống. Nó bám theo cấu trúc giá, chỉ dịch chuyển theo hướng xu hướng và đảo chiều khi giá đóng cửa xuyên qua.</p>
 <ul>
 <li data-i18n="k55"><span class="buy">Màu xanh ngọc</span>: xu hướng tăng, đường nằm dưới giá. <span class="sell">Màu hồng đỏ</span>: xu hướng giảm, đường nằm trên giá.</li>
 <li data-i18n="k56"><strong>Heat mode</strong>: đường chuyển dần sang màu vàng cam khi giá tiến sát, cảnh báo nguy cơ đảo chiều.</li>
@@ -580,7 +580,7 @@ pre{position:relative}
 <p data-i18n="k60">Vùng mây giữa đường baseline và đường Trailing cho biết trạng thái cloud. Màu nền xanh nhạt hoặc hồng nhạt phản ánh xu hướng hiện tại.</p>
 <h3 data-i18n="k61">Nến vàng và dải nền dọc</h3>
 <p data-i18n="k62">Khi có điểm vào lệnh chất lượng cao, cây nến tín hiệu được tô <span class="gold">vàng</span> và một dải nền dọc toàn màn hình xuất hiện, giúp bạn xác định chính xác thời điểm vào lệnh mà không bị rối mắt. Mặc định áp dụng cho tín hiệu hạng A và 1st Break; bạn đổi được trong nhóm Entry Highlight.</p>
-<figure class="gfig" data-fig="anatomy" data-caption="&lt;b&gt;Đọc nhanh biểu đồ AURORA.&lt;/b&gt; Số trên hình tương ứng với chú giải bên dưới." data-caption-en="&lt;b&gt;Reading an AURORA chart.&lt;/b&gt; The numbers match the legend below."></figure>
+<figure class="gfig" data-caption="&lt;b&gt;Đọc nhanh biểu đồ AURORA.&lt;/b&gt; Số trên hình tương ứng với chú giải bên dưới." data-caption-en="&lt;b&gt;Reading an AURORA chart.&lt;/b&gt; The numbers match the legend below." data-fig="anatomy"></figure>
 <ul class="glegend">
 <li><i>1</i><span data-i18n="g_leg1">Đường Kenvin Super Trailing (T-SL): xanh khi tăng, hồng khi giảm. Hình thoi là mỗi lần đường được kéo, chấm tròn là điểm đảo chiều.</span></li>
 <li><i>2</i><span data-i18n="g_leg2">Mây Kenvin giữa đường Baseline và đường Trailing: xanh khi thuận tăng, tím khi thuận giảm.</span></li>
@@ -616,15 +616,15 @@ pre{position:relative}
 <h3 data-i18n="k69">Setup 1st và 2nd Break</h3>
 <p data-i18n="k70">Mỗi khi hệ thống xác nhận một chu kỳ xu hướng mới, bộ đếm được đặt lại. Mỗi lần giá phá vỡ theo hướng xu hướng chính được tính là một cú Break. Cú thứ nhất và thứ hai được lên kế hoạch lệnh.</p>
 <p data-i18n="k71">Vì sao có 2nd Break: ở thị trường nhiễu, cú 1st Break đôi khi bị quét thanh khoản rồi mới chạy. Cú 2nd Break sau đó thường mượt hơn. Nếu cùng một nến vừa là Break vừa là SUNNY, nến đó được tính là Break.</p>
-<figure class="gfig" data-fig="break1" data-caption="&lt;b&gt;⚡ 1st BREAK BUY.&lt;/b&gt; Trong chu kỳ tăng, đường Trailing đảo lên và giá đóng cửa phía trên: nhãn ⚡ 1st BREAK, nến tô vàng kèm dải nền dọc, khung kế hoạch vẽ ngay khi nến đóng. Giá chạm TP1 rồi TP2: kết quả ✓ +1.5R." data-caption-en="&lt;b&gt;⚡ 1st BREAK BUY.&lt;/b&gt; In an up cycle the Trailing line flips up and price closes above it: a ⚡ 1st BREAK label, a highlighted candle with a vertical strip, and the plan box drawn as the candle closes. Price reaches TP1 then TP2: result ✓ +1.5R."></figure>
-<figure class="gfig" data-fig="break2" data-caption="&lt;b&gt;⚡ 2nd BREAK.&lt;/b&gt; Cú 1st Break bị rũ bỏ: đường Trailing đảo xuống và lệnh đóng (EXIT). Khi giá phá lại đường Trailing theo hướng chu kỳ, Aurora gọi 2nd BREAK; cú này thường chạy mượt hơn vì thanh khoản đã bị quét." data-caption-en="&lt;b&gt;⚡ 2nd BREAK.&lt;/b&gt; The 1st Break gets shaken out: the Trailing line flips down and the trade closes (EXIT). When price breaks the Trailing line again in the cycle direction, Aurora calls the 2nd BREAK, which often runs more smoothly because liquidity has been swept."></figure>
-<figure class="gfig" data-fig="sell" data-caption="&lt;b&gt;⚡ 1st BREAK SELL.&lt;/b&gt; Ngược với BUY: nhãn nằm trên nến, F-SL ở trên Entry, TP1 và TP2 ở dưới. Ở STOCK MODE chỉ có chiều BUY." data-caption-en="&lt;b&gt;⚡ 1st BREAK SELL.&lt;/b&gt; The mirror of BUY: the label sits above the candle, F-SL above Entry, TP1 and TP2 below. STOCK MODE is BUY only."></figure>
+<figure class="gfig" data-caption="&lt;b&gt;⚡ 1st BREAK BUY.&lt;/b&gt; Trong chu kỳ tăng, đường Trailing đảo lên và giá đóng cửa phía trên: nhãn ⚡ 1st BREAK, nến tô vàng kèm dải nền dọc, khung kế hoạch vẽ ngay khi nến đóng. Giá chạm TP1 rồi TP2: kết quả ✓ +1.5R." data-caption-en="&lt;b&gt;⚡ 1st BREAK BUY.&lt;/b&gt; In an up cycle the Trailing line flips up and price closes above it: a ⚡ 1st BREAK label, a highlighted candle with a vertical strip, and the plan box drawn as the candle closes. Price reaches TP1 then TP2: result ✓ +1.5R." data-fig="break1"></figure>
+<figure class="gfig" data-caption="&lt;b&gt;⚡ 2nd BREAK.&lt;/b&gt; Cú 1st Break bị rũ bỏ: đường Trailing đảo xuống và lệnh đóng (EXIT). Khi giá phá lại đường Trailing theo hướng chu kỳ, Aurora gọi 2nd BREAK; cú này thường chạy mượt hơn vì thanh khoản đã bị quét." data-caption-en="&lt;b&gt;⚡ 2nd BREAK.&lt;/b&gt; The 1st Break gets shaken out: the Trailing line flips down and the trade closes (EXIT). When price breaks the Trailing line again in the cycle direction, Aurora calls the 2nd BREAK, which often runs more smoothly because liquidity has been swept." data-fig="break2"></figure>
+<figure class="gfig" data-caption="&lt;b&gt;⚡ 1st BREAK SELL.&lt;/b&gt; Ngược với BUY: nhãn nằm trên nến, F-SL ở trên Entry, TP1 và TP2 ở dưới. Ở STOCK MODE chỉ có chiều BUY." data-caption-en="&lt;b&gt;⚡ 1st BREAK SELL.&lt;/b&gt; The mirror of BUY: the label sits above the candle, F-SL above Entry, TP1 and TP2 below. STOCK MODE is BUY only." data-fig="sell"></figure>
 <h3>Setup SUNNY</h3>
 <p data-i18n="k72">SUNNY là <strong>tín hiệu mua (hoặc bán) tiếp diễn</strong>: sau một nhịp điều chỉnh, khi thị trường quay lại đúng hướng xu hướng chính, hệ thống phát tín hiệu vào lệnh kèm kế hoạch Entry, Stoploss, chốt lời. SUNNY dùng chung quy tắc SL, TP và thoát lệnh với Break, nhưng được thống kê riêng.</p>
-<figure class="gfig" data-fig="sunny" data-caption="&lt;b&gt;☀ SUNNY.&lt;/b&gt; Xu hướng vẫn tăng và đường Trailing không đảo chiều. Sau một nhịp điều chỉnh, khi thị trường quay lại đúng hướng, Aurora phát ☀ SUNNY với kế hoạch lệnh như Break. Nến chỉ tô vàng khi tín hiệu đạt hạng A." data-caption-en="&lt;b&gt;☀ SUNNY.&lt;/b&gt; The trend is still up and the Trailing line does not flip. After a pullback, when the market turns back in the trend direction, Aurora fires ☀ SUNNY with the same kind of plan as a Break. The candle is highlighted only for Grade A signals."></figure>
+<figure class="gfig" data-caption="&lt;b&gt;☀ SUNNY.&lt;/b&gt; Xu hướng vẫn tăng và đường Trailing không đảo chiều. Sau một nhịp điều chỉnh, khi thị trường quay lại đúng hướng, Aurora phát ☀ SUNNY với kế hoạch lệnh như Break. Nến chỉ tô vàng khi tín hiệu đạt hạng A." data-caption-en="&lt;b&gt;☀ SUNNY.&lt;/b&gt; The trend is still up and the Trailing line does not flip. After a pullback, when the market turns back in the trend direction, Aurora fires ☀ SUNNY with the same kind of plan as a Break. The candle is highlighted only for Grade A signals." data-fig="sunny"></figure>
 <h3 data-i18n="k73">Tín hiệu Smart (tùy chọn)</h3>
 <p data-i18n="k74">Tín hiệu do Smart Score tạo ra từ các sự kiện xu hướng, chia hạng A và B. Từ V12.2 mặc định <strong>bật</strong> (Trading mode <kbd>Smart + Setups</kbd>). Chọn <kbd>Setups only (Break + SUNNY)</kbd> để chỉ giao dịch hai setup gốc.</p>
-<figure class="gfig" data-fig="smart" data-caption="&lt;b&gt;Tín hiệu Smart.&lt;/b&gt; Phát từ Smart Score (hạng A từ 80, hạng B từ 70), nhãn dạng BUY A kèm điểm. Khi lệnh còn chạy mà có tín hiệu cùng chiều, nhãn +ADD là gợi ý nhồi lệnh, dùng chung SL và TP với lệnh gốc." data-caption-en="&lt;b&gt;Smart signal.&lt;/b&gt; Fired by the Smart Score (Grade A from 80, Grade B from 70), labelled BUY A plus the score. If a same-side signal appears while the trade is open, the +ADD label suggests adding to it, sharing the original SL and TP."></figure>
+<figure class="gfig" data-caption="&lt;b&gt;Tín hiệu Smart.&lt;/b&gt; Phát từ Smart Score (hạng A và B), nhãn dạng BUY A kèm điểm. Khi lệnh còn chạy mà có tín hiệu cùng chiều, nhãn +ADD là gợi ý nhồi lệnh, dùng chung SL và TP với lệnh gốc." data-caption-en="&lt;b&gt;Smart signal.&lt;/b&gt; Fired by the Smart Score (grades A and B), labelled BUY A plus the score. If a same-side signal appears while the trade is open, the +ADD label suggests adding to it, sharing the original SL and TP." data-fig="smart"></figure>
 <h3>PRO MODE</h3>
 <p data-i18n="k75">Bật PRO MODE để hiện lại toàn bộ tín hiệu gốc của hệ thống KENVIN CLOUD: BREAK, BR123, SUNNY, MAX-1 đến MAX-4, TPb/TPs và nhãn 1st/2nd. Dành cho trader đã quen hệ thống. Nhãn PRO MODE xuất hiện trên nến đang chạy có thể thay đổi cho đến khi nến đóng cửa.</p>
 </section>
@@ -649,13 +649,13 @@ pre{position:relative}
 <div class="tbl"><table>
 <thead><tr><th data-i18n="k88">Lựa chọn</th><th data-i18n="k89">Cách đóng lệnh</th></tr></thead>
 <tbody>
-<tr><td data-i18n="k90"><strong>Adaptive</strong> (mặc định)</td><td data-i18n="k91">TP, SL, hoặc khi xu hướng đảo chiều, có setup ngược chiều, hay hết thời gian giữ lệnh tối đa (mặc định 200 nến).</td></tr>
+<tr><td data-i18n="k90"><strong>Adaptive</strong> (mặc định)</td><td data-i18n="k91">TP, SL, hoặc khi xu hướng đảo chiều, có setup ngược chiều, hay hết thời gian giữ lệnh tối đa.</td></tr>
 <tr><td>Trend managed</td><td data-i18n="k92">TP, SL, hoặc khi xu hướng đảo chiều, hay hết thời gian.</td></tr>
 <tr><td>Original TP/SL only</td><td data-i18n="k93">Chỉ đóng khi chạm TP2 hoặc SL. Lệnh có thể kéo dài rất lâu.</td></tr>
 </tbody>
 </table></div>
 <p data-i18n="k94">Ô <kbd>Opposite Break setup closes the open plan</kbd> (mặc định bật) đảm bảo khi xu hướng đảo và xuất hiện Break ngược chiều, lệnh cũ được đóng để setup mới được vào lệnh.</p>
-<figure class="gfig" data-fig="exit" data-caption="&lt;b&gt;Thoát sớm (EXIT).&lt;/b&gt; Chưa chạm TP1 thì đường Trailing đảo chiều. Với Exit policy Adaptive (mặc định), lệnh đóng ngay tại nến đó thay vì chờ chạm F-SL; nhãn kết quả ghi R thực tế và lý do EXIT." data-caption-en="&lt;b&gt;Early exit (EXIT).&lt;/b&gt; The Trailing line flips before TP1 is reached. With the default Adaptive exit policy the trade closes on that candle instead of waiting for F-SL; the result tag shows the actual R and the EXIT reason."></figure>
+<figure class="gfig" data-caption="&lt;b&gt;Thoát sớm (EXIT).&lt;/b&gt; Chưa chạm TP1 thì đường Trailing đảo chiều. Với Exit policy Adaptive (mặc định), lệnh đóng ngay tại nến đó thay vì chờ chạm F-SL; nhãn kết quả ghi R thực tế và lý do EXIT." data-caption-en="&lt;b&gt;Early exit (EXIT).&lt;/b&gt; The Trailing line flips before TP1 is reached. With the default Adaptive exit policy the trade closes on that candle instead of waiting for F-SL; the result tag shows the actual R and the EXIT reason." data-fig="exit"></figure>
 </section>
 <!-- 7 -->
 <!-- Pullback + detail card -->
@@ -663,19 +663,19 @@ pre{position:relative}
 <h2 data-i18n="k95">Pullback Entry và thẻ chi tiết kế hoạch</h2>
 <h3 data-i18n="k96">Pullback Entry cho nến Break dài</h3>
 <p data-i18n="k97">Khi nến 1st/2nd Break quá dài, vào lệnh ngay lúc nến đóng cửa đồng nghĩa với việc mua ở đỉnh hoặc bán ở đáy của một cú xả mạnh. Giá thường hồi lại trước khi đi tiếp, và lệnh dễ chạm F-SL dù đúng hướng.</p>
-<p data-i18n="k98">Vì vậy, khi nến Break có biên độ <strong>từ 1.8 ATR trở lên</strong>, Aurora không vào lệnh ngay mà đặt <strong>lệnh chờ tại mức hồi 50%</strong> của nến Break. Nến Break bình thường vẫn vào lệnh ngay như setup gốc.</p>
+<p data-i18n="k98">Vì vậy, khi nến Break <strong>quá dài so với biến động bình thường</strong>, Aurora không vào lệnh ngay mà đặt <strong>lệnh chờ tại mức hồi</strong> trong thân nến Break. Nến Break bình thường vẫn vào lệnh ngay như setup gốc.</p>
 <div class="tbl"><table>
 <thead><tr><th data-i18n="k99">Diễn biến</th><th data-i18n="k100">Kết quả</th></tr></thead>
 <tbody>
-<tr><td data-i18n="k101">Giá hồi về mức chờ</td><td data-i18n="k102">Khớp lệnh. Nhãn ghi <kbd>▶ Entry (Pullback 50%)</kbd>. F-SL giữ theo Trailing tại nến Break, TP1 và TP2 tính lại từ Entry mới nên gần hơn.</td></tr>
-<tr><td data-i18n="k103">Hết 6 nến chưa khớp</td><td data-i18n="k104">Hủy lệnh chờ, nhãn xám <kbd>⏳ ✗ hết giờ</kbd>.</td></tr>
+<tr><td data-i18n="k101">Giá hồi về mức chờ</td><td data-i18n="k102">Khớp lệnh. Nhãn ghi <kbd>▶ Entry (Pullback)</kbd>. F-SL giữ theo Trailing tại nến Break, TP1 và TP2 tính lại từ Entry mới nên gần hơn.</td></tr>
+<tr><td data-i18n="k103">Hết thời gian chờ chưa khớp</td><td data-i18n="k104">Hủy lệnh chờ, nhãn xám <kbd>⏳ ✗ hết giờ</kbd>.</td></tr>
 <tr><td data-i18n="k105">Giá chạy thẳng quá 1R</td><td data-i18n="k106">Hủy lệnh chờ, nhãn <kbd>⏳ ✗ chạy thẳng</kbd>.</td></tr>
 <tr><td data-i18n="k107">Tín hiệu ngược chiều hoặc Trailing đảo chiều</td><td data-i18n="k108">Hủy lệnh chờ.</td></tr>
 </tbody>
 </table></div>
-<p data-i18n="k109">Trong lúc chờ, biểu đồ hiện đường nét đứt màu vàng tại giá chờ kèm nhãn đếm ngược, ví dụ <kbd>⏳ LIMIT SELL 4440 · còn 4 nến</kbd>. Alert gửi loại tín hiệu <kbd>BUY_LIMIT</kbd> hoặc <kbd>SELL_LIMIT</kbd> để bot đặt lệnh chờ.</p>
-<div class="note"><p data-i18n="k110">Dòng <strong>⏳ Pullback</strong> trên Dashboard so sánh R thực tế của Pullback với R nếu vào ngay khi nến Break đóng (lệnh đối chứng chạy ngầm). Xanh nghĩa là Pullback đang tốt hơn trên chart đó. Các ô cài đặt nằm trong nhóm <kbd>PULLBACK ENTRY CHO NẾN BREAK DÀI</kbd>: ngưỡng ATR, mức hồi (38.2%, 50%, 61.8%), số nến chờ và kiểu Stoploss.</p></div>
-<figure class="gfig" data-fig="pullback" data-caption="&lt;b&gt;⏳ Pullback Entry.&lt;/b&gt; Nến Break dài từ 1.8 ATR: nhãn có thêm dòng ⏳ LIMIT 50%, đường vàng nét đứt là giá chờ. Giá hồi về thì khớp lệnh (Entry PB). F-SL vẫn theo đường Trailing tại nến Break nên 1R nhỏ hơn và TP gần hơn." data-caption-en="&lt;b&gt;⏳ Pullback Entry.&lt;/b&gt; A Break candle of 1.8 ATR or more: the label gets an extra ⏳ LIMIT 50% line and the dashed gold line is the pending price. When price pulls back the order fills (Entry PB). F-SL stays on the Trailing line at the Break candle, so 1R is smaller and the targets are closer."></figure>
+<p data-i18n="k109">Trong lúc chờ, biểu đồ hiện đường nét đứt màu vàng tại giá chờ kèm nhãn đếm ngược, ví dụ <kbd>⏳ LIMIT SELL 4440</kbd>. Alert gửi loại tín hiệu <kbd>BUY_LIMIT</kbd> hoặc <kbd>SELL_LIMIT</kbd> để bot đặt lệnh chờ.</p>
+<div class="note"><p data-i18n="k110">Dòng <strong>⏳ Pullback</strong> trên Dashboard so sánh R thực tế của Pullback với R nếu vào ngay khi nến Break đóng (lệnh đối chứng chạy ngầm). Xanh nghĩa là Pullback đang tốt hơn trên chart đó. Các ô cài đặt nằm trong nhóm <kbd>PULLBACK ENTRY CHO NẾN BREAK DÀI</kbd>; nên giữ mặc định.</p></div>
+<figure class="gfig" data-caption="&lt;b&gt;⏳ Pullback Entry.&lt;/b&gt; Nến Break quá dài: nhãn có thêm dòng ⏳ LIMIT, đường vàng nét đứt là giá chờ. Giá hồi về thì khớp lệnh (Entry PB). F-SL vẫn theo đường Trailing tại nến Break nên 1R nhỏ hơn và TP gần hơn." data-caption-en="&lt;b&gt;⏳ Pullback Entry.&lt;/b&gt; A very long Break candle: the label gets an extra ⏳ LIMIT line and the dashed gold line is the pending price. When price pulls back the order fills (Entry PB). F-SL stays on the Trailing line at the Break candle, so 1R is smaller and the targets are closer." data-fig="pullback"></figure>
 <h3 data-i18n="k111">Thẻ chi tiết kế hoạch (Signal detail card)</h3>
 <p data-i18n="k112">Ngoài tooltip khi rê chuột vào nhãn tín hiệu, Aurora có thể hiển thị một thẻ chi tiết gồm thanh điểm, Volume, Phiên, Entry, F-SL, TP1, TP2 và phần trăm tương ứng. Từ V12.2 mặc định bật ở dạng <kbd>Panel · active plan</kbd>, góc phải dưới. Đổi trong nhóm Trade Plan, ô <kbd>Signal detail card</kbd>:</p>
 <ul>
@@ -694,17 +694,16 @@ pre{position:relative}
 <tr><td data-i18n="k120"><strong>Family</strong> (mặc định)</td><td data-i18n="k121">Sáu nhóm độc lập: Xu hướng, Động lượng, Cấu trúc, Biến động, Dòng tiền, Rủi ro đuổi giá. Hạn chế việc đếm trùng các chỉ báo cùng loại. Tooltip hiển thị điểm từng nhóm dạng <kbd>T/M/S/V/F/E</kbd>.</td></tr>
 </tbody>
 </table></div>
-<p data-i18n="k122"><strong>Hạng:</strong> <span class="tag buyA">A</span> từ 80 điểm, <span class="tag buyB">B</span> từ 70 điểm. Setup Break và SUNNY có ngưỡng điểm tối thiểu riêng (mặc định 50). Nhãn hạng A có nền đậm hơn hạng B.</p>
+<p data-i18n="k122"><strong>Hạng:</strong> <span class="tag buyA">A</span> là nhóm điểm cao nhất, <span class="tag buyB">B</span> là nhóm kế tiếp. Setup Break và SUNNY có ngưỡng điểm tối thiểu riêng. Nhãn hạng A có nền đậm hơn hạng B.</p>
 <h3 data-i18n="k123">Đồng thuận đa khung (MTF Vote)</h3>
-<p data-i18n="k124">Mặc định chỉ tính các khung <strong>lớn hơn</strong> khung đang xem, khung càng lớn trọng số càng cao (×1, ×2, ×3). Dữ liệu khung lớn lấy từ nến đã đóng nên không bị vẽ lại. Các khung nhỏ hơn được làm mờ trên Dashboard.</p>
+<p data-i18n="k124">Mặc định chỉ tính các khung <strong>lớn hơn</strong> khung đang xem, khung càng lớn càng có tiếng nói lớn hơn. Dữ liệu khung lớn lấy từ nến đã đóng nên không bị vẽ lại. Các khung nhỏ hơn được làm mờ trên Dashboard.</p>
 <h3 data-i18n="k125">Đọc tooltip của tín hiệu</h3>
 <pre>⚡ KENVIN AURORA · 1st BREAK SETUP · BUY B
 ━━━━━━━━━━━━━━━━━━
 ⭐ Score        72 / 100
 📊 MTF Vote    ▲ 67% (HTF)
 🔊 Volume   RVOL 1.62 (TOD) · VQ 68
-🧩 T/M/S/V/F/E  88/70/75/62/66/81
-🕐 Session   🔀 London–NY  (+10)
+🕐 Session   🔀 London–NY
 ━━━━━━━━━━━━━━━━━━
 ▶ Entry        4161.02
 🛑 F-SL (Trailing @ Break close)   4151.36   (-0.23%)
@@ -714,31 +713,31 @@ pre{position:relative}
 <style>#kzl-adv strong{color:#F8FAFC}#kzl-adv kbd{color:#E6EEF8}</style>
 <div class="sc-lab-card">
 <div class="sc-chk-head" style="display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px;margin-bottom:10px">
-<h4 class="sc-chk-title" style="margin:0;font-weight:800;color:var(--kz-strong)" data-i18n="w_lt">🧪 Thử chấm điểm một cú 1st Break BUY</h4>
+<h4 class="sc-chk-title" data-i18n="w_lt" style="margin:0;font-weight:800;color:var(--kz-strong)">🧪 Thử chấm điểm một cú 1st Break BUY</h4>
 <span class="sc-chk-status" id="kzl-pill" style="font:700 12px/1 'JetBrains Mono',monospace;padding:6px 11px;border-radius:999px;background:var(--kz-deep);border:1px solid var(--kz-line)">—</span>
 </div>
-<p style="margin:0 0 10px;font-size:13.5px;color:var(--kz-muted)" data-i18n="w_li">Bấm để bật hoặc tắt từng nhóm của Family Score (con số là trọng số mặc định) và xem cú 1st Break được vào lệnh, xếp hạng hay bị lọc.</p>
+<p data-i18n="w_li" style="margin:0 0 10px;font-size:13.5px;color:var(--kz-muted)">Bấm để bật hoặc tắt từng nhóm của Family Score và xem cú 1st Break được vào lệnh, xếp hạng hay bị lọc. Con số chỉ để minh họa, không phải trọng số thật của chỉ báo.</p>
 <div class="sc-lab-grid">
 <div style="display:grid;gap:10px;align-content:start">
 <div class="sc-fam-list" id="kzl-fams">
-<button class="sc-fam-btn kzl-fam active" data-w="15" onclick="kzLab(this)" type="button"><span data-i18n="w_f1">Xu hướng (Trend)</span><span class="sc-fam-pts">15</span></button>
-<button class="sc-fam-btn kzl-fam active" data-w="10" onclick="kzLab(this)" type="button"><span data-i18n="w_f2">Động lượng (Momentum)</span><span class="sc-fam-pts">10</span></button>
-<button class="sc-fam-btn kzl-fam active" data-w="25" onclick="kzLab(this)" type="button"><span data-i18n="w_f3">Cấu trúc, vị trí (Structure)</span><span class="sc-fam-pts">25</span></button>
-<button class="sc-fam-btn kzl-fam" data-w="15" onclick="kzLab(this)" type="button"><span data-i18n="w_f4">Biến động (Volatility)</span><span class="sc-fam-pts">15</span></button>
-<button class="sc-fam-btn kzl-fam active" data-w="25" onclick="kzLab(this)" type="button"><span data-i18n="w_f5">Dòng tiền, volume (Flow)</span><span class="sc-fam-pts">25</span></button>
-<button class="sc-fam-btn kzl-fam" data-w="10" onclick="kzLab(this)" type="button"><span data-i18n="w_f6">Rủi ro đuổi giá (Execution)</span><span class="sc-fam-pts">10</span></button>
-<button class="sc-fam-btn kzl-flag active" data-flag="ses" onclick="kzLab(this)" style="grid-column:1/-1" type="button"><span data-i18n="w_fs">🔀 Phiên London–NY (FOREX: Session = Score)</span><span class="sc-fam-pts">+10</span></button>
+<button class="sc-fam-btn kzl-fam active" data-w="18" onclick="kzLab(this)" type="button"><span data-i18n="w_f1">Xu hướng (Trend)</span><span class="sc-fam-pts">18</span></button>
+<button class="sc-fam-btn kzl-fam active" data-w="14" onclick="kzLab(this)" type="button"><span data-i18n="w_f2">Động lượng (Momentum)</span><span class="sc-fam-pts">14</span></button>
+<button class="sc-fam-btn kzl-fam active" data-w="20" onclick="kzLab(this)" type="button"><span data-i18n="w_f3">Cấu trúc, vị trí (Structure)</span><span class="sc-fam-pts">20</span></button>
+<button class="sc-fam-btn kzl-fam" data-w="14" onclick="kzLab(this)" type="button"><span data-i18n="w_f4">Biến động (Volatility)</span><span class="sc-fam-pts">14</span></button>
+<button class="sc-fam-btn kzl-fam active" data-w="20" onclick="kzLab(this)" type="button"><span data-i18n="w_f5">Dòng tiền, volume (Flow)</span><span class="sc-fam-pts">20</span></button>
+<button class="sc-fam-btn kzl-fam" data-w="14" onclick="kzLab(this)" type="button"><span data-i18n="w_f6">Rủi ro đuổi giá (Execution)</span><span class="sc-fam-pts">14</span></button>
+<button class="sc-fam-btn kzl-flag active" data-flag="ses" onclick="kzLab(this)" style="grid-column:1/-1" type="button"><span data-i18n="w_fs">🔀 Phiên London–NY (FOREX: Session = Score)</span><span class="sc-fam-pts">+</span></button>
 <button class="sc-fam-btn kzl-flag danger" data-flag="gate" onclick="kzLab(this)" style="grid-column:1/-1" type="button"><span data-i18n="w_fg">⛔ Một bộ lọc khác chặn (SL quá xa, volume gate, phiên Filter)</span><span class="sc-fam-pts">BLOCK</span></button>
 </div></div>
 <div class="sc-lab-out" style="display:grid;gap:10px;align-content:start">
 <div style="display:flex;align-items:center;gap:12px">
-<svg height="76" viewBox="0 0 80 80" width="76" aria-hidden="true"><circle cx="40" cy="40" fill="none" r="32" stroke="rgba(148,163,184,.18)" stroke-width="7"></circle><circle cx="40" cy="40" fill="none" id="kzl-arc" r="32" stroke="#34D399" stroke-dasharray="201" stroke-dashoffset="30" stroke-linecap="round" stroke-width="7" transform="rotate(-90 40 40)" style="transition:stroke-dashoffset .3s ease,stroke .3s ease"></circle><text fill="#FFFFFF" font-family="JetBrains Mono, monospace" font-size="18" font-weight="800" id="kzl-num" text-anchor="middle" x="40" y="46">0</text></svg>
+<svg aria-hidden="true" height="76" viewbox="0 0 80 80" width="76"><circle cx="40" cy="40" fill="none" r="32" stroke="rgba(148,163,184,.18)" stroke-width="7"></circle><circle cx="40" cy="40" fill="none" id="kzl-arc" r="32" stroke="#34D399" stroke-dasharray="201" stroke-dashoffset="30" stroke-linecap="round" stroke-width="7" style="transition:stroke-dashoffset .3s ease,stroke .3s ease" transform="rotate(-90 40 40)"></circle><text fill="#FFFFFF" font-family="JetBrains Mono, monospace" font-size="18" font-weight="800" id="kzl-num" text-anchor="middle" x="40" y="46">0</text></svg>
 <div style="text-align:left">
-<div style="font:700 11px 'JetBrains Mono',monospace;color:#94A3B8" data-i18n="w_lab_tagcap">NHÃN TRÊN BIỂU ĐỒ:</div>
+<div data-i18n="w_lab_tagcap" style="font:700 11px 'JetBrains Mono',monospace;color:#94A3B8">NHÃN TRÊN BIỂU ĐỒ:</div>
 <div id="kzl-tag" style="display:inline-block;margin-top:5px;padding:6px 10px;border-radius:6px;font:800 12.5px/1.35 'JetBrains Mono',monospace;text-align:center">—</div>
 </div></div>
 <div id="kzl-adv" style="font-size:13px;line-height:1.5;color:#CBD5E1"></div>
-<div style="font-size:12px;line-height:1.5;color:#94A3B8;border-top:1px dashed rgba(148,163,184,.3);padding-top:8px" data-i18n="w_ln">Minh họa đơn giản: nhóm bật được tính trọn điểm. Trên biểu đồ, mỗi nhóm được chấm 0–100 rồi lấy trung bình theo trọng số; nhóm Flow tự bỏ qua khi không có dữ liệu volume.</div>
+<div data-i18n="w_ln" style="font-size:12px;line-height:1.5;color:#94A3B8;border-top:1px dashed rgba(148,163,184,.3);padding-top:8px">Minh họa đơn giản: nhóm bật được tính điểm. Trên biểu đồ, mỗi nhóm được chấm 0–100 rồi tổng hợp; nhóm Flow tự bỏ qua khi không có dữ liệu volume.</div>
 </div></div></div>
 </section>
 <!-- 8 -->
@@ -752,7 +751,7 @@ pre{position:relative}
 <tbody>
 <tr><td>Trend</td><td data-i18n="k130">Xu hướng chính (UP hoặc DOWN), chiều đường Trailing và phần trăm đồng thuận khung lớn.</td></tr>
 <tr><td data-i18n="k131">Trạng thái</td><td data-i18n="k132"><kbd>● IN TRADE BUY · BREAK · +0.62R · TP1 ✓</kbd> khi đang có lệnh, kèm R hiện tại. Khi chưa có lệnh: <kbd>⏳ WAITING 1st BREAK / SUNNY BUY</kbd> cho biết setup tiếp theo trong chu kỳ xu hướng hiện tại. <kbd>⏳ BREAK CYCLE WARM-UP</kbd> nghĩa là dữ liệu đã tải chưa có điểm bắt đầu chu kỳ xu hướng, nên chưa đếm 1st / 2nd Break.</td></tr>
-<tr><td>Trigger</td><td data-i18n="k133">Khoảng cách (theo ATR) để setup kích hoạt. 🔥 và nền cam khi chỉ còn dưới 0,3 ATR. <kbd>needs re-cross</kbd> nghĩa là cần một nhịp hồi rồi cắt lại.</td></tr>
+<tr><td>Trigger</td><td data-i18n="k133">Khoảng cách để setup kích hoạt. 🔥 và nền cam khi rất gần điểm kích hoạt. <kbd>needs re-cross</kbd> nghĩa là cần một nhịp hồi rồi cắt lại.</td></tr>
 <tr><td>Checks</td><td data-i18n="k134">Điểm Score, Volume, Phiên tại nến hiện tại. Nền xanh khi tất cả đạt: nếu setup kích hoạt ngay bây giờ sẽ được vào lệnh.</td></tr>
 <tr><td>Stop</td><td data-i18n="k135">F-SL của lệnh đang chạy và T-SL hiện tại kèm % rủi ro nếu vào lệnh tại giá này.</td></tr>
 <tr><td>Last</td><td data-i18n="k136">Tín hiệu gần nhất và số nến đã trôi qua.</td></tr>
@@ -774,7 +773,7 @@ pre{position:relative}
 <thead><tr><th data-i18n="k129">Dòng</th><th data-i18n="k78">Ý nghĩa</th></tr></thead>
 <tbody>
 <tr><td>Bias</td><td data-i18n="k138">Thiên hướng hiện tại: STRONG BUY, BUY, WAIT, SELL, STRONG SELL. WAIT khi thị trường đi ngang.</td></tr>
-<tr><td>TimeFrame</td><td data-i18n="k139">Trạng thái mây (Breaking Up/Down) và xu hướng chính (Uptrend/Downtrend) trên chín khung. Trọng số ×1/×2/×3 hiển thị cạnh tên khung.</td></tr>
+<tr><td>TimeFrame</td><td data-i18n="k139">Trạng thái mây (Breaking Up/Down) và xu hướng chính (Uptrend/Downtrend) trên chín khung. Khung lớn có tiếng nói lớn hơn.</td></tr>
 <tr><td>MTF, Score, Regime</td><td data-i18n="k140">Phần trăm đồng thuận khung lớn, điểm hiện tại hai chiều, trạng thái TRENDING hoặc SIDEWAY.</td></tr>
 <tr><td>Stats, Hit rate</td><td data-i18n="k141">Tổng số lệnh, tỷ lệ thắng, tỷ lệ chạm TP1 và TP2.</td></tr>
 <tr><td>Total R, Avg</td><td data-i18n="k142">Tổng lợi nhuận tính theo R và R trung bình mỗi lệnh. Avg là chỉ số công bằng nhất để so sánh các nhóm.</td></tr>
@@ -796,7 +795,7 @@ pre{position:relative}
 <h3 data-i18n="k152">RVOL theo giờ trong ngày</h3>
 <p data-i18n="k153">RVOL đo volume hiện tại so với mức bình thường. Trên biểu đồ trong ngày, Aurora so sánh với volume <strong>cùng giờ</strong> của mười ngày trước, loại bỏ hiệu ứng phiên (giờ mở cửa Mỹ luôn đông, phiên Á luôn vắng). Mức nền dùng trung vị của các nến trước nên không bị méo bởi vài nến đột biến.</p>
 <h3>Volume Quality (VQ)</h3>
-<p data-i18n="k154">Điểm tổng hợp từ 0 đến 100 cho từng chiều, gồm bốn yếu tố: độ mạnh RVOL, chiều mua bán chủ động (Delta), thân nến so với biên độ (nỗ lực có tạo ra kết quả không) và volume tăng dần qua ba nến. Cảnh báo <strong>absorption</strong> xuất hiện khi volume lớn nhưng giá không đi được, dấu hiệu phe đối diện đang hấp thụ lệnh.</p>
+<p data-i18n="k154">Điểm tổng hợp từ 0 đến 100 cho từng chiều, đánh giá độ mạnh volume, chiều mua bán chủ động và việc nỗ lực có tạo ra kết quả hay không. Cảnh báo <strong>absorption</strong> xuất hiện khi volume lớn nhưng giá không đi được, dấu hiệu phe đối diện đang hấp thụ lệnh.</p>
 <h3 data-i18n="k155">Nguồn volume ngoài cho CFD</h3>
 <p data-i18n="k156">Volume trên CFD chỉ là tick volume của broker. Ở CFD MODE, Aurora dùng khối lượng của hợp đồng tương lai tương ứng:</p>
 <div class="tbl"><table>
@@ -832,7 +831,7 @@ pre{position:relative}
 <p data-i18n="k167">Aurora có nhiều bộ lọc tùy chọn. Nguyên tắc: <strong>chỉ bật bộ lọc khi dữ liệu chứng minh nó có ích</strong>.</p>
 <ul>
 <li data-i18n="k168"><strong>Break setup volume gate</strong>: chặn Break và SUNNY khi volume yếu, theo RVOL hoặc Volume Quality.</li>
-<li data-i18n="k169"><strong>Break setup max SL distance</strong>: bỏ qua setup có F-SL quá xa (tính theo ATR). Nên bật cho người mới giao dịch khung nhỏ.</li>
+<li data-i18n="k169"><strong>Break setup max SL distance</strong>: bỏ qua setup có F-SL quá xa. Nên bật cho người mới giao dịch khung nhỏ.</li>
 <li data-i18n="k170"><strong>Min score</strong>: điểm tối thiểu cho Break và SUNNY.</li>
 <li data-i18n="k171"><strong>NO-TRADE zone</strong>: vùng thị trường đi ngang. Mặc định tắt cả phần tô nền lẫn phần chặn Break, vì giai đoạn đầu chu kỳ xu hướng thường bị nhận nhầm là đi ngang.</li>
 <li data-i18n="k172"><strong>Stretch filter</strong> (thử nghiệm): trừ điểm khi giá đã chạy quá xa vùng cân bằng ngắn hạn (vào lệnh muộn).</li>
@@ -840,7 +839,7 @@ pre{position:relative}
 <h3 data-i18n="k173">Lệnh ma: đo giá trị thật của bộ lọc</h3>
 <p data-i18n="k174">Mỗi setup bị chặn vẫn được theo dõi ngầm như thể đã vào lệnh, cùng Entry, SL, TP. Kết quả hiện ở dòng <strong>⛔ Filtered</strong>.</p>
 <div class="note"><p data-i18n="k175"><strong>Filtered âm</strong>: bộ lọc đang loại đúng lệnh xấu, nên giữ. <strong>Filtered dương</strong>: bộ lọc đang chặn nhầm lệnh tốt, nên tắt hoặc nới lỏng. Một vài ví dụ đẹp trên biểu đồ không đủ để kết luận; hãy nhìn con số trên nhiều mã.</p></div>
-<figure class="gfig" data-fig="filtered" data-caption="&lt;b&gt;⛔ Setup bị lọc.&lt;/b&gt; Cú 1st Break xuất hiện nhưng không qua bộ lọc (ví dụ điểm 46 dưới mức 50): nhãn xám ⛔ 1st, không có khung kế hoạch và không có alert. Rê chuột vào nhãn để xem lý do. Aurora vẫn theo dõi ngầm như một lệnh ma để thống kê ở dòng ⛔ Filtered." data-caption-en="&lt;b&gt;⛔ Filtered setup.&lt;/b&gt; A 1st Break appears but fails a filter (for example a score of 46, below 50): a grey ⛔ 1st label, no plan box and no alert. Hover over the label to see why. Aurora still tracks it in the background as a ghost trade for the ⛔ Filtered row."></figure>
+<figure class="gfig" data-caption="&lt;b&gt;⛔ Setup bị lọc.&lt;/b&gt; Cú 1st Break xuất hiện nhưng không qua bộ lọc (ví dụ điểm 46 dưới mức 50): nhãn xám ⛔ 1st, không có khung kế hoạch và không có alert. Rê chuột vào nhãn để xem lý do. Aurora vẫn theo dõi ngầm như một lệnh ma để thống kê ở dòng ⛔ Filtered." data-caption-en="&lt;b&gt;⛔ Filtered setup.&lt;/b&gt; A 1st Break appears but fails a filter (for example a score of 46, below 50): a grey ⛔ 1st label, no plan box and no alert. Hover over the label to see why. Aurora still tracks it in the background as a ghost trade for the ⛔ Filtered row." data-fig="filtered"></figure>
 </section>
 <!-- 12 -->
 <section id="canh-bao">
@@ -902,7 +901,7 @@ pre{position:relative}
 <tr><td>⚙ Market Preset</td><td data-i18n="k205">STOCK, FOREX, CFD, CRYPTO hoặc Custom.</td></tr>
 <tr><td>Trading mode</td><td data-i18n="k206">Smart + Setups (mặc định), Setups only, Smart only.</td></tr>
 <tr><td>Direction</td><td>Long &amp; Short, Long only, Short only (khi Custom).</td></tr>
-<tr><td>MTF Vote mode</td><td data-i18n="k207">Chỉ khung lớn có trọng số (mặc định) hoặc cả chín khung.</td></tr>
+<tr><td>MTF Vote mode</td><td data-i18n="k207">Chỉ khung lớn (mặc định) hoặc cả chín khung.</td></tr>
 <tr><td>Stochastic mode</td><td data-i18n="k208">Original (công thức gốc trên giá đóng cửa) hoặc Classic (high, low).</td></tr>
 <tr><td>Score engine</td><td data-i18n="k209">Family (mặc định) hoặc Classic.</td></tr>
 <tr><td>PRO MODE</td><td data-i18n="k210">Hiện toàn bộ tín hiệu gốc.</td></tr>
@@ -914,20 +913,20 @@ pre{position:relative}
 <summary data-i18n="k213">1st / 2nd Break và SUNNY setup</summary>
 <div class="inner"><div class="tbl"><table>
 <tr><td>Trade 1st / 2nd Break, Trade SUNNY</td><td data-i18n="k214">Bật tắt từng setup.</td></tr>
-<tr><td>Min score</td><td data-i18n="k215">Điểm tối thiểu, mặc định 50.</td></tr>
+<tr><td>Min score</td><td data-i18n="k215">Điểm tối thiểu; nên giữ mặc định.</td></tr>
 <tr><td>Break-cycle initialization</td><td data-i18n="k216">Warm-up (mặc định): chỉ đếm 1st / 2nd Break sau khi thấy điểm bắt đầu chu kỳ xu hướng. Bootstrap: đếm ngay theo xu hướng hiện tại.</td></tr>
 <tr><td>Break setup Stop Loss</td><td data-i18n="k217">Trailing SL (mặc định), Swing, Cloud.</td></tr>
-<tr><td>Max SL distance</td><td data-i18n="k218">Giới hạn khoảng cách SL theo ATR, 0 là tắt.</td></tr>
+<tr><td>Max SL distance</td><td data-i18n="k218">Giới hạn khoảng cách SL, 0 là tắt.</td></tr>
 <tr><td>Move SL to Break-Even</td><td data-i18n="k219">Dời SL về hòa vốn sau TP1, mặc định tắt.</td></tr>
 <tr><td>Break exit policy</td><td>Adaptive, Trend managed, Original.</td></tr>
-<tr><td>Max plan length</td><td data-i18n="k220">Thời gian giữ lệnh tối đa, mặc định 200 nến.</td></tr>
-<tr><td>Split by Score at</td><td data-i18n="k221">Ngưỡng tách thống kê Break, mặc định 70.</td></tr>
+<tr><td>Max plan length</td><td data-i18n="k220">Thời gian giữ lệnh tối đa.</td></tr>
+<tr><td>Split by Score at</td><td data-i18n="k221">Ngưỡng tách thống kê Break thành nhóm điểm cao / thấp.</td></tr>
 </table></div></div>
 </details>
 <details>
 <summary data-i18n="k222">Smart Score và Entry Highlight</summary>
 <div class="inner"><div class="tbl"><table>
-<tr><td>Grade A / B threshold</td><td data-i18n="k223">Mặc định 80 và 70.</td></tr>
+<tr><td>Grade A / B threshold</td><td data-i18n="k223">Ngưỡng hạng A và B; nên giữ mặc định.</td></tr>
 <tr><td>Cooldown bars</td><td data-i18n="k224">Khoảng cách tối thiểu giữa hai tín hiệu Smart cùng chiều.</td></tr>
 <tr><td>Confirm signals on bar close</td><td data-i18n="k225">Chỉ xác nhận khi nến đóng, chống vẽ lại. Nên giữ bật.</td></tr>
 <tr><td>Highlight which signals</td><td data-i18n="k226">Chọn tín hiệu được tô nến vàng và dải nền dọc.</td></tr>
@@ -979,9 +978,9 @@ pre{position:relative}
 <span class="sc-chk-status" id="kzq-score" style="color:var(--kz-gold)"></span>
 </div>
 <div class="sc-quiz-tabs" id="kzq-tabs">
-<button class="sc-q-tab active" onclick="kzQuiz(0)" type="button" data-i18n="w_q1">Tình huống 1 · Nến Break dài</button>
-<button class="sc-q-tab" onclick="kzQuiz(1)" type="button" data-i18n="w_q2">Tình huống 2 · Có nhãn, không có khung</button>
-<button class="sc-q-tab" onclick="kzQuiz(2)" type="button" data-i18n="w_q3">Tình huống 3 · Sau khi chạm TP1</button>
+<button class="sc-q-tab active" data-i18n="w_q1" onclick="kzQuiz(0)" type="button">Tình huống 1 · Nến Break dài</button>
+<button class="sc-q-tab" data-i18n="w_q2" onclick="kzQuiz(1)" type="button">Tình huống 2 · Có nhãn, không có khung</button>
+<button class="sc-q-tab" data-i18n="w_q3" onclick="kzQuiz(2)" type="button">Tình huống 3 · Sau khi chạm TP1</button>
 </div>
 <p id="kzq-q" style="font-weight:700;font-size:15px;color:var(--kz-strong);margin:8px 0"></p>
 <div class="sc-q-opts" id="kzq-opts"></div>
@@ -1096,7 +1095,7 @@ pre{position:relative}
 "k36": "Session",
 "k37": "Use for",
 "k38": "BUY only",
-"k39": "Real volume: RVOL, VWAP, CMF, Delta",
+"k39": "Real volume, all factors",
 "k40": "Off",
 "k41": "HOSE and HNX stocks, international equities",
 "k42": "<strong>FOREX MODE</strong> (default)",
@@ -1111,7 +1110,7 @@ pre{position:relative}
 "k51": "Spot coins and perpetual contracts",
 "k52": "Set each box yourself. When any preset other than Custom is selected, the Direction, Volume Engine and Session mode boxes below are ignored.",
 "k53": "The Kenvin Super Trailing Stop line",
-"k54": "The glowing step line is the backbone of the system. It is computed from the centre of the latest swing highs and lows plus or minus an ATR distance, only moves in the trend direction and flips when price closes through it.",
+"k54": "The glowing step line is the backbone of the system. It follows price structure, only moves in the trend direction and flips when price closes through it.",
 "k55": "<span class=\"buy\">Turquoise</span>: uptrend, the line sits below price. <span class=\"sell\">Pink-red</span>: downtrend, the line sits above price.",
 "k56": "<strong>Heat mode</strong>: the line gradually turns orange-yellow as price gets close, warning of a possible reversal.",
 "k57": "<strong>Small diamonds</strong> mark each time the line is pulled up or down (locking in profit). <strong>Large dots</strong> mark trend reversals.",
@@ -1148,26 +1147,26 @@ pre{position:relative}
 "k88": "Option",
 "k89": "How trades close",
 "k90": "<strong>Adaptive</strong> (default)",
-"k91": "TP, SL, or when the trend reverses, an opposite setup appears, or the maximum holding time is reached (200 bars by default).",
+"k91": "TP, SL, or when the trend reverses, an opposite setup appears, or the maximum holding time is reached.",
 "k92": "TP, SL, or when the trend reverses or time runs out.",
 "k93": "Closes only at TP2 or SL. Trades can last a very long time.",
 "k94": "The <kbd>Opposite Break setup closes the open plan</kbd> box (on by default) ensures that when the trend flips and an opposite Break appears, the old trade is closed so the new setup can be entered.",
 "k95": "Pullback Entry and the trade detail card",
 "k96": "Pullback Entry for long Break candles",
 "k97": "When a 1st/2nd Break candle is very long, entering at its close means buying the top or selling the bottom of a strong thrust. Price often pulls back before continuing, and the trade can hit the F-SL even when the direction is right.",
-"k98": "So when a Break candle’s range is <strong>1.8 ATR or more</strong>, Aurora does not enter immediately but places a <strong>limit order at the 50% retracement</strong> of the Break candle. Normal Break candles are still entered immediately, as in the original setup.",
+"k98": "So when a Break candle is <strong>unusually long compared with normal volatility</strong>, Aurora does not enter immediately but places a <strong>limit order at a retracement level</strong> inside the Break candle. Normal Break candles are still entered immediately, as in the original setup.",
 "k99": "What happens",
 "k100": "Result",
 "k101": "Price pulls back to the limit",
-"k102": "Order filled. The label reads <kbd>▶ Entry (Pullback 50%)</kbd>. The F-SL stays at the Trailing level of the Break candle; TP1 and TP2 are recalculated from the new Entry, so they are closer.",
-"k103": "Not filled within 6 bars",
+"k102": "Order filled. The label reads <kbd>▶ Entry (Pullback)</kbd>. The F-SL stays at the Trailing level of the Break candle; TP1 and TP2 are recalculated from the new Entry, so they are closer.",
+"k103": "Not filled in time",
 "k104": "The limit order is cancelled, grey label <kbd>⏳ ✗ hết giờ</kbd> (timed out).",
 "k105": "Price runs more than 1R without pulling back",
 "k106": "The limit order is cancelled, label <kbd>⏳ ✗ chạy thẳng</kbd> (ran away).",
 "k107": "Opposite signal or Trailing reversal",
 "k108": "The limit order is cancelled.",
-"k109": "While waiting, the chart shows a dashed gold line at the limit price with a countdown label, for example <kbd>⏳ LIMIT SELL 4440 · còn 4 nến</kbd> (4 bars left). The alert sends a <kbd>BUY_LIMIT</kbd> or <kbd>SELL_LIMIT</kbd> signal so a bot can place the pending order.",
-"k110": "The <strong>⏳ Pullback</strong> row on the Dashboard compares the actual R of Pullback entries with the R of entering immediately at the Break close (a background reference trade). Green means Pullback is doing better on that chart. The settings are in the <kbd>PULLBACK ENTRY CHO NẾN BREAK DÀI</kbd> group: ATR threshold, retracement level (38.2%, 50%, 61.8%), bars to wait and stop type.",
+"k109": "While waiting, the chart shows a dashed gold line at the limit price with a countdown label, for example <kbd>⏳ LIMIT SELL 4440</kbd>. The alert sends a <kbd>BUY_LIMIT</kbd> or <kbd>SELL_LIMIT</kbd> signal so a bot can place the pending order.",
+"k110": "The <strong>⏳ Pullback</strong> row on the Dashboard compares the actual R of Pullback entries with the R of entering immediately at the Break close (a background reference trade). Green means Pullback is doing better on that chart. The settings are in the <kbd>PULLBACK ENTRY CHO NẾN BREAK DÀI</kbd> group; keeping the defaults is recommended.",
 "k111": "Trade detail card (Signal detail card)",
 "k112": "Besides the tooltip when hovering a signal label, Aurora can show a detail card with a score bar, Volume, Session, Entry, F-SL, TP1, TP2 and the matching percentages. Since V12.2 it is on by default as <kbd>Panel · active plan</kbd> in the bottom-right corner. Change it in the Trade Plan group, <kbd>Signal detail card</kbd> box:",
 "k113": "<strong>Panel</strong>: the card sits in a fixed table in a chart corner, never covering labels or candles. Recommended for live trading.",
@@ -1179,9 +1178,9 @@ pre{position:relative}
 "k119": "Main trend, the Trailing line, the Kenvin cloud, momentum indicators, higher-timeframe agreement, combined with volume points.",
 "k120": "<strong>Family</strong> (default)",
 "k121": "Six independent families: Trend, Momentum, Structure, Volatility, Flow, Chase risk. Limits double-counting of similar indicators. The tooltip shows each family’s score as <kbd>T/M/S/V/F/E</kbd>.",
-"k122": "<strong>Grades:</strong> <span class=\"tag buyA\">A</span> from 80 points, <span class=\"tag buyB\">B</span> from 70 points. Break and SUNNY setups have their own minimum score (50 by default). Grade A labels have a stronger background than grade B.",
+"k122": "<strong>Grades:</strong> <span class=\"tag buyA\">A</span> is the top score band, <span class=\"tag buyB\">B</span> the next. Break and SUNNY setups have their own minimum score. Grade A labels have a stronger background than grade B.",
 "k123": "Multi-timeframe agreement (MTF Vote)",
-"k124": "By default only timeframes <strong>higher</strong> than the one you are viewing are counted, with larger timeframes weighted more (×1, ×2, ×3). Higher-timeframe data comes from closed candles, so it does not repaint. Lower timeframes are dimmed on the Dashboard.",
+"k124": "By default only timeframes <strong>higher</strong> than the one you are viewing are counted, and larger timeframes carry more weight. Higher-timeframe data comes from closed candles, so it does not repaint. Lower timeframes are dimmed on the Dashboard.",
 "k125": "Reading a signal tooltip",
 "k126": "The table in the right corner summarises market state and the results of trades on the loaded chart history. There are three layouts: <strong>Full</strong> for desktop, <strong>Compact</strong> without the nine-timeframe table, and <strong>Mini</strong>, a <strong>LIVE</strong> panel for live trading that fits phones. Since V12.2, Mini is the default.",
 "k127": "The LIVE panel (Dashboard layout = Mini)",
@@ -1190,13 +1189,13 @@ pre{position:relative}
 "k130": "Main trend (UP or DOWN), Trailing line direction and the higher-timeframe agreement percentage.",
 "k131": "Status",
 "k132": "<kbd>● IN TRADE BUY · BREAK · +0.62R · TP1 ✓</kbd> when a trade is open, with the current R. With no trade: <kbd>⏳ WAITING 1st BREAK / SUNNY BUY</kbd> shows the next setup in the current trend cycle. <kbd>⏳ BREAK CYCLE WARM-UP</kbd> means the loaded data has no trend-cycle start yet, so 1st / 2nd Breaks are not counted yet.",
-"k133": "Distance (in ATR) for a setup to trigger. 🔥 and an orange background when less than 0.3 ATR remains. <kbd>needs re-cross</kbd> means a pullback and a new cross are needed.",
+"k133": "Distance for a setup to trigger. 🔥 and an orange background when it is very close. <kbd>needs re-cross</kbd> means a pullback and a new cross are needed.",
 "k134": "Score, Volume and Session on the current bar. Green background when everything passes: if a setup triggered now, it would be entered.",
 "k135": "The F-SL of the open trade and the current T-SL, with the % risk if entering at this price.",
 "k136": "The latest signal and how many bars ago it appeared.",
 "k137": "The Full and Compact tables below are for backtesting and studying trade history.",
 "k138": "Current bias: STRONG BUY, BUY, WAIT, SELL, STRONG SELL. WAIT when the market is ranging.",
-"k139": "Cloud state (Breaking Up/Down) and main trend (Uptrend/Downtrend) on nine timeframes. Weights ×1/×2/×3 are shown next to each timeframe.",
+"k139": "Cloud state (Breaking Up/Down) and main trend (Uptrend/Downtrend) on nine timeframes. Larger timeframes carry more weight.",
 "k140": "Higher-timeframe agreement percentage, current score in both directions, TRENDING or SIDEWAY state.",
 "k141": "Total trades, win rate, TP1 and TP2 hit rates.",
 "k142": "Total profit in R and average R per trade. Avg is the fairest metric for comparing groups.",
@@ -1211,7 +1210,7 @@ pre{position:relative}
 "k151": "Statistics are calculated on the loaded history and <strong>exclude commission, spread and slippage</strong>. Past results do not guarantee future results. Use the Strategy Validator to test with costs.",
 "k152": "Time-of-day RVOL",
 "k153": "RVOL measures current volume against normal levels. On intraday charts, Aurora compares it with volume at the <strong>same time of day</strong> over the previous ten days, removing session effects (the US open is always busy, the Asian session always quiet). The baseline uses the median of prior bars, so a few spikes do not distort it.",
-"k154": "A combined 0 to 100 score for each direction from four factors: RVOL strength, aggressive buy/sell direction (Delta), body versus range (did effort produce a result) and volume rising over three bars. An <strong>absorption</strong> warning appears when volume is high but price cannot move, a sign the other side is absorbing orders.",
+"k154": "A combined 0 to 100 score for each direction that rates volume strength, aggressive buy/sell direction and whether effort produced a result. An <strong>absorption</strong> warning appears when volume is high but price cannot move, a sign the other side is absorbing orders.",
 "k155": "External volume source for CFDs",
 "k156": "Volume on a CFD is only the broker’s tick volume. In CFD MODE, Aurora uses the volume of the matching futures contract:",
 "k157": "CFD chart",
@@ -1226,7 +1225,7 @@ pre{position:relative}
 "k166": "<strong>Modes:</strong> <kbd>Stats only</kbd> only records statistics. <kbd>Score</kbd> adds or subtracts points by session: London–NY +10, London +5, New York +5, Asia 0, Transition −10. <kbd>Filter</kbd> blocks signals in the chosen sessions, blocking the Transition by default. By Market Preset: FOREX uses Score (V12.2 default), CFD and CRYPTO use Stats only, STOCK is off. The Session mode box applies only when Custom is selected. Intraday charts only; not used for Vietnamese stocks.",
 "k167": "Aurora has several optional filters. The rule: <strong>only turn a filter on when the data shows it helps</strong>.",
 "k168": "<strong>Break setup volume gate</strong>: blocks Break and SUNNY when volume is weak, by RVOL or Volume Quality.",
-"k169": "<strong>Break setup max SL distance</strong>: skips setups whose F-SL is too far (in ATR). Recommended for beginners on low timeframes.",
+"k169": "<strong>Break setup max SL distance</strong>: skips setups whose F-SL is too far. Recommended for beginners on low timeframes.",
 "k170": "<strong>Min score</strong>: the minimum score for Break and SUNNY.",
 "k171": "<strong>NO-TRADE zone</strong>: ranging market areas. Both the background shading and the Break blocking are off by default, because the start of a trend cycle is often mistaken for a range.",
 "k172": "<strong>Stretch filter</strong> (experimental): deducts points when price has run too far from its short-term balance (late entries).",
@@ -1264,7 +1263,7 @@ pre{position:relative}
 "k204": "The main settings groups. Beginners only need the first one.",
 "k205": "STOCK, FOREX, CFD, CRYPTO or Custom.",
 "k206": "Smart + Setups (default), Setups only, Smart only.",
-"k207": "Weighted higher timeframes only (default) or all nine timeframes.",
+"k207": "Higher timeframes only (default) or all nine timeframes.",
 "k208": "Original (the original close-only formula) or Classic (high, low).",
 "k209": "Family (default) or Classic.",
 "k210": "Show all original signals.",
@@ -1272,15 +1271,15 @@ pre{position:relative}
 "k212": "Show ⛔ labels with the reason.",
 "k213": "1st / 2nd Break and SUNNY setups",
 "k214": "Turn each setup on or off.",
-"k215": "Minimum score, 50 by default.",
+"k215": "Minimum score; keeping the default is recommended.",
 "k216": "Warm-up (default): counts 1st / 2nd Breaks only after a trend-cycle start has been seen. Bootstrap: counts immediately from the current trend.",
 "k217": "Trailing SL (default), Swing, Cloud.",
-"k218": "Maximum SL distance in ATR, 0 means off.",
+"k218": "Maximum SL distance, 0 means off.",
 "k219": "Move the SL to breakeven after TP1, off by default.",
-"k220": "Maximum holding time, 200 bars by default.",
-"k221": "Score threshold for splitting Break statistics, 70 by default.",
+"k220": "Maximum holding time.",
+"k221": "Score threshold for splitting Break statistics into high / low groups.",
 "k222": "Smart Score and Entry Highlight",
-"k223": "80 and 70 by default.",
+"k223": "Grade A and B thresholds; keeping the defaults is recommended.",
 "k224": "Minimum gap between two same-direction Smart signals.",
 "k225": "Confirm only on candle close, prevents repainting. Keep it on.",
 "k226": "Choose which signals get the gold candle and vertical strip.",
@@ -1328,11 +1327,11 @@ pre{position:relative}
 "w_ct": "5-step pre-trade checklist",
 "w_c1": "<strong>1. Correct Market Preset and volume source:</strong> choose STOCK, FOREX, CFD or CRYPTO. For CFDs, enter the external volume symbol (gold: <code>COMEX:GC1!</code>) and tick the confirmation box.",
 "w_c2": "<strong>2. The signal candle has closed and shows a plan:</strong> enter only when a <code>1st / 2nd BREAK</code>, <code>SUNNY</code> or Smart label has closed and the Entry – F-SL – TP1 – TP2 box is drawn. A <code>⛔</code> label means the setup was filtered.",
-"w_c3": "<strong>3. Do not chase a long Break candle:</strong> if the label has an extra <code>⏳ LIMIT 50%</code> line, Aurora is waiting for price to pull back to the middle of the Break candle. Place a limit order there; if it is cancelled, skip the trade.",
+"w_c3": "<strong>3. Do not chase a long Break candle:</strong> if the label has an extra <code>⏳ LIMIT</code> line, Aurora is waiting for price to pull back into the Break candle. Place a limit order there; if it is cancelled, skip the trade.",
 "w_c4": "<strong>4. Size the position from F-SL:</strong> a hit on <code>🛑 F-SL</code> should cost only <code>0.5% – 1%</code> of the account.",
 "w_c5": "<strong>5. Know your exit plan:</strong> close 50% at TP1 and 50% at TP2. Break and SUNNY setups keep the fixed F-SL after TP1 by default; Smart signals move SL to breakeven after TP1 by default.",
 "w_lt": "🧪 Try scoring a 1st Break BUY",
-"w_li": "Click to switch each Family Score group on or off (the number is its default weight) and see whether the 1st Break is traded, graded or filtered.",
+"w_li": "Click to switch each Family Score group on or off and see whether the 1st Break is traded, graded or filtered. The numbers are illustrative only, not the indicator's real weights.",
 "w_f1": "Trend",
 "w_f2": "Momentum",
 "w_f3": "Structure / location",
@@ -1341,7 +1340,7 @@ pre{position:relative}
 "w_f6": "Chase risk (Execution)",
 "w_fs": "🔀 London–NY session (FOREX: Session = Score)",
 "w_fg": "⛔ Another filter blocks it (SL too far, volume gate, session Filter)",
-"w_ln": "Simplified illustration: a group that is on counts in full. On the chart each group is scored 0–100 and averaged by these weights; the Flow group is skipped when there is no volume data.",
+"w_ln": "Simplified illustration: a group that is on adds points. On the chart each group is scored 0–100 and combined; the Flow group is skipped when there is no volume data.",
 "w_lab_tagcap": "LABEL ON THE CHART:",
 "w_qt": "🎯 Try 3 real situations",
 "w_q1": "Case 1 · Long Break candle",
@@ -1481,7 +1480,7 @@ pre{position:relative}
   }
 })();
 
-window.KZW={"hotspots": [{"vi": "<strong>⚡ Nến tín hiệu tô vàng và dải nền dọc:</strong> mặc định áp dụng cho 1st Break và tín hiệu hạng A (nhóm Entry Highlight). Tín hiệu chỉ xác nhận khi nến đã đóng cửa. Nhãn ghi loại setup, chiều lệnh, hạng và điểm, ví dụ <kbd>⚡ 1st BREAK · BUY B · 72</kbd>.", "en": "<strong>⚡ Highlighted signal candle and vertical strip:</strong> by default for the 1st Break and Grade A signals (Entry Highlight group). Signals are confirmed only when the candle has closed. The label shows the setup, side, grade and score, e.g. <kbd>⚡ 1st BREAK · BUY B · 72</kbd>."}, {"vi": "<strong>🛑 F-SL cố định:</strong> Stoploss của lệnh, chốt tại giá trị đường Trailing lúc nến tín hiệu đóng cửa và giữ nguyên suốt lệnh. Khoảng cách Entry → F-SL là 1R: dùng nó để tính khối lượng sao cho nếu chạm F-SL bạn chỉ mất đúng số tiền đã định (thường 0.5–1% tài khoản).", "en": "<strong>🛑 Fixed F-SL:</strong> the trade's Stoploss, set at the Trailing line value when the signal candle closes and kept for the whole trade. The Entry → F-SL distance is 1R: use it to size the position so that a hit on F-SL costs exactly the amount you planned (usually 0.5–1% of the account)."}, {"vi": "<strong>🎯 TP1 (1R) và TP2 (2R):</strong> vẽ cùng khung kế hoạch khi nến tín hiệu đóng cửa. Thống kê giả định chốt 50% tại TP1 và 50% tại TP2: đủ cả hai là <kbd>+1.5R</kbd>, chạm F-SL trước TP1 là <kbd>−1R</kbd>.", "en": "<strong>🎯 TP1 (1R) and TP2 (2R):</strong> drawn with the plan box when the signal candle closes. Statistics assume 50% is closed at TP1 and 50% at TP2: both hit is <kbd>+1.5R</kbd>, F-SL before TP1 is <kbd>−1R</kbd>."}, {"vi": "<strong>🛡 T-SL động (Kenvin Super Trailing):</strong> giá trị hiện tại của đường Trailing, thay đổi mỗi nến. Đường chỉ dịch theo hướng xu hướng và đảo chiều khi giá đóng cửa xuyên qua. Dùng để chủ động bảo vệ lợi nhuận; thống kê vẫn tính theo F-SL.", "en": "<strong>🛡 Dynamic T-SL (Kenvin Super Trailing):</strong> the current value of the Trailing line, updated every candle. It only moves in the trend direction and flips when price closes through it. Use it to protect profit actively; statistics still use F-SL."}], "chkDone": {"vi": "✓ 5 / 5 · sẵn sàng", "en": "✓ 5 / 5 · ready"}, "chkProg": {"vi": "hoàn tất", "en": "done"}, "labMin": 50, "lab": {"pillBlocked": {"vi": "BỊ LỌC", "en": "FILTERED"}, "whyGate": {"vi": "<strong>⛔ Setup bị lọc</strong> vì một bộ lọc khác (SL quá xa, volume gate hoặc phiên bị chặn).", "en": "<strong>⛔ Setup filtered</strong> by another filter (SL too far, volume gate or a blocked session)."}, "whyScore": {"vi": "<strong>⛔ Setup bị lọc</strong> vì điểm dưới mức tối thiểu {min}.", "en": "<strong>⛔ Setup filtered</strong> because the score is below the minimum of {min}."}, "blocked": {"vi": "Không có khung kế hoạch và không có alert vào lệnh. Rê chuột vào nhãn ⛔ để xem lý do. Setup vẫn được theo dõi ngầm ở dòng <kbd>⛔ Filtered</kbd> để đo giá trị của bộ lọc.", "en": "No plan box and no entry alert. Hover over the ⛔ label to see why. The setup is still tracked in the background on the <kbd>⛔ Filtered</kbd> row to measure the filter's value."}, "gradeA": {"vi": "<strong>✓ Hạng A (từ 80 điểm):</strong> vào lệnh khi nến đóng cửa với khung Entry · F-SL · TP1 · TP2. Nhãn hạng A có nền đậm hơn.", "en": "<strong>✓ Grade A (80+):</strong> traded when the candle closes, with the Entry · F-SL · TP1 · TP2 box. Grade A labels have a stronger background."}, "gradeB": {"vi": "<strong>✓ Hạng B (70–79 điểm):</strong> vào lệnh với khung kế hoạch như hạng A.", "en": "<strong>✓ Grade B (70–79):</strong> traded with the same plan box as Grade A."}, "gradeNone": {"vi": "<strong>✓ Đủ điểm tối thiểu ({min}) của setup:</strong> vẫn vào lệnh, nhãn không ghi hạng. Riêng tín hiệu Smart (không phải setup) cần từ 70 điểm mới xuất hiện.", "en": "<strong>✓ Meets the setup minimum ({min}):</strong> still traded, with no grade on the label. Smart signals (not setups) need 70+ to appear."}}, "quiz": [{"q": {"vi": "XAUUSD M15: nến 1st Break đóng cửa dài 2.4 ATR, nhãn có thêm dòng ⏳ LIMIT 50%. Bạn làm gì?", "en": "XAUUSD M15: a 1st Break candle closes 2.4 ATR long and its label has an extra ⏳ LIMIT 50% line. What do you do?"}, "opts": [{"t": {"vi": "A. Mua ngay ở giá đóng nến với khối lượng gấp đôi để bù cho SL xa.", "en": "A. Buy at the close right away with double size to make up for the wide SL."}, "ok": false}, {"t": {"vi": "B. Đặt lệnh chờ tại mức ⏳ LIMIT (giữa nến Break). Lệnh tự hủy sau 6 nến, khi giá chạy thẳng quá 1R hoặc xu hướng đảo.", "en": "B. Place a limit order at the ⏳ LIMIT level (middle of the Break candle). It cancels itself after 6 candles, if price runs more than 1R, or if the trend flips."}, "ok": true}, {"t": {"vi": "C. Bỏ F-SL đi và chờ giá quay lại.", "en": "C. Remove the F-SL and wait for price to come back."}, "ok": false}], "fb": {"vi": "✓ Đúng. Pullback Entry bật sẵn cho nến Break từ 1.8 ATR. F-SL vẫn là đường Trailing tại nến Break, nhưng Entry gần F-SL hơn nên 1R nhỏ hơn: cùng mức rủi ro, TP1 và TP2 gần hơn. Dòng ⏳ Pullback trên Dashboard so sánh cách này với vào ngay.", "en": "✓ Correct. Pullback Entry is on by default for Break candles of 1.8 ATR or more. F-SL stays on the Trailing line at the Break candle, but the entry is closer to it, so 1R is smaller: same risk, nearer TP1 and TP2. The ⏳ Pullback row on the Dashboard compares this with entering immediately."}}, {"q": {"vi": "Bạn thấy nhãn ⛔ 1st trên biểu đồ nhưng không có khung Entry / F-SL / TP1 / TP2. Vì sao?", "en": "You see a ⛔ 1st label on the chart but no Entry / F-SL / TP1 / TP2 box. Why?"}, "opts": [{"t": {"vi": "A. Setup bị bộ lọc chặn (điểm thấp, volume yếu, SL quá xa hoặc phiên bị lọc). Rê chuột vào nhãn ⛔ để xem lý do.", "en": "A. A filter blocked the setup (low score, weak volume, SL too far or a filtered session). Hover over the ⛔ label to see why."}, "ok": true}, {"t": {"vi": "B. TradingView lỗi hiển thị.", "en": "B. TradingView has a display bug."}, "ok": false}, {"t": {"vi": "C. Đó là tín hiệu mạnh nhất, nên vào lệnh ngay.", "en": "C. It is the strongest signal, so enter right away."}, "ok": false}], "fb": {"vi": "✓ Đúng. Setup bị lọc không được vẽ kế hoạch và không gửi alert vào lệnh, nhưng vẫn được theo dõi ngầm ở dòng ⛔ Filtered: dòng này âm nghĩa là bộ lọc đang loại đúng lệnh xấu.", "en": "✓ Correct. A filtered setup gets no plan and no entry alert, but it is still tracked on the ⛔ Filtered row: a negative value there means the filter is removing bad trades."}}, {"q": {"vi": "Lệnh 1st Break BUY vừa chạm TP1 (1R). Với cài đặt mặc định, kế hoạch tiếp theo là gì?", "en": "A 1st Break BUY trade has just hit TP1 (1R). With default settings, what is the plan now?"}, "opts": [{"t": {"vi": "A. Nhồi thêm nhiều lệnh với toàn bộ ký quỹ.", "en": "A. Add several more positions using all your margin."}, "ok": false}, {"t": {"vi": "B. Chốt 50% tại TP1, phần còn lại giữ F-SL ban đầu và chờ TP2 (2R). Muốn dời SL về hòa vốn thì bật ô Move SL to Break-Even của Break setup.", "en": "B. Close 50% at TP1 and keep the rest with the original F-SL until TP2 (2R). To move SL to breakeven, turn on the Break setup's Move SL to Break-Even box."}, "ok": true}, {"t": {"vi": "C. Kéo F-SL ra xa hơn để lệnh \"thở\".", "en": "C. Move the F-SL further away to give the trade room."}, "ok": false}], "fb": {"vi": "✓ Đúng. Đủ TP1 và TP2 là +1.5R. Nếu giá quay về F-SL sau TP1, kết quả là 0R; nếu bạn bật dời hòa vốn thì là +0.5R (BE). Ngoài ra lệnh có thể đóng sớm theo Exit policy (EXIT, REV, TIME).", "en": "✓ Correct. TP1 plus TP2 is +1.5R. If price returns to F-SL after TP1 the result is 0R; with breakeven on it is +0.5R (BE). The trade can also close early under the Exit policy (EXIT, REV, TIME)."}}], "quizStep": {"vi": "Tình huống", "en": "Case"}, "quizWrong": {"vi": "✗ Chưa đúng. Thử phương án khác.", "en": "✗ Not quite. Try another option."}, "optClass": "sc-q-opt"};
+window.KZW={"hotspots": [{"vi": "<strong>⚡ Nến tín hiệu tô vàng và dải nền dọc:</strong> mặc định áp dụng cho 1st Break và tín hiệu hạng A (nhóm Entry Highlight). Tín hiệu chỉ xác nhận khi nến đã đóng cửa. Nhãn ghi loại setup, chiều lệnh, hạng và điểm, ví dụ <kbd>⚡ 1st BREAK · BUY B · 72</kbd>.", "en": "<strong>⚡ Highlighted signal candle and vertical strip:</strong> by default for the 1st Break and Grade A signals (Entry Highlight group). Signals are confirmed only when the candle has closed. The label shows the setup, side, grade and score, e.g. <kbd>⚡ 1st BREAK · BUY B · 72</kbd>."}, {"vi": "<strong>🛑 F-SL cố định:</strong> Stoploss của lệnh, chốt tại giá trị đường Trailing lúc nến tín hiệu đóng cửa và giữ nguyên suốt lệnh. Khoảng cách Entry → F-SL là 1R: dùng nó để tính khối lượng sao cho nếu chạm F-SL bạn chỉ mất đúng số tiền đã định (thường 0.5–1% tài khoản).", "en": "<strong>🛑 Fixed F-SL:</strong> the trade's Stoploss, set at the Trailing line value when the signal candle closes and kept for the whole trade. The Entry → F-SL distance is 1R: use it to size the position so that a hit on F-SL costs exactly the amount you planned (usually 0.5–1% of the account)."}, {"vi": "<strong>🎯 TP1 (1R) và TP2 (2R):</strong> vẽ cùng khung kế hoạch khi nến tín hiệu đóng cửa. Thống kê giả định chốt 50% tại TP1 và 50% tại TP2: đủ cả hai là <kbd>+1.5R</kbd>, chạm F-SL trước TP1 là <kbd>−1R</kbd>.", "en": "<strong>🎯 TP1 (1R) and TP2 (2R):</strong> drawn with the plan box when the signal candle closes. Statistics assume 50% is closed at TP1 and 50% at TP2: both hit is <kbd>+1.5R</kbd>, F-SL before TP1 is <kbd>−1R</kbd>."}, {"vi": "<strong>🛡 T-SL động (Kenvin Super Trailing):</strong> giá trị hiện tại của đường Trailing, thay đổi mỗi nến. Đường chỉ dịch theo hướng xu hướng và đảo chiều khi giá đóng cửa xuyên qua. Dùng để chủ động bảo vệ lợi nhuận; thống kê vẫn tính theo F-SL.", "en": "<strong>🛡 Dynamic T-SL (Kenvin Super Trailing):</strong> the current value of the Trailing line, updated every candle. It only moves in the trend direction and flips when price closes through it. Use it to protect profit actively; statistics still use F-SL."}], "chkDone": {"vi": "✓ 5 / 5 · sẵn sàng", "en": "✓ 5 / 5 · ready"}, "chkProg": {"vi": "hoàn tất", "en": "done"}, "labMin": 50, "lab": {"pillBlocked": {"vi": "BỊ LỌC", "en": "FILTERED"}, "whyGate": {"vi": "<strong>⛔ Setup bị lọc</strong> vì một bộ lọc khác (SL quá xa, volume gate hoặc phiên bị chặn).", "en": "<strong>⛔ Setup filtered</strong> by another filter (SL too far, volume gate or a blocked session)."}, "whyScore": {"vi": "<strong>⛔ Setup bị lọc</strong> vì điểm dưới mức tối thiểu.", "en": "<strong>⛔ Setup filtered</strong> because the score is below the minimum."}, "blocked": {"vi": "Không có khung kế hoạch và không có alert vào lệnh. Rê chuột vào nhãn ⛔ để xem lý do. Setup vẫn được theo dõi ngầm ở dòng <kbd>⛔ Filtered</kbd> để đo giá trị của bộ lọc.", "en": "No plan box and no entry alert. Hover over the ⛔ label to see why. The setup is still tracked in the background on the <kbd>⛔ Filtered</kbd> row to measure the filter's value."}, "gradeA": {"vi": "<strong>✓ Hạng A:</strong> vào lệnh khi nến đóng cửa với khung Entry · F-SL · TP1 · TP2. Nhãn hạng A có nền đậm hơn.", "en": "<strong>✓ Grade A:</strong> traded when the candle closes, with the Entry · F-SL · TP1 · TP2 box. Grade A labels have a stronger background."}, "gradeB": {"vi": "<strong>✓ Hạng B:</strong> vào lệnh với khung kế hoạch như hạng A.", "en": "<strong>✓ Grade B:</strong> traded with the same plan box as Grade A."}, "gradeNone": {"vi": "<strong>✓ Đủ điểm tối thiểu của setup:</strong> vẫn vào lệnh, nhãn không ghi hạng. Riêng tín hiệu Smart (không phải setup) cần đạt hạng A hoặc B mới xuất hiện.", "en": "<strong>✓ Meets the setup minimum:</strong> still traded, with no grade on the label. Smart signals (not setups) need grade A or B to appear."}}, "quiz": [{"q": {"vi": "XAUUSD M15: nến 1st Break đóng cửa rất dài, nhãn có thêm dòng ⏳ LIMIT. Bạn làm gì?", "en": "XAUUSD M15: a 1st Break candle closes very long and its label has an extra ⏳ LIMIT line. What do you do?"}, "opts": [{"t": {"vi": "A. Mua ngay ở giá đóng nến với khối lượng gấp đôi để bù cho SL xa.", "en": "A. Buy at the close right away with double size to make up for the wide SL."}, "ok": false}, {"t": {"vi": "B. Đặt lệnh chờ tại mức ⏳ LIMIT (trong thân nến Break). Lệnh tự hủy khi hết thời gian chờ, giá chạy thẳng hoặc xu hướng đảo.", "en": "B. Place a limit order at the ⏳ LIMIT level (inside the Break candle). It cancels itself when the waiting time runs out, if price runs away, or if the trend flips."}, "ok": true}, {"t": {"vi": "C. Bỏ F-SL đi và chờ giá quay lại.", "en": "C. Remove the F-SL and wait for price to come back."}, "ok": false}], "fb": {"vi": "✓ Đúng. Pullback Entry bật sẵn cho nến Break quá dài. F-SL vẫn là đường Trailing tại nến Break, nhưng Entry gần F-SL hơn nên 1R nhỏ hơn: cùng mức rủi ro, TP1 và TP2 gần hơn. Dòng ⏳ Pullback trên Dashboard so sánh cách này với vào ngay.", "en": "✓ Correct. Pullback Entry is on by default for very long Break candles. F-SL stays on the Trailing line at the Break candle, but the entry is closer to it, so 1R is smaller: same risk, nearer TP1 and TP2. The ⏳ Pullback row on the Dashboard compares this with entering immediately."}}, {"q": {"vi": "Bạn thấy nhãn ⛔ 1st trên biểu đồ nhưng không có khung Entry / F-SL / TP1 / TP2. Vì sao?", "en": "You see a ⛔ 1st label on the chart but no Entry / F-SL / TP1 / TP2 box. Why?"}, "opts": [{"t": {"vi": "A. Setup bị bộ lọc chặn (điểm thấp, volume yếu, SL quá xa hoặc phiên bị lọc). Rê chuột vào nhãn ⛔ để xem lý do.", "en": "A. A filter blocked the setup (low score, weak volume, SL too far or a filtered session). Hover over the ⛔ label to see why."}, "ok": true}, {"t": {"vi": "B. TradingView lỗi hiển thị.", "en": "B. TradingView has a display bug."}, "ok": false}, {"t": {"vi": "C. Đó là tín hiệu mạnh nhất, nên vào lệnh ngay.", "en": "C. It is the strongest signal, so enter right away."}, "ok": false}], "fb": {"vi": "✓ Đúng. Setup bị lọc không được vẽ kế hoạch và không gửi alert vào lệnh, nhưng vẫn được theo dõi ngầm ở dòng ⛔ Filtered: dòng này âm nghĩa là bộ lọc đang loại đúng lệnh xấu.", "en": "✓ Correct. A filtered setup gets no plan and no entry alert, but it is still tracked on the ⛔ Filtered row: a negative value there means the filter is removing bad trades."}}, {"q": {"vi": "Lệnh 1st Break BUY vừa chạm TP1 (1R). Với cài đặt mặc định, kế hoạch tiếp theo là gì?", "en": "A 1st Break BUY trade has just hit TP1 (1R). With default settings, what is the plan now?"}, "opts": [{"t": {"vi": "A. Nhồi thêm nhiều lệnh với toàn bộ ký quỹ.", "en": "A. Add several more positions using all your margin."}, "ok": false}, {"t": {"vi": "B. Chốt 50% tại TP1, phần còn lại giữ F-SL ban đầu và chờ TP2 (2R). Muốn dời SL về hòa vốn thì bật ô Move SL to Break-Even của Break setup.", "en": "B. Close 50% at TP1 and keep the rest with the original F-SL until TP2 (2R). To move SL to breakeven, turn on the Break setup's Move SL to Break-Even box."}, "ok": true}, {"t": {"vi": "C. Kéo F-SL ra xa hơn để lệnh \"thở\".", "en": "C. Move the F-SL further away to give the trade room."}, "ok": false}], "fb": {"vi": "✓ Đúng. Đủ TP1 và TP2 là +1.5R. Nếu giá quay về F-SL sau TP1, kết quả là 0R; nếu bạn bật dời hòa vốn thì là +0.5R (BE). Ngoài ra lệnh có thể đóng sớm theo Exit policy (EXIT, REV, TIME).", "en": "✓ Correct. TP1 plus TP2 is +1.5R. If price returns to F-SL after TP1 the result is 0R; with breakeven on it is +0.5R (BE). The trade can also close early under the Exit policy (EXIT, REV, TIME)."}}], "quizStep": {"vi": "Tình huống", "en": "Case"}, "quizWrong": {"vi": "✗ Chưa đúng. Thử phương án khác.", "en": "✗ Not quite. Try another option."}, "optClass": "sc-q-opt"};
 
 /* ===== AURORA GUIDE WIDGETS (VI / EN) =====
    Nội dung song ngữ nằm trong window.KZW. Tự vẽ lại khi đổi ngôn ngữ (sự kiện kz:lang). */
@@ -1563,6 +1562,6 @@ window.KZW={"hotspots": [{"vi": "<strong>⚡ Nến tín hiệu tô vàng và d�
   renderAll();
 })();
 </script>
-<script defer src="assets/aurora-guide.js?v=1"></script>
+<script defer="" src="assets/aurora-guide.js?v=1"></script>
 </body>
 </html>
