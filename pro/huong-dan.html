@@ -339,6 +339,12 @@ pre{position:relative}
 #sc-doc-top.sc-visible{opacity:1;transform:translateY(0);pointer-events:auto}
 #sc-doc-top:hover{background:var(--kz-gold);color:#04131C;transform:translateY(-3px)}
 .sc-search-hide{display:none!important}
+.sc-doc-result{margin:10px 2px 0;font:500 14px/1.6 'Be Vietnam Pro',system-ui,sans-serif;color:var(--kz-muted)}
+.sc-doc-result:empty{display:none}
+.sc-doc-result b{color:var(--kz-text)}
+.sc-doc-hit{display:inline-flex;align-items:center;min-height:32px;margin:4px 6px 0 0;padding:4px 12px;border-radius:999px;border:1px solid rgba(243,190,98,.45);background:rgba(243,190,98,.1);color:var(--kz-gold);font:600 13px/1.3 'Be Vietnam Pro',system-ui,sans-serif;cursor:pointer;text-decoration:none}
+.sc-doc-hit:hover,.sc-doc-hit:focus-visible{background:rgba(243,190,98,.2);outline:none;box-shadow:0 0 0 3px rgba(243,190,98,.25)}
+.toc li.sc-toc-dim,.toc-mobile li.sc-toc-dim{opacity:.3}
 
 /* 3-Tier Multi-Layer Scoring Playground */
 .pr-lab-card{margin:24px 0;padding:22px;border-radius:18px;background:linear-gradient(155deg,var(--kz-surface),var(--kz-deep));border:1px solid rgba(243,190,98,.38);box-shadow:0 24px 54px -18px rgba(2,8,20,.65)}
@@ -442,7 +448,7 @@ pre{position:relative}
 <div class="sc-doc-toolbar">
 <div class="sc-doc-search-wrap">
 <span class="sc-doc-search-ico">🔍</span>
-<input aria-label="Tìm nhanh trong cẩm nang" class="sc-doc-search" data-i18n-aria="Search this guide" data-i18n-ph="Quick search: SMC, Tier 3, Runner, Webhook..." id="sc-doc-search" oninput="filterProDoc(this.value)" placeholder="Tìm nhanh: SMC, Tier 3, Runner, Webhook..." type="search"/>
+<input aria-label="Tìm nhanh trong cẩm nang" class="sc-doc-search" data-i18n-aria="Search this guide" data-i18n-ph="Quick search: SMC, Tier 3, Runner, Webhook..." id="sc-doc-search" oninput="filterProDoc(this.value)" onkeydown="if(event.key==='Enter'){event.preventDefault();kzGoFirstHit();}" placeholder="Tìm nhanh: SMC, Tier 3, Runner, Webhook..." type="search"/>
 <kbd class="sc-doc-kbd">Ctrl+K</kbd>
 </div>
 <div class="sc-doc-badges">
@@ -451,6 +457,7 @@ pre{position:relative}
 <span class="sc-doc-pill" style="border-color:rgba(185,168,245,.45);color:#D8B4FE">💠 <b>V15.4</b></span>
 </div>
 </div>
+<div aria-live="polite" class="sc-doc-result" id="sc-doc-result"></div>
 <figure aria-label="Minh họa một setup 1st Break trên biểu đồ" class="chart" data-i18n-aria="Illustration of a 1st Break setup on the chart">
 <svg role="img" viewbox="0 0 780 360">
 <defs>
@@ -1536,27 +1543,55 @@ pre{position:relative}
   });
 })();
 
-/* Quick Search Filter (supports Vietnamese accented & unaccented queries) */
+/* Quick Search Filter (supports Vietnamese accented & unaccented queries)
+   Ẩn mục không khớp, làm mờ mục lục, và hiện ngay dưới ô tìm kiếm danh sách mục tìm thấy (bấm để nhảy tới). */
+var kzHits=[];
 function filterProDoc(q) {
   function norm(s) {
-    return (s || '').toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/đ/g, 'd');
+    return (s || '').toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g, '').replace(/đ/g, 'd');
   }
+  var isEn = document.documentElement.lang === 'en';
   var raw = (q || '').trim().toLowerCase();
   var term = norm(raw);
   var sections = document.querySelectorAll('main .content > section');
+  kzHits = [];
   sections.forEach(function(sec){
-    if (!term) {
-      sec.classList.remove('sc-search-hide');
-      return;
+    var show = true;
+    if (term) {
+      var text = sec.textContent || sec.innerText || '';
+      show = text.toLowerCase().indexOf(raw) >= 0 || norm(text).indexOf(term) >= 0;
     }
-    var text = sec.textContent || sec.innerText || '';
-    if (text.toLowerCase().indexOf(raw) >= 0 || norm(text).indexOf(term) >= 0) {
-      sec.classList.remove('sc-search-hide');
-    } else {
-      sec.classList.add('sc-search-hide');
-    }
+    sec.classList.toggle('sc-search-hide', !show);
+    if (term && show) kzHits.push(sec);
+    document.querySelectorAll('.toc a[href="#' + sec.id + '"], .toc-mobile a[href="#' + sec.id + '"]').forEach(function(a){
+      var li = a.closest('li'); if (li) li.classList.toggle('sc-toc-dim', !!term && !show);
+    });
+  });
+  var box = document.getElementById('sc-doc-result');
+  if (!box) return;
+  box.innerHTML = '';
+  if (!term) return;
+  if (!kzHits.length) {
+    box.textContent = isEn ? 'No section matches "' + q.trim() + '". Try another keyword.' : 'Không có mục nào khớp "' + q.trim() + '". Thử từ khóa khác.';
+    return;
+  }
+  var lead = document.createElement('span');
+  lead.innerHTML = (isEn ? 'Found <b>' + kzHits.length + '</b> section' + (kzHits.length > 1 ? 's' : '') : 'Tìm thấy <b>' + kzHits.length + '</b> mục') + (isEn ? ' (press Enter to jump): ' : ' (nhấn Enter để tới mục đầu): ');
+  box.appendChild(lead);
+  kzHits.forEach(function(sec){
+    var link = document.querySelector('.toc a[href="#' + sec.id + '"]');
+    var h = sec.querySelector('h2,h3');
+    var a = document.createElement('a');
+    a.className = 'sc-doc-hit';
+    a.href = '#' + sec.id;
+    a.textContent = ((link && link.textContent) || (h && h.textContent) || sec.id).trim();
+    box.appendChild(a);
   });
 }
+function kzGoFirstHit() {
+  if (kzHits.length) kzHits[0].scrollIntoView({behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth', block: 'start'});
+}
+document.addEventListener('kz:lang', function(){ var i = document.getElementById('sc-doc-search'); if (i && i.value) filterProDoc(i.value); });
 
 window.KZW={"hotspots": [{"vi": "<strong>⚡ Nến tín hiệu tô vàng và dải nền dọc:</strong> mặc định cho 1st Break và tín hiệu hạng A (nhóm Entry Highlight), khi nến đã đóng cửa. Nhãn ghi loại setup, chiều, hạng và Base Score, ví dụ <kbd>⚡ 1st BREAK · BUY B · 72</kbd>; ⚡ đổi thành 💎 khi có quét thanh khoản ngay trước cú Break.", "en": "<strong>⚡ Highlighted signal candle and vertical strip:</strong> by default for the 1st Break and Grade A signals (Entry Highlight group), once the candle has closed. The label shows the setup, side, grade and Base Score, e.g. <kbd>⚡ 1st BREAK · BUY B · 72</kbd>; ⚡ becomes 💎 when liquidity was swept just before the Break."}, {"vi": "<strong>🛑 F-SL cố định:</strong> với BREAK và SUNNY là giá trị đường Trailing lúc nến tín hiệu đóng cửa; với SMC là mức cấu trúc. Khoảng cách Entry → F-SL là 1R để tính khối lượng. Riêng SMC gắn <kbd>⚠SL</kbd> khi SL quá rộng; mặc định chỉ cảnh báo, không chặn.", "en": "<strong>🛑 Fixed F-SL:</strong> for BREAK and SUNNY it is the Trailing line value when the signal candle closes; for SMC it is a structural level. The Entry → F-SL distance is 1R for position sizing. SMC setups get <kbd>⚠SL</kbd> when the SL is unusually wide; by default this only warns and does not block."}, {"vi": "<strong>🎯 TP1 (1R) và TP2 (2R):</strong> mặc định chốt 50% tại TP1 và 50% tại TP2, đủ cả hai là <kbd>+1.5R</kbd>. Dời SL về hòa vốn sau TP1 tùy Trading Style: Scalping và Prop Firm có, Intraday và Swing không (Custom: theo ô của bạn, mặc định không cho setup).", "en": "<strong>🎯 TP1 (1R) and TP2 (2R):</strong> by default 50% closes at TP1 and 50% at TP2; both hit is <kbd>+1.5R</kbd>. Moving SL to breakeven after TP1 depends on the Trading Style: yes for Scalping and Prop Firm, no for Intraday and Swing (Custom: your own box, off for setups by default)."}, {"vi": "<strong>🛡 T-SL và Runner:</strong> T-SL là giá trị hiện tại của đường Trailing, dùng để quản lý lệnh thủ công. Runner mặc định tắt, chỉ bật sẵn ở Trading Style Swing (Adaptive). Khi có Runner: 50% TP1 · 25% TP2 · 25% chạy tiếp, SL phần này khóa tại TP1 rồi kéo theo đường Trailing.", "en": "<strong>🛡 T-SL and Runner:</strong> T-SL is the current value of the Trailing line, used for manual trade management. The Runner is off by default and only pre-enabled by the Swing Trading Style (Adaptive). With a Runner: 50% TP1 · 25% TP2 · 25% keeps running, its SL locked at TP1 and then trailing the Trailing line."}], "chkDone": {"vi": "✓ 5 / 5 · sẵn sàng", "en": "✓ 5 / 5 · ready"}, "chkProg": {"vi": "hoàn tất", "en": "done"}, "labMin": 50, "lab": {"pillBlocked": {"vi": "BỊ LỌC", "en": "FILTERED"}, "whyGate": {"vi": "<strong>⛔ Setup bị lọc</strong> vì một bộ lọc khác (SL quá xa theo Profile, volume gate hoặc phiên bị chặn).", "en": "<strong>⛔ Setup filtered</strong> by another filter (SL too far for the Profile, volume gate or a blocked session)."}, "whyScore": {"vi": "<strong>⛔ Setup bị lọc</strong> vì Base Score dưới mức tối thiểu của Entry Filter Profile.", "en": "<strong>⛔ Setup filtered</strong> because the Base Score is below the Entry Filter Profile minimum."}, "blocked": {"vi": "Không có khung kế hoạch và không có alert vào lệnh. Rê chuột vào nhãn ⛔ để xem lý do. Setup vẫn được theo dõi ngầm ở dòng <kbd>⛔ Filtered</kbd> để đo giá trị của bộ lọc.", "en": "No plan box and no entry alert. Hover over the ⛔ label to see why. The setup is still tracked in the background on the <kbd>⛔ Filtered</kbd> row to measure the filter's value."}, "gradeA": {"vi": "<strong>✓ Hạng A:</strong> vào lệnh khi nến đóng cửa với khung Entry · F-SL · TP1 · TP2. Nhãn hạng A có nền đậm hơn.", "en": "<strong>✓ Grade A:</strong> traded when the candle closes, with the Entry · F-SL · TP1 · TP2 box. Grade A labels have a stronger background."}, "gradeB": {"vi": "<strong>✓ Hạng B:</strong> vào lệnh với khung kế hoạch như hạng A.", "en": "<strong>✓ Grade B:</strong> traded with the same plan box as Grade A."}, "gradeNone": {"vi": "<strong>✓ Đủ mức tối thiểu của Profile:</strong> vẫn vào lệnh, nhãn không ghi hạng.", "en": "<strong>✓ Meets the Profile minimum:</strong> still traded, with no grade on the label."}}, "quiz": [{"q": {"vi": "Nến 1st Break BUY đóng cửa rất dài, nhãn có thêm dòng ⏳ LIMIT. Bạn xử lý thế nào?", "en": "A 1st Break BUY candle closes very long and its label has an extra ⏳ LIMIT line. What do you do?"}, "opts": [{"t": {"vi": "A. Mua ngay ở giá đóng nến để không lỡ sóng.", "en": "A. Buy at the close right away so you do not miss the move."}, "ok": false}, {"t": {"vi": "B. Đặt lệnh chờ tại mức ⏳ LIMIT (trong thân nến Break). Lệnh tự hủy khi hết thời gian chờ, giá chạy thẳng quá 1R hoặc xu hướng đảo.", "en": "B. Place a limit order at the ⏳ LIMIT level (inside the Break candle). It cancels itself when the wait time ends, price runs more than 1R, or the trend flips."}, "ok": true}, {"t": {"vi": "C. Mua gấp đôi khối lượng vì nến to là phe mua rất mạnh.", "en": "C. Buy double size because a big candle means very strong buyers."}, "ok": false}], "fb": {"vi": "✓ Đúng. Pullback Entry bật sẵn cho nến Break quá dài. F-SL vẫn là đường Trailing tại nến Break, nhưng Entry gần F-SL hơn nên 1R nhỏ hơn: cùng mức rủi ro, TP1 và TP2 gần hơn. Dòng ⏳ Pullback trên Dashboard so sánh cách này với vào ngay.", "en": "✓ Correct. Pullback Entry is on by default for very long Break candles. F-SL stays on the Trailing line at the Break candle, but the entry is closer to it, so 1R is smaller: same risk, nearer TP1 and TP2. The ⏳ Pullback row on the Dashboard compares this with entering immediately."}}, {"q": {"vi": "Setup 💧 SMC SWEEP có SL cấu trúc rất rộng, nhãn gắn ⚠SL. Cách xử lý hợp lý là gì?", "en": "A 💧 SMC SWEEP setup has a very wide structural SL and its label shows ⚠SL. What is a sensible response?"}, "opts": [{"t": {"vi": "A. Tăng rủi ro lên 3% tài khoản cho lệnh này.", "en": "A. Raise the risk on this trade to 3% of the account."}, "ok": false}, {"t": {"vi": "B. Giữ nguyên % rủi ro (khối lượng tự nhỏ lại theo F-SL rộng) hoặc bỏ qua. Muốn hệ thống tự chặn, đổi SMC structural SL policy sang Filter sau khi đã kiểm chứng.", "en": "B. Keep the same % risk (the position gets smaller with the wide F-SL) or skip it. To have the system block it, switch SMC structural SL policy to Filter after testing."}, "ok": true}, {"t": {"vi": "C. Tự kéo SL lại gần hơn, bỏ qua mức cấu trúc.", "en": "C. Pull the SL in closer and ignore the structural level."}, "ok": false}], "fb": {"vi": "✓ Đúng. Ở chế độ mặc định Warn only, setup vẫn vào lệnh và chỉ gắn ⚠SL; Entry Filter Profile không chặn SL của SMC. Trong Validator, tên lệnh có thêm chữ W để bạn so sánh riêng nhóm SL rộng.", "en": "✓ Correct. In the default Warn only mode the setup is still traded and just tagged ⚠SL; the Entry Filter Profile does not limit SMC stops. In the Validator the trade name gets a W so you can compare the wide-SL group separately."}}, {"q": {"vi": "Runner đang bật (Trading Style Swing hoặc ô Runner = Always 25%) và lệnh đã chạm TP1, TP2. Phần Runner còn lại được quản lý thế nào?", "en": "The Runner is on (Swing Trading Style or Runner = Always 25%) and the trade has hit TP1 and TP2. How is the remaining 25% Runner managed?"}, "opts": [{"t": {"vi": "A. Không có SL, giữ đến khi bạn tự đóng.", "en": "A. No SL; it stays open until you close it."}, "ok": false}, {"t": {"vi": "B. SL của Runner khóa tại TP1 rồi kéo theo đường Trailing (chỉ theo hướng có lợi); đóng khi chạm SL đó hoặc khi Exit policy đóng lệnh.", "en": "B. The Runner's SL is locked at TP1 and then trails the Trailing line (only in the favourable direction); it closes when that SL is hit or when the Exit policy closes the trade."}, "ok": true}, {"t": {"vi": "C. Đóng ngay toàn bộ tại TP2.", "en": "C. Close everything at TP2."}, "ok": false}], "fb": {"vi": "✓ Đúng. Kết quả gồm 50% TP1 + 25% TP2 + 25% Runner; nhãn đóng lệnh là 🚀 RUN. Bot nhận các sự kiện RUNNER_ACTIVATED, UPDATE_STOP và RUNNER_EXIT.", "en": "✓ Correct. The result combines 50% TP1 + 25% TP2 + 25% Runner; the closing tag is 🚀 RUN. A bot receives RUNNER_ACTIVATED, UPDATE_STOP and RUNNER_EXIT events."}}], "quizStep": {"vi": "Tình huống", "en": "Case"}, "quizWrong": {"vi": "✗ Chưa đúng. Thử phương án khác.", "en": "✗ Not quite. Try another option."}, "optClass": "pr-q-opt"};
 
