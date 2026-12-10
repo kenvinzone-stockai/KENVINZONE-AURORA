@@ -10,7 +10,7 @@
 <link href="https://aurora.kenvinzone.com/pro/huong-dan.html" rel="canonical"/>
 <link href="https://fonts.googleapis.com" rel="preconnect"/>
 <link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
-<link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:ital,wght@0,400;0,500;0,600;0,700;0,800;1,400&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:ital,wght@0,400;0,500;0,600;0,700;0,800;1,400&amp;family=JetBrains+Mono:wght@400;500;600;700&amp;display=swap" rel="stylesheet"/>
 <style>
 :root{
   --ink:#0D1424;
@@ -1536,17 +1536,21 @@ pre{position:relative}
   });
 })();
 
-/* Quick Search Filter */
+/* Quick Search Filter (supports Vietnamese accented & unaccented queries) */
 function filterProDoc(q) {
-  var term = (q || '').trim().toLowerCase();
-  var sections = document.querySelectorAll('main > section');
+  function norm(s) {
+    return (s || '').toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/đ/g, 'd');
+  }
+  var raw = (q || '').trim().toLowerCase();
+  var term = norm(raw);
+  var sections = document.querySelectorAll('main .content > section');
   sections.forEach(function(sec){
     if (!term) {
       sec.classList.remove('sc-search-hide');
       return;
     }
-    var text = sec.innerText.toLowerCase();
-    if (text.indexOf(term) >= 0) {
+    var text = sec.textContent || sec.innerText || '';
+    if (text.toLowerCase().indexOf(raw) >= 0 || norm(text).indexOf(term) >= 0) {
       sec.classList.remove('sc-search-hide');
     } else {
       sec.classList.add('sc-search-hide');
