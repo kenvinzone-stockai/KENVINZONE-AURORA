@@ -1679,7 +1679,7 @@ window.KZW={"hotspots": [{"vi": "<strong>⚡ Nến tín hiệu tô vàng và d�
 <!-- KZ UX: vùng chạm ≥44px trên màn cảm ứng, icon menu SVG, giảm chuyển động (UI/UX Pro Max) -->
 <style id="kz-ux">
 @media (pointer:coarse){.kz-hit::after{content:"";position:absolute;left:50%;top:50%;width:max(100%,44px);height:max(100%,44px);transform:translate(-50%,-50%)}}
-#kzMenu,#menuBtn{font-size:0!important;display:inline-flex;align-items:center;justify-content:center}
+#kzMenu,#menuBtn{font-size:0!important;align-items:center;justify-content:center}
 #kzMenu::before,#menuBtn::before{content:"";width:20px;height:20px;background:currentColor;-webkit-mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='2.2' stroke-linecap='round'%3E%3Cpath d='M4 7h16M4 12h16M4 17h16'/%3E%3C/svg%3E") center/contain no-repeat;mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='2.2' stroke-linecap='round'%3E%3Cpath d='M4 7h16M4 12h16M4 17h16'/%3E%3C/svg%3E") center/contain no-repeat}
 #kzMenu[aria-expanded="true"]::before,#menuBtn[aria-expanded="true"]::before{-webkit-mask-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='2.2' stroke-linecap='round'%3E%3Cpath d='M6 6l12 12M18 6 6 18'/%3E%3C/svg%3E");mask-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='2.2' stroke-linecap='round'%3E%3Cpath d='M6 6l12 12M18 6 6 18'/%3E%3C/svg%3E")}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important;scroll-behavior:auto!important}}
@@ -1703,7 +1703,9 @@ var t;new MutationObserver(function(){clearTimeout(t);t=setTimeout(run,300);}).o
 .kzs-panel.open{opacity:1;transform:none;pointer-events:auto}
 .kzs-panel[hidden]{display:none}
 .kzs-h{display:flex;justify-content:space-between;align-items:center;padding:6px 8px 8px;font-size:12px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:#8FA0B8}
-.kzs-g{margin:4px 0 2px;padding:6px 8px 4px;font-size:12px;font-weight:600;color:#8FA0B8}
+.kzs-g{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:2px 8px;margin:4px 0 2px;padding:6px 8px 4px;font-size:12px;font-weight:600;color:#8FA0B8}
+.kzs-sub{font-size:12px;font-weight:500;color:#F3BE62}
+html[data-theme="light"] .kzs-sub{color:#9A5F00}
 .kzs-panel ul{list-style:none;margin:0;padding:0}
 .kzs-it{display:flex;align-items:center;gap:12px;min-height:48px;padding:7px 8px;border-radius:11px;color:inherit;text-decoration:none;outline:none}
 .kzs-it:hover,.kzs-it:focus-visible{background:rgba(120,150,190,.14)}
@@ -1747,6 +1749,9 @@ html[data-theme="light"] .kzs-here{color:#0A7E8C}
     bars:'<path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/>',
     home:'<path d="m3 11 9-7 9 7"/><path d="M5 10v10h14V10"/>',
     orbit:'<circle cx="12" cy="12" r="3"/><ellipse cx="12" cy="12" rx="10" ry="4.5"/>',
+    trend:'<path d="M3 17l6-6 4 4 8-8"/><path d="M14 7h7v7"/>',
+    coin:'<circle cx="12" cy="12" r="9"/><path d="M9.5 8h4a2 2 0 0 1 0 4h-4zm0 4h4.5a2 2 0 0 1 0 4H9.5z"/><path d="M11 6.5V8m2-1.5V8m-2 8v1.5m2-1.5v1.5"/>',
+    globe:'<circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3a14 14 0 0 1 0 18M12 3a14 14 0 0 0 0 18"/>',
     chev:'<path d="m6 9 6 6 6-6"/>'
   };
   function svg(k){return '<svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">'+I[k]+'</svg>';}
@@ -1760,7 +1765,10 @@ html[data-theme="light"] .kzs-here{color:#0A7E8C}
   var TOOLS = [
     {id:'bias', n:'Market Bias', d:['Thiên hướng Vàng & Nasdaq mỗi ngày','Daily Gold & Nasdaq bias'], u:'https://bias.kenvinzone.com/', i:'compass', c:'#7FB2FF', cl:'#2457B8'},
     {id:'prop', n:'Prop Hub', d:['So sánh quỹ, rule và mã giảm giá','Prop firm rules, tools & coupons'], u:'https://prop.kenvinzone.com/', i:'trophy', c:'#B9A8F5', cl:'#5B3FC4'},
-    {id:'gold-nasdaq', n:['Chiến lược 4H','4H Strategy'], d:['Chiến lược Vàng & Nasdaq khung 4H','4H Gold & Nasdaq strategy'], u:'https://gold-nasdaq.kenvinzone.com/', i:'bars', c:'#7FB2FF', cl:'#2457B8'}
+    {id:'gold-nasdaq', n:['Chiến lược 4H','4H Strategy'], d:['Chiến lược Vàng & Nasdaq khung 4H','4H Gold & Nasdaq strategy'], u:'https://gold-nasdaq.kenvinzone.com/', i:'bars', c:'#7FB2FF', cl:'#2457B8'},
+    {id:'vnindex', n:'VNINDEX Daily', d:['Báo cáo VNINDEX & chứng khoán mỗi ngày','Daily VNINDEX & Vietnam stock report'], u:'https://vnindex.kenvinzone.com/', i:'trend', c:'#38D5E7', cl:'#08707D'},
+    {id:'crypto-index', n:'Crypto / BTC Index', d:['Chỉ số tâm lý & cấu trúc thị trường BTC','BTC & crypto market structure index'], u:'https://crypto-index.kenvinzone.com/', i:'coin', c:'#F59E0B', cl:'#B45309'},
+    {id:'forex-index', n:'Forex Index', d:['Sức mạnh tiền tệ & chỉ số Forex','Currency strength & Forex index'], u:'https://forex-index.kenvinzone.com/', i:'globe', c:'#34D399', cl:'#047857'}
   ];
   function en(){return (document.documentElement.lang||'').toLowerCase().indexOf('en')===0;}
   function L(a){return en()?a[1]:a[0];}
@@ -1785,8 +1793,8 @@ html[data-theme="light"] .kzs-here{color:#0A7E8C}
   function render(){
     panel.setAttribute('aria-label', L(['Hệ sinh thái KenvinZone','KenvinZone ecosystem']));
     panel.innerHTML = '<div class="kzs-h"><span>'+L(['Hệ sinh thái KenvinZone','KenvinZone ecosystem'])+'</span></div>'+
-      '<div class="kzs-g">'+L(['Chỉ báo TradingView','TradingView indicators'])+'</div><ul>'+PRODUCTS.map(item).join('')+'</ul>'+
-      '<div class="kzs-g">'+L(['Công cụ miễn phí','Free tools'])+'</div><ul>'+TOOLS.map(item).join('')+'</ul>'+
+      '<div class="kzs-g"><span>'+L(['Chỉ báo TradingView Premium','TradingView Premium Indicators'])+'</span><span class="kzs-sub">'+L(['Trả phí · Invite-only','Paid · Invite-only'])+'</span></div><ul>'+PRODUCTS.map(item).join('')+'</ul>'+
+      '<div class="kzs-g"><span>'+L(['Công cụ hỗ trợ Trader','Trader Tools'])+'</span></div><ul>'+TOOLS.map(item).join('')+'</ul>'+
       '<div class="kzs-ft"><a href="https://kenvinzone.com/">'+svg('home')+L(['Trang chính','Main site'])+'</a><a href="https://home.kenvinzone.com/">'+svg('orbit')+'Product Universe</a></div>';
   }
   function place(){
